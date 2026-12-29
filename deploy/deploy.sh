@@ -103,7 +103,12 @@ stop_failed_target() {
   fi
 }
 if [ "$FIRST_DEPLOY" = "1" ]; then
-  docker compose up -d --no-deps --wait app_blue app_green || { stop_failed_target; exit 1; }
+  # Start one slot first so only a single process runs the committed Postgres migrations on a
+  # fresh database; starting both slots at once races on CREATE TABLE payload_migrations.
+  echo "==> Starting app_blue first (applies database migrations)"
+  docker compose up -d --no-deps --wait app_blue || { stop_failed_target; exit 1; }
+  echo "==> Starting standby app_green"
+  docker compose up -d --no-deps --wait app_green || { stop_failed_target; exit 1; }
 else
   docker compose up -d --no-deps --wait --force-recreate "app_$TARGET" || { stop_failed_target; exit 1; }
 fi
