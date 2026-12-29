@@ -64,6 +64,9 @@ const OG_LOCALE: Record<Locale, string> = { en: 'en_IN', ta: 'ta_IN', hi: 'hi_IN
 
 export function buildMetadata(input: BuildMetadataInput): Metadata {
   const { title, description, path, image, noIndex, type = 'website', article, locale = 'en' } = input
+  // Pages may embed the brand in their title; the root layout's title template appends it again,
+  // so strip one trailing "| Jacob Design Studio" here to keep every <title> unique and tidy.
+  const pageTitle = title.replace(/\s*[|–—-]\s*Jacob Design Studio\s*$/i, '').trim() || title
   const desc = description || undefined
   const media = one<Media>(image)
   const img = mediaOgUrl(image) || DEFAULT_OG_IMAGE
@@ -78,7 +81,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
     .map((code) => OG_LOCALE[code])
   const articleAuthors = article?.authors?.filter((name): name is string => Boolean(name))
   return {
-    title,
+    title: pageTitle,
     description: desc,
     alternates: {
       canonical,
@@ -92,7 +95,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
     },
     robots: noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
-      title,
+      title: pageTitle,
       description: desc,
       url: canonical,
       siteName: 'Jacob Design Studio',
@@ -111,7 +114,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: pageTitle,
       description: desc,
       images: [absoluteUrl(img)],
     },
@@ -231,6 +234,14 @@ function sitePostalAddress(site: SiteSettingsView) {
   return postalAddress(site.addressLines.join(', '), 'Nagercoil', 'Tamil Nadu')
 }
 
+/** Verified external profiles and local citations for Jacob Design Studio (entity / local SEO). */
+const KNOWN_LISTINGS = [
+  'https://in.linkedin.com/in/jacob-design-studio-b52913251',
+  'https://www.justdial.com/Nagercoil/Jacob-Design-Studio-Near-Mj-Hospital-Main-Road/9999P4652-4652-220921140015-M4B6_BZDET',
+  'https://www.buildingworld.ai/services/5daddf-jacob-design-studio',
+  'https://nagercoil.idbf.in/4021502/jacob-design-studio',
+]
+
 function organizationLogo(site: SiteSettingsView) {
   const cmsLogo = mediaUrl(site.logo)
   return absoluteUrl(cmsLogo || SITE_LOGO)
@@ -276,7 +287,9 @@ export function organizationSchema(site: SiteSettingsView) {
       'False ceilings and lighting',
       'Interior design in Nagercoil',
     ],
-    sameAs: [site.instagram, site.facebook, site.youtube, site.linkedin].filter((url): url is string => Boolean(url)),
+    sameAs: Array.from(
+      new Set([site.instagram, site.facebook, site.youtube, site.linkedin, ...KNOWN_LISTINGS].filter((url): url is string => Boolean(url))),
+    ),
   }
 }
 

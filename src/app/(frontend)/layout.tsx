@@ -11,10 +11,10 @@ import { MobileBottomNav } from '@/components/layout/MobileBottomNav'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { isLocale, LOCALE_META, localizePath, type Locale } from '@/i18n/config'
 import { LocaleProvider } from '@/i18n/LocaleProvider'
-import { getSiteSettings } from '@/lib/data'
+import { getShowrooms, getSiteSettings } from '@/lib/data'
 import { waLink } from '@/lib/format'
 import { mediaAlt, mediaOgUrl } from '@/lib/relations'
-import { absoluteUrl, alternateTypes, DEFAULT_OG_IMAGE, organizationSchema, SITE_URL, websiteSchema } from '@/lib/seo'
+import { absoluteUrl, alternateTypes, DEFAULT_OG_IMAGE, localBusinessSchema, organizationSchema, SITE_URL, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
 const OG_LOCALE: Record<Locale, string> = {
@@ -102,8 +102,12 @@ export const viewport: Viewport = {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [site, locale] = await Promise.all([getSiteSettings(), getRequestLocale()])
-  const graph = [organizationSchema(site), websiteSchema(site, locale)]
+  const [site, locale, showrooms] = await Promise.all([getSiteSettings(), getRequestLocale(), getShowrooms()])
+  const graph = [
+    organizationSchema(site),
+    websiteSchema(site, locale),
+    ...(showrooms[0] ? [localBusinessSchema(showrooms[0], site)] : []),
+  ]
 
   return (
     <html
