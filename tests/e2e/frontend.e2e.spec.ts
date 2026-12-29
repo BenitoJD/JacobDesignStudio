@@ -3,28 +3,27 @@ import { expect, test } from '@playwright/test'
 const PUBLIC_ROUTES = [
   '/',
   '/offers',
-  '/offers/cut-and-nest',
-  '/offers/complete-panel-kit',
-  '/offers/production-partner',
   '/products',
-  '/products/kitchen-components',
-  '/products/wardrobe-components',
-  '/products/kitchen-components/kitchen-shutters',
-  '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter',
+  '/products/kitchen',
+  '/products/kitchen/l-shape-kitchen',
+  '/products/kitchen/l-shape-kitchen/l-shape-modular-kitchen',
   '/projects',
-  '/projects/kitchen-batch-nagercoil',
-  '/projects/wardrobe-batch-kanyakumari',
+  '/projects/three-bhk-nagercoil',
   '/gallery',
   '/testimonials',
-  '/testimonials/arun-kitchen-studio',
+  '/testimonials/arun-three-bhk-nagercoil',
   '/blog',
-  '/blog/cnc-job-work-rates-nagercoil-2026',
-  '/blog/category/rates-quotes',
+  '/blog/interior-design-cost-nagercoil-2026',
+  '/blog/category/cost-finance',
   '/locations',
   '/showrooms/nagercoil',
   '/services',
-  '/services/cnc-cutting',
-  '/services/panel-processing',
+  '/services/home-interiors',
+  '/services/modular-kitchens',
+  '/services/wardrobes-storage',
+  '/services/office-commercial',
+  '/services/architecture-exteriors',
+  '/services/design-visualisation',
   '/design-and-build',
   '/videos',
   '/referrals',
@@ -33,7 +32,9 @@ const PUBLIC_ROUTES = [
   '/contact',
   '/faq',
   '/careers',
-  '/careers/cnc-machine-operator',
+  '/careers/interior-designer',
+  '/careers/interior-site-supervisor',
+  '/careers/3d-visualiser',
   '/estimate',
   '/style-quiz',
   '/search?q=kitchen',
@@ -53,67 +54,75 @@ test.describe('Public site smoke tests', () => {
     }
   })
 
-  test('homepage renders brand title, hero, navigation and job-work structured sections', async ({ page }) => {
+  test('homepage renders brand title, hero, navigation and interior structured sections', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
-    await expect(page).toHaveTitle(/Gracewood Industry/)
-    await expect(page.locator('header a[aria-label="Gracewood Industry: Home"]').first()).toContainText(/Gracewood\s*Industry/i)
-    await expect(page.locator('h1').first()).toContainText('You design it. We machine it.')
+    await expect(page).toHaveTitle(/Jacob Design Studio/)
+    await expect(page.locator('header a[aria-label="Jacob Design Studio: Home"]').first()).toContainText(/Jacob/i)
+    await expect(page.locator('h1').first()).toContainText(
+      /Spaces that feel like you|See your rooms before we build them|Kitchens, wardrobes & living spaces made to fit|Transparent packages\. No surprises\./,
+    )
     for (const heading of [
-      /B2B CNC job work & panel processing/i,
-      /Price list/i,
-      /What we machine/i,
-      /500\+ jobs machined/i,
-      /Inside our nagercoil job-work factory/i,
-      /Trade guides & job-work notes/i,
+      /Interior Design & Build in Nagercoil/i,
+      /Our Packages/i,
+      /Explore Our Rooms/i,
+      /From Brief to Beautiful Handover/i,
+      /Spaces Designed & Delivered/i,
+      /Inside our Nagercoil studio & workshop/i,
+      /Design Ideas & Studio Notes/i,
     ]) {
       await expect(page.getByRole('heading', { name: heading }).first(), `home heading ${heading}`).toBeVisible()
     }
     for (const label of [
-      'Double Side Laminate',
-      'Single Side Laminate',
-      'Acrylic – Single Side Laminated',
-      'Multiwood – Laminated',
-      'Cutting Charge',
-      'Acrylic Cutting Charge',
-      '2MM Edgeband Lipping',
-      '0.8MM Edgeband Lipping',
-      'Holes',
-      'Connector Drill Charge',
-      'Factory Assembling',
-      'Installation Charge - On Site',
+      'L-Shape Kitchen',
+      'Parallel Kitchen',
+      'Hinged Wardrobe',
+      'False Ceiling',
+      'Vitrified Tiling',
+      'Electrical Point',
+      'Smart Switch Point',
     ]) {
       await expect(page.getByText(label, { exact: true }).first(), `home rate ${label}`).toBeVisible()
     }
-  })
-
-  test('offers page lists every price separately with the rate-card poster and table', async ({ page }) => {
-    await page.goto('/offers', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1')).toContainText('Price List')
-    for (const label of ['Double Side Laminate', 'Single Side Laminate', 'Acrylic Cutting Charge', '2MM Edgeband Lipping', 'Installation Charge - On Site']) {
-      await expect(page.getByText(label, { exact: true }).first(), `offers ${label}`).toBeVisible()
-    }
-    for (const amount of ['₹340', '₹170', '₹500', '₹700', '₹350', '₹450', '₹9', '₹8', '₹25', '₹150']) {
+    for (const amount of ['₹2,100', '₹1,650', '₹95', '₹38,000', '₹2,400']) {
       await expect(page.locator('main')).toContainText(amount)
     }
-    await expect(page.getByRole('heading', { name: 'Price list at a glance' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Our full price list on one card' })).toBeVisible()
-    await expect(page.locator('a[href="/rates/gracewood-price-list.png"][download]').first()).toBeVisible()
   })
 
-  test('legacy package detail URLs redirect to the price list', async ({ page, request }) => {
-    const res = await request.get('/offers/complete-panel-kit', { maxRedirects: 0 })
+  test('offers page lists every package and rate separately with inclusions and office fit-outs', async ({ page }) => {
+    await page.goto('/offers', { waitUntil: 'networkidle' })
+    await expect(page.locator('h1')).toContainText('Interior Packages & Offers')
+    for (const label of ['Essential Interiors', 'Premium Interiors', 'Luxe Interiors', 'Most popular']) {
+      await expect(page.getByText(label, { exact: true }).first(), `offers ${label}`).toBeVisible()
+    }
+    for (const amount of ['₹1,499', '₹2,499', '₹4,999', '₹1,999', '₹3,499', '₹5,999']) {
+      await expect(page.locator('main')).toContainText(amount)
+    }
+    await expect(page.getByRole('heading', { name: 'What’s included in each package' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Office & Commercial Fit-out Packages' })).toBeVisible()
+    for (const label of ['Starter Office', 'Corporate', 'Flagship']) {
+      await expect(page.getByRole('heading', { name: label }).first(), `office package ${label}`).toBeVisible()
+    }
+    for (const label of ['Design & Lookbook', 'Modular Kitchen', 'Wardrobes & Storage', 'Site Execution & Handover']) {
+      await expect(page.locator('main').getByText(label, { exact: true }).first(), `inclusion ${label}`).toBeVisible()
+    }
+    await expect(page.getByRole('heading', { name: 'Build your own package' })).toBeVisible()
+    await expect(page.locator('main')).toContainText(/Indicative starting rate per sq\.ft of built-up area/i)
+  })
+
+  test('legacy package detail URLs redirect to the offers page', async ({ page, request }) => {
+    const res = await request.get('/offers/premium-interiors', { maxRedirects: 0 })
     expect(res.status()).toBe(308)
     expect(res.headers()['location']).toBe('/offers')
-    await page.goto('/offers/complete-panel-kit', { waitUntil: 'networkidle' })
+    await page.goto('/offers/premium-interiors', { waitUntil: 'networkidle' })
     await expect(page).toHaveURL(/\/offers$/)
-    await expect(page.locator('h1')).toContainText('Price List')
+    await expect(page.locator('h1')).toContainText('Interior Packages & Offers')
   })
 
-  test('product model page shows description, rate and opens the enquiry modal', async ({ page }) => {
-    await page.goto('/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1')).toContainText('Pressed Laminate Kitchen Shutter')
-    await expect(page.locator('main')).toContainText('On request')
-    await page.getByRole('button', { name: /Get a Quote for This Component/i }).first().click()
+  test('product model page shows description, price and opens the enquiry modal', async ({ page }) => {
+    await page.goto('/products/kitchen/l-shape-kitchen/l-shape-modular-kitchen', { waitUntil: 'networkidle' })
+    await expect(page.locator('h1')).toContainText('L-Shape Modular Kitchen')
+    await expect(page.locator('main')).toContainText('₹2,10,000')
+    await page.getByRole('button', { name: /Get a Quote for This Design/i }).first().click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
     await expect(dialog.locator('form')).toBeVisible()
@@ -121,19 +130,20 @@ test.describe('Public site smoke tests', () => {
     await expect(dialog).toBeHidden()
   })
 
-  test('estimate page renders the job-work estimator', async ({ page }) => {
+  test('estimate page renders the interior cost estimator', async ({ page }) => {
     await page.goto('/estimate', { waitUntil: 'networkidle' })
-    await expect(page.locator('body')).toContainText('Enter quantities for anything on our price list')
+    await expect(page.locator('body')).toContainText('Indicative total for planning only')
+    await expect(page.locator('body')).toContainText('Enter quantities for any item above to see an indicative total.')
   })
 
   test('GEO endpoints: llms.txt, llms-full.txt and robots.txt expose AI crawler policy', async ({ request }) => {
     const llms = await request.get('/llms.txt')
     expect(llms.ok()).toBeTruthy()
-    expect(await llms.text()).toContain('# Gracewood Industry')
+    expect(await llms.text()).toContain('# Jacob Design Studio')
 
     const full = await request.get('/llms-full.txt')
     expect(full.ok()).toBeTruthy()
-    expect(await full.text()).toContain('## Price list')
+    expect(await full.text()).toContain('## Offers & indicative rates')
 
     const robots = await request.get('/robots.txt')
     const robotsTxt = await robots.text()
@@ -146,55 +156,52 @@ test.describe('Public site smoke tests', () => {
     const retiredCity = await request.get('/locations/kanyakumari', { maxRedirects: 0 })
     expect(retiredCity.status()).toBe(308)
     expect(retiredCity.headers()['location']).toContain('/locations')
-    const retiredService = await request.get('/locations/tirunelveli/services/cnc-cutting', { maxRedirects: 0 })
+    const retiredService = await request.get('/locations/tirunelveli/services/modular-kitchens', { maxRedirects: 0 })
     expect(retiredService.status()).toBe(308)
-    expect(retiredService.headers()['location']).toBe('/services/cnc-cutting')
+    expect(retiredService.headers()['location']).toBe('/services/modular-kitchens')
     const nagercoilAlias = await request.get('/locations/nagercoil', { maxRedirects: 0 })
     expect(nagercoilAlias.status()).toBe(308)
     expect(nagercoilAlias.headers()['location']).toBe('/showrooms/nagercoil')
 
-    await page.goto('/blog/cnc-job-work-rates-nagercoil-2026', { waitUntil: 'networkidle' })
+    await page.goto('/blog/interior-design-cost-nagercoil-2026', { waitUntil: 'networkidle' })
     await expect(page.locator('body')).toContainText('Quick answer')
     await expect(page.locator('body')).toContainText('Key takeaways')
   })
 
-  test('D’LIFE-parity pages: search, testimonials detail, how job work works, videos & referrals', async ({ page }) => {
+  test('D’LIFE-parity pages: search, testimonial detail, design & build, videos & referrals', async ({ page }) => {
     await page.goto('/search?q=kitchen', { waitUntil: 'networkidle' })
     await expect(page.locator('body')).toContainText('results for')
     await expect(page.locator('body')).toContainText('Kitchen')
 
-    await page.goto('/testimonials/arun-kitchen-studio', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('TRADE PARTNER TESTIMONIALS')
+    await page.goto('/testimonials/arun-three-bhk-nagercoil', { waitUntil: 'networkidle' })
+    await expect(page.locator('h1').first()).toContainText(/CLIENT\s+TESTIMONIALS/)
     await expect(page.locator('main')).toContainText('Arun K.')
 
     await page.goto('/design-and-build', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('How Job Work Works')
-    await expect(page.locator('main')).toContainText('From Cut List to Labelled Panels')
+    await expect(page.locator('h1').first()).toContainText('How Design & Build Works')
+    await expect(page.locator('main')).toContainText('From First Visit to Handover, One Team')
 
     await page.goto('/videos', { waitUntil: 'networkidle' })
     await expect(page.locator('h1').first()).toContainText('VIDEO GALLERY')
-    await expect(page.locator('main')).toContainText('CNC cutting in close-up')
+    await expect(page.locator('main')).toContainText('Inside our Nagercoil studio: where your design begins')
 
     await page.goto('/referrals', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('Trade Partner Programme')
-    await expect(page.locator('main')).toContainText('Refer a job-work batch')
+    await expect(page.locator('h1').first()).toContainText(/Design Partner\s+Programme/i)
+    await expect(page.locator('main')).toContainText('Refer')
   })
 
   test('unknown routes return the branded 404 page with helpful links', async ({ page }) => {
     const res = await page.goto('/this-page-does-not-exist', { waitUntil: 'networkidle' })
     expect(res?.status()).toBe(404)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('never cut')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('never designed')
     await page.getByRole('link', { name: 'Back to home' }).click()
     await expect(page).toHaveURL(/\/$/)
   })
 
-  test('legacy Firebase URLs redirect permanently to their new pages', async ({ request }) => {
+  test('legacy URLs redirect permanently to their new pages', async ({ request }) => {
     const redirects: [string, string][] = [
-      ['/cnc_cutting.html', '/services/cnc-cutting'],
-      ['/panel_processing.html', '/services/panel-processing'],
-      ['/furniture_manufacturing.html', '/products'],
-      ['/assembly.html', '/products'],
-      ['/quality_control.html', '/services/quality-control'],
+      ['/packages', '/offers'],
+      ['/jobs', '/careers'],
       ['/index.html', '/'],
     ]
     for (const [from, to] of redirects) {

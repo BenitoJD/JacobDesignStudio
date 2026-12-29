@@ -16,23 +16,23 @@ test.describe('Lead forms & job applications', () => {
     const name = `${TEST_PREFIX} Contact`
     await page.goto('/contact?utm_source=e2e&utm_medium=playwright&utm_campaign=qa-suite', { waitUntil: 'networkidle' })
     const form = page.locator('#contact-form')
-    await expect(form).toContainText('Send your cut list for a quote')
+    await expect(form).toContainText('Tell us about your space')
     await expect(form).toContainText('Step 1 of 3')
 
-    // Step 1: city is required, then pick the job type and batch size chips
+    // Step 1: city is required, then pick the property type and home size chips
     await form.locator('input[name="city"]').fill('')
     await form.getByRole('button', { name: /^Continue/ }).click()
     await expect(form.getByRole('alert')).toContainText('Please enter your city or town')
 
     await form.locator('input[name="city"]').fill('Nagercoil')
-    await form.getByRole('button', { name: 'Complete panel kit', exact: true }).click()
-    await form.getByRole('button', { name: '11–25 sheets', exact: true }).click()
+    await form.getByRole('button', { name: 'Villa / independent house', exact: true }).click()
+    await form.getByRole('button', { name: '3 BHK', exact: true }).click()
     await form.getByRole('button', { name: /^Continue/ }).click()
 
-    // Step 2: order value band, timeline and cut-list notes
+    // Step 2: budget band, timeline and requirement notes
     await expect(form).toContainText('Step 2 of 3')
-    await form.getByRole('button', { name: '₹50,000–₹1 Lakh', exact: true }).click()
-    await form.getByRole('button', { name: '1–3 weeks', exact: true }).click()
+    await form.getByRole('button', { name: '₹10–15 Lakh', exact: true }).click()
+    await form.getByRole('button', { name: 'Within 1–3 months', exact: true }).click()
     await form.locator('textarea[name="message"]').fill('E2E automated enquiry: please ignore.')
     await form.getByRole('button', { name: /^Continue/ }).click()
 
@@ -60,8 +60,8 @@ test.describe('Lead forms & job applications', () => {
 
     // Success state
     await expect(form.getByText('Thank you, TST-QA!')).toBeVisible({ timeout: 15000 })
-    await expect(form).toContainText(/GW-\d{5}/)
-    await expect(form.getByRole('link', { name: /Continue on WhatsApp/ })).toHaveAttribute('href', /wa\.me\/916374043346/)
+    await expect(form).toContainText(/JD-\d{5}/)
+    await expect(form.getByRole('link', { name: /Continue on WhatsApp/ })).toHaveAttribute('href', /wa\.me\/919344555508/)
 
     // Persisted lead + attribution + consent
     const payload = await testPayload()
@@ -88,9 +88,9 @@ test.describe('Lead forms & job applications', () => {
     expect(errors).toEqual([])
   })
 
-  test('callback form on the offers page creates a callback lead', async ({ page }) => {
+  test('callback form creates a callback lead', async ({ page }) => {
     const phone = uniquePhone()
-    await page.goto('/offers#callback', { waitUntil: 'networkidle' })
+    await page.goto('/style-quiz#callback', { waitUntil: 'networkidle' })
     await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window
     const form = page.locator('#callback form')
     await form.locator('button[type="submit"]').click()
@@ -110,8 +110,8 @@ test.describe('Lead forms & job applications', () => {
 
   test('product enquiry modal carries the product name into the lead', async ({ page }) => {
     const phone = uniquePhone()
-    await page.goto('/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', { waitUntil: 'networkidle' })
-    await page.getByRole('button', { name: /Get a Quote for This Component/i }).first().click()
+    await page.goto('/products/kitchen/l-shape-kitchen/l-shape-modular-kitchen', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: /Get a Quote for This Design/i }).first().click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
     await page.waitForTimeout(1300)
@@ -127,20 +127,20 @@ test.describe('Lead forms & job applications', () => {
     const payload = await testPayload()
     const found = await payload.find({ collection: 'leads', where: { phone: { equals: `+91${phone}` } }, limit: 1, depth: 0 })
     expect(found.docs[0]?.source).toBe('product_enquiry')
-    expect(found.docs[0]?.interestLabel).toContain('Pressed Laminate Kitchen Shutter')
+    expect(found.docs[0]?.interestLabel).toContain('L-Shape Modular Kitchen')
   })
 
-  test('/contact?package=complete-panel-kit opens the standard quote form with price-list context', async ({ page }) => {
+  test('/contact?package=premium-interiors opens the standard quote form with package context', async ({ page }) => {
     const phone = uniquePhone()
-    await page.goto('/contact?package=complete-panel-kit', { waitUntil: 'networkidle' })
+    await page.goto('/contact?package=premium-interiors', { waitUntil: 'networkidle' })
     const form = page.locator('#contact-form')
-    await expect(form).toContainText('Send your cut list for a quote')
+    await expect(form).toContainText('Tell us about your space')
     await expect(form.locator('input[name="city"]')).toHaveValue('Nagercoil')
 
     await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window
     await fillFullLeadForm(form, { name: `${TEST_PREFIX} Price`, phone })
     await expect(form.getByText('Thank you, TST-QA!')).toBeVisible({ timeout: 15000 })
-    await expect(form).toContainText(/GW-\d{5}/)
+    await expect(form).toContainText(/JD-\d{5}/)
 
     const payload = await testPayload()
     const found = await payload.find({ collection: 'leads', where: { phone: { equals: `+91${phone}` } }, limit: 1, depth: 0 })
@@ -150,7 +150,7 @@ test.describe('Lead forms & job applications', () => {
   })
 
   test('careers page: application requires consent, accepts a PDF CV and stores it privately', async ({ page }) => {
-    await page.goto('/careers/cnc-machine-operator', { waitUntil: 'networkidle' })
+    await page.goto('/careers/interior-designer', { waitUntil: 'networkidle' })
     await page.waitForTimeout(1300)
     const form = page.locator('#apply form')
     await form.locator('input[name="name"]').fill(`${TEST_PREFIX} Applicant`)
