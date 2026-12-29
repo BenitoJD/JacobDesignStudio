@@ -17,18 +17,17 @@ const DEVICES = [
 const ROUTES = [
   '/',
   '/offers',
-  '/offers/complete-panel-kit',
   '/products',
-  '/products/kitchen-components',
-  '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter',
+  '/products/kitchen',
+  '/products/kitchen/l-shape-kitchen/l-shape-modular-kitchen',
   '/projects',
-  '/projects/kitchen-batch-nagercoil',
+  '/projects/three-bhk-nagercoil',
   '/gallery',
   '/blog',
-  '/blog/cnc-job-work-rates-nagercoil-2026',
+  '/blog/interior-design-cost-nagercoil-2026',
   '/locations',
   '/showrooms/nagercoil',
-  '/services/cnc-cutting',
+  '/services/home-interiors',
   '/design-and-build',
   '/videos',
   '/referrals',
@@ -36,15 +35,15 @@ const ROUTES = [
   '/factory',
   '/contact',
   '/faq',
-  '/careers/cnc-machine-operator',
-  '/testimonials/arun-kitchen-studio',
+  '/careers/interior-designer',
+  '/testimonials/arun-three-bhk-nagercoil',
   '/estimate',
   '/style-quiz',
   '/search?q=kitchen',
   '/sitemap',
 ]
 
-const FOLD_ROUTES = ['/', '/offers', '/offers/complete-panel-kit', '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', '/gallery', '/blog/cnc-job-work-rates-nagercoil-2026', '/locations', '/design-and-build', '/contact', '/estimate']
+const FOLD_ROUTES = ['/', '/offers', '/products/kitchen', '/products/kitchen/l-shape-kitchen/l-shape-modular-kitchen', '/gallery', '/blog/interior-design-cost-nagercoil-2026', '/locations', '/design-and-build', '/contact', '/estimate']
 
 test.describe('Responsive: no horizontal overflow on any device shape', () => {
   for (const d of DEVICES) {
@@ -78,7 +77,7 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
       const page = await ctx.newPage()
       await page.goto('/', { waitUntil: 'load' })
       const menuBtn = page.locator('button[aria-label="Open menu"]:visible').first()
-      const componentsBtn = page.locator('header nav[aria-label="Primary"]').getByRole('button', { name: /^Components/i })
+      const productsBtn = page.locator('header nav[aria-label="Primary"]').getByRole('button', { name: /^Products/i })
       const bottomNav = page.locator('nav[aria-label="Mobile quick links"]')
       const belowDesktop = w < 992
       const belowPhone = w < 468
@@ -89,13 +88,13 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
 
       if (belowPhone) {
         await expect(bottomNav).toBeVisible()
-        await expect(bottomNav.getByRole('link', { name: /rates/i })).toBeVisible()
+        await expect(bottomNav.getByRole('link', { name: /offers/i })).toBeVisible()
       } else {
         await expect(bottomNav).toBeHidden()
       }
 
       if (belowDesktop) {
-        await expect(componentsBtn).toBeHidden()
+        await expect(productsBtn).toBeHidden()
         // Mobile hamburger strip is a 60px column flush to the right edge at 469–991px
         if (w >= 469) {
           const strip = page.locator('header button[aria-controls="gw-mobile-drawer"]:visible').first()
@@ -104,8 +103,8 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
           expect(Math.round(stripBox!.width)).toBe(60)
         }
       } else {
-        await expect(componentsBtn).toBeVisible()
-        await expect(page.locator('header nav[aria-label="Primary"]').getByRole('link', { name: /^price list$/i })).toBeVisible()
+        await expect(productsBtn).toBeVisible()
+        await expect(page.locator('header nav[aria-label="Primary"]').getByRole('link', { name: /^offers$/i })).toBeVisible()
         // Search lives inside the menu drawer, not in the desktop top strip
         await expect(page.locator('header a[href="/search"]:visible')).toHaveCount(0)
       }
@@ -258,7 +257,7 @@ test.describe('Responsive: laptop widths (992–1760px)', () => {
     const page = await ctx.newPage()
     for (const w of [1024, 1200, 1280, 1366]) {
       await page.setViewportSize({ width: w, height: 800 })
-      await page.goto(`${LAPTOP_BASE}/products/kitchen-components`, { waitUntil: 'load', timeout: 60000 })
+      await page.goto(`${LAPTOP_BASE}/products/kitchen`, { waitUntil: 'load', timeout: 60000 })
       const res = await page.evaluate(() => {
         const desktopRow = Array.from(document.querySelectorAll('main div')).find(
           (el) => String(el.className).includes('grid-cols-12') && getComputedStyle(el).display === 'grid' && el.getBoundingClientRect().width > 0,
@@ -287,14 +286,14 @@ test.describe('Responsive: laptop widths (992–1760px)', () => {
 const A11Y_ROUTES = [
   '/',
   '/offers',
-  '/offers/complete-panel-kit',
   '/products',
-  '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter',
+  '/products/kitchen',
+  '/products/kitchen/l-shape-kitchen/l-shape-modular-kitchen',
   '/projects',
-  '/projects/kitchen-batch-nagercoil',
+  '/projects/three-bhk-nagercoil',
   '/gallery',
   '/blog',
-  '/blog/cnc-job-work-rates-nagercoil-2026',
+  '/blog/interior-design-cost-nagercoil-2026',
   '/locations',
   '/showrooms/nagercoil',
   '/design-and-build',
@@ -305,11 +304,11 @@ const A11Y_ROUTES = [
   '/contact',
   '/faq',
   '/careers',
-  '/careers/cnc-machine-operator',
+  '/careers/interior-designer',
   '/estimate',
   '/style-quiz',
   '/search?q=kitchen',
-  '/testimonials/arun-kitchen-studio',
+  '/testimonials/arun-three-bhk-nagercoil',
   '/sitemap',
   '/thank-you',
 ]
@@ -355,7 +354,7 @@ test('content & accessibility baseline: lang, single H1, unique IDs, image alts,
 
 test('no console or runtime errors on key pages (mobile & desktop)', async ({ browser }) => {
   test.setTimeout(180000)
-  const routes = ['/', '/offers', '/offers/complete-panel-kit', '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', '/gallery', '/estimate', '/contact', '/style-quiz', '/search?q=kitchen', '/blog/cnc-job-work-rates-nagercoil-2026', '/locations', '/videos', '/testimonials']
+  const routes = ['/', '/offers', '/products/kitchen/l-shape-kitchen/l-shape-modular-kitchen', '/gallery', '/estimate', '/contact', '/style-quiz', '/search?q=kitchen', '/blog/interior-design-cost-nagercoil-2026', '/locations', '/videos', '/testimonials']
   for (const [w, h, mobile] of [
     [390, 844, true],
     [1440, 900, false],

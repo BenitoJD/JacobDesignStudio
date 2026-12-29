@@ -25,8 +25,8 @@ test.describe('Lead forms & job applications', () => {
     await expect(form.getByRole('alert')).toContainText('Please enter your city or town')
 
     await form.locator('input[name="city"]').fill('Nagercoil')
-    await form.getByRole('button', { name: 'Villa / independent house', exact: true }).click()
-    await form.getByRole('button', { name: '3 BHK', exact: true }).click()
+    await form.getByRole('group', { name: 'What kind of space is this?' }).getByRole('button', { name: 'Villa / independent house', exact: true }).click()
+    await form.getByRole('group', { name: 'Home size / BHK' }).getByRole('button', { name: '3 BHK', exact: true }).click()
     await form.getByRole('button', { name: /^Continue/ }).click()
 
     // Step 2: budget band, timeline and requirement notes

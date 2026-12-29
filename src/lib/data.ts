@@ -96,7 +96,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsView> => {
     mapsUrl: SITE_FALLBACK.mapsUrl,
     hours: SITE_FALLBACK.hours,
     instagram: SITE_FALLBACK.instagram,
-    tickerCities: ['Nagercoil · Kanyakumari · Tirunelveli', 'Interior Design & Build Studio', 'Mon–Sat · 9:30 AM – 7:00 PM', 'Design Lookbook · 3D Renders · Turnkey Interiors'],
+    tickerCities: ['Nagercoil · Kanyakumari · Tirunelveli', 'Mon–Sat · 9:30 AM – 7:00 PM', 'Design Lookbook'],
     trustStats: FALLBACK_STATS,
     analytics: {},
     seo: {

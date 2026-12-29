@@ -8,7 +8,7 @@ const slug = `tst-blocks-e2e-${stamp}`
 const blankSlug = `tst-blocks-editor-${stamp}`
 
 const editorUser = {
-  email: `tst-blocks-editor-${stamp}@gracewood.test`,
+  email: `tst-blocks-editor-${stamp}@jacob.test`,
   password: 'BlockE2E123!',
   name: 'Blocks E2E Editor',
   role: 'editor' as const,
@@ -58,7 +58,7 @@ test.describe('Content blocks, admin authentication & public rendering', () => {
         ? [
             block('imageWithCaption', {
               image: mediaId,
-              altText: 'Finished Gracewood kitchen',
+              altText: 'Finished Jacob kitchen',
               caption: 'A finished kitchen',
             }),
           ]
@@ -263,7 +263,7 @@ test.describe('Content blocks, admin authentication & public rendering', () => {
     if (mediaId) {
       const figure = page.locator('.gw-block.gw-figure').first()
       await expect(figure).toBeVisible()
-      await expect(figure.locator('img')).toHaveAttribute('alt', 'Finished Gracewood kitchen')
+      await expect(figure.locator('img')).toHaveAttribute('alt', 'Finished Jacob kitchen')
       await expect(figure.locator('figcaption')).toHaveText('A finished kitchen')
     }
 

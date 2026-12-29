@@ -14,15 +14,6 @@ export function trackErrors(page: Page): string[] {
 /** Browser-side overflow audit: no document-level horizontal scroll and no unclipped element outside the viewport. */
 export function overflowSnapshot() {
   const vw = window.innerWidth
-  const clipped = (el: Element) => {
-    let p = el.parentElement
-    while (p && p !== document.body) {
-      const cs = getComputedStyle(p)
-      if (/(auto|scroll|hidden|clip)/.test(cs.overflowX)) return true
-      p = p.parentElement
-    }
-    return false
-  }
   const offenders: { tag: string; cls: string; text: string; left: number; right: number }[] = []
   for (const el of Array.from(document.querySelectorAll('body *'))) {
     const cs = getComputedStyle(el)
@@ -32,7 +23,17 @@ export function overflowSnapshot() {
     const right = r.right + window.scrollX
     const left = r.left + window.scrollX
     if (right > vw + 1.5 || left < -1.5) {
-      if (clipped(el) || r.width <= 2 || r.height <= 2 || el.closest('.sr-only')) continue
+      let clipped = false
+      let p = el.parentElement
+      while (p && p !== document.body) {
+        const pcs = getComputedStyle(p)
+        if (/(auto|scroll|hidden|clip)/.test(pcs.overflowX)) {
+          clipped = true
+          break
+        }
+        p = p.parentElement
+      }
+      if (clipped || r.width <= 2 || r.height <= 2 || el.closest('.sr-only')) continue
       offenders.push({
         tag: el.tagName.toLowerCase(),
         cls: String((el as HTMLElement).className || '').slice(0, 60),

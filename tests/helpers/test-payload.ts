@@ -1,11 +1,33 @@
-import { getPayload, type Payload } from 'payload'
-import config from '../../src/payload.config'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import type { Payload } from 'payload'
 
 let cached: Promise<Payload> | null = null
+let configPromise: Promise<unknown> | null = null
+
+function loadConfig() {
+  if (!configPromise) {
+    configPromise = (async () => {
+      // Load the TypeScript Payload config through tsx's isolated loader so plain
+      // `npx playwright test` resolves the app's extensionless Next.js imports.
+      const { tsImport } = await import('tsx/esm/api')
+      const parent = pathToFileURL(path.resolve(process.cwd(), 'tests/helpers/test-payload.ts')).href
+      const mod = await tsImport('../../src/payload.config', parent)
+      return await (mod.default as Promise<unknown>)
+    })()
+  }
+  return configPromise
+}
 
 /** Shared Payload instance for integration/E2E tests (local dev database). */
 export function testPayload(): Promise<Payload> {
-  if (!cached) cached = getPayload({ config })
+  if (!cached) {
+    cached = (async () => {
+      const { getPayload } = await import('payload')
+      const config = await loadConfig()
+      return getPayload({ config: config as never })
+    })()
+  }
   return cached
 }
 

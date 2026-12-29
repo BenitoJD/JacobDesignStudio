@@ -76,9 +76,8 @@ async function main() {
       header: {
         tickerCities: [
           { city: 'Nagercoil · Kanyakumari · Tirunelveli' },
-          { city: 'Interior Design & Build Studio' },
           { city: 'Mon–Sat · 9:30 AM – 7:00 PM' },
-          { city: 'Design Lookbook · 3D Renders · Turnkey Interiors' },
+          { city: 'Design Lookbook' },
         ],
       },
       socials: {

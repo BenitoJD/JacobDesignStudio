@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test'
-import { cleanupE2EData, fillFullLeadForm, trackErrors } from '../helpers/e2e'
+import { cleanupE2EData, trackErrors } from '../helpers/e2e'
 import { TEST_PREFIX, testPayload, uniqueIp, uniquePhone } from '../helpers/test-payload'
 
 test.use({ extraHTTPHeaders: { 'x-forwarded-for': uniqueIp('173') } })
 
-test.describe('Conversion tools: estimator, finish finder, gallery, filters, search & guides', () => {
+test.describe('Conversion tools: estimator, style quiz, gallery, filters, search & guides', () => {
   test.afterAll(async () => {
     await cleanupE2EData()
   })
@@ -15,51 +15,50 @@ test.describe('Conversion tools: estimator, finish finder, gallery, filters, sea
     const aside = page.locator('main aside')
     await expect(aside).toContainText('₹0')
 
-    await page.getByLabel('Double Side Laminate', { exact: true }).fill('2') // 2 × 340 = 680
-    await page.getByLabel('Cutting Charge', { exact: true }).fill('1') // + 350 = 1030
-    await page.getByLabel('2MM Edgeband Lipping', { exact: true }).fill('10') // + 90 = 1120
-    await expect(aside).toContainText('₹1,120')
-    await expect(aside).toContainText('Double Side Laminate × 2')
+    await page.getByLabel('L-Shape Kitchen', { exact: true }).fill('2') // 2 × 2,100 = 4,200
+    await page.getByLabel('False Ceiling', { exact: true }).fill('10') // 10 × 95 = 950 → 5,150
+    await expect(aside).toContainText('₹5,150')
+    await expect(aside).toContainText('L-Shape Kitchen × 2')
 
     const waHref = await aside.getByRole('link', { name: /Send estimate on WhatsApp/ }).getAttribute('href')
-    expect(decodeURIComponent(waHref || '')).toContain('₹1,120')
+    expect(decodeURIComponent(waHref || '')).toContain('₹5,150')
 
     await aside.getByRole('button', { name: /Reset quantities/ }).click()
     await expect(aside).toContainText('₹0')
     expect(errors).toEqual([])
   })
 
-  test('price calculator: per-Sq.ft assembly and laminate rates compute correctly', async ({ page }) => {
+  test('price calculator: per-Sq.ft wardrobe and painting rates compute correctly', async ({ page }) => {
     await page.goto('/estimate', { waitUntil: 'networkidle' })
     const aside = page.locator('main aside')
-    await page.getByLabel('Single Side Laminate', { exact: true }).fill('3') // 510
-    await page.getByLabel('Factory Assembling', { exact: true }).fill('100') // 15,000
-    await expect(aside).toContainText('₹15,510')
-    await expect(aside).toContainText('Single Side Laminate × 3')
-    await expect(aside).toContainText('Factory Assembling × 100')
+    await page.getByLabel('Hinged Wardrobe', { exact: true }).fill('3') // 3 × 1,650 = 4,950
+    await page.getByLabel('Interior Painting', { exact: true }).fill('100') // 100 × 38 = 3,800 → 8,750
+    await expect(aside).toContainText('₹8,750')
+    await expect(aside).toContainText('Hinged Wardrobe × 3')
+    await expect(aside).toContainText('Interior Painting × 100')
   })
 
-  test('finish finder: moisture-safe answers produce Coastal, result CTA creates a quiz lead, retake resets', async ({ page }) => {
+  test('style quiz: coastal answers produce Coastal, result CTA creates a quiz lead, retake resets', async ({ page }) => {
     test.setTimeout(90000)
     await page.goto('/style-quiz', { waitUntil: 'networkidle' })
-    const coastal = [
-      'Wash-area, utility and humid rooms',
-      'BWP marine ply, WPC or PVC foam board',
-      'Moisture-resistant PVC or ABS on all sealed edges',
-      'Sealed edges that hold up to humidity',
-      'Sealed, moisture-safe boring for humid rooms',
-      'Medium batches of moisture-resistant shutters and backs',
+    const answers = [
+      'On a breezy sofa with sea-coloured cushions and open windows',
+      'Sea-breeze whites, aqua and sand',
+      'Moisture-resistant boards with easy-clean laminates',
+      'Breezy whites and aqua kitchen with easy-clean counters and moisture-proof wardrobes',
+      'Airy daylight with sheer curtains and a cool sea breeze',
+      'We live near the coast and want cool, breezy, easy-care rooms',
     ]
-    for (const [i, label] of coastal.entries()) {
+    for (const [i, label] of answers.entries()) {
       await expect(page.getByText(`Question ${i + 1} of 6`)).toBeVisible()
       await page.getByRole('button', { name: new RegExp(label) }).click()
     }
-    await expect(page.getByText('Your material profile')).toBeVisible()
+    await expect(page.getByText('Your interior style', { exact: true })).toBeVisible()
     await expect(page.locator('h2', { hasText: 'Coastal' }).first()).toBeVisible()
-    await expect(page.locator('main')).toContainText('Retake finish finder')
+    await expect(page.locator('main')).toContainText('Retake style quiz')
 
-    // Result CTA reveals the compact quote form
-    await page.getByRole('button', { name: /Send my cut list for a quote/ }).first().click()
+    // Result CTA reveals the compact lookbook quote form
+    await page.getByRole('button', { name: /Get my personalised lookbook/ }).first().click()
     const form = page.locator('#quiz-lead-form form')
     await expect(form).toBeVisible()
     await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window
@@ -73,110 +72,112 @@ test.describe('Conversion tools: estimator, finish finder, gallery, filters, sea
     const payload = await testPayload()
     const leads = await payload.find({ collection: 'leads', where: { phone: { equals: `+91${phone}` } }, limit: 1, depth: 0 })
     expect(leads.docs[0]?.source).toBe('style_quiz')
-    expect(leads.docs[0]?.interestLabel).toBe('Finish finder: Coastal')
+    expect(leads.docs[0]?.interestLabel).toBe('Style quiz: Coastal')
     expect((leads.docs[0]?.estimateSnapshot as { style?: string })?.style).toBe('Coastal')
 
     // Retake resets to question 1
-    await page.getByRole('button', { name: /Retake finish finder/ }).click()
+    await page.getByRole('button', { name: /Retake style quiz/ }).click()
     await expect(page.getByText('Question 1 of 6')).toBeVisible()
   })
 
   test('gallery: filters narrow results, stay URL-synced, lightbox supports keyboard navigation', async ({ page }) => {
     await page.goto('/gallery', { waitUntil: 'networkidle' })
     const count = page.locator('main p[aria-live="polite"]')
-    await expect(count).toContainText('Showing 16 of 27 photos')
+    await expect(count).toContainText('Showing 16 of 30 photos')
 
-    // Process filter: Edge Banding
-    await page.getByRole('button', { name: 'Edge Banding', exact: true }).click()
-    await expect(count).toContainText('Showing 4 of 4 photos (filtered)')
-    await expect(page).toHaveURL(/room=Edge\+Banding/)
+    // Room filter: Kitchen
+    await page.getByRole('button', { name: 'Kitchen', exact: true }).click()
+    await expect(count).toContainText('Showing 5 of 5 photos (filtered)')
+    await expect(page).toHaveURL(/room=Kitchen/)
 
     // Lightbox arrows
     await page.locator('main ul li button').first().click()
     const dialog = page.getByRole('dialog', { name: 'Photo viewer' })
     await expect(dialog).toBeVisible()
-    await expect(dialog).toContainText('1 / 4')
+    await expect(dialog).toContainText('1 / 5')
     await dialog.getByRole('button', { name: 'Next photo' }).click()
-    await expect(dialog).toContainText('2 / 4')
+    await expect(dialog).toContainText('2 / 5')
     await dialog.getByRole('button', { name: 'Previous photo' }).click()
-    await expect(dialog).toContainText('1 / 4')
+    await expect(dialog).toContainText('1 / 5')
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
 
-    // Combine with finish filter
-    await page.getByRole('button', { name: 'Production', exact: true }).click()
+    // Combine with style filter
+    await page.getByRole('button', { name: 'Warm Minimal', exact: true }).click()
     await expect(count).toContainText('Showing 1 of 1 photos (filtered)')
-    await expect(page).toHaveURL(/style=Production/)
+    await expect(page).toHaveURL(/style=Warm\+Minimal/)
 
-    // Reset all filters through the "All" chips (Process row first, then toggle Finish off)
+    // Reset room via "All" chip, then toggle style off to clear all filters
     await page.getByRole('button', { name: 'All', exact: true }).first().click()
-    await page.getByRole('button', { name: 'Production', exact: true }).click()
-    await expect(count).toContainText('Showing 16 of 27 photos')
+    await expect(page).toHaveURL(/style=Warm\+Minimal/)
+    await page.getByRole('button', { name: 'Warm Minimal', exact: true }).click()
+    await expect(count).toContainText('Showing 16 of 30 photos')
     await expect(page).not.toHaveURL(/room=|style=/)
 
     // Keyboard navigation inside the lightbox
     await page.locator('main ul li button').first().click()
-    await expect(dialog).toContainText('1 / 27')
+    await expect(dialog).toContainText('1 / 30')
     await page.keyboard.press('ArrowRight')
-    await expect(dialog).toContainText('2 / 27')
+    await expect(dialog).toContainText('2 / 30')
     await page.keyboard.press('ArrowLeft')
-    await expect(dialog).toContainText('1 / 27')
+    await expect(dialog).toContainText('1 / 30')
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
   })
 
-  test('projects: finish & city filters combine, empty state offers a reset', async ({ page }) => {
+  test('projects: style & city filters combine, empty state offers a reset', async ({ page }) => {
     await page.goto('/projects', { waitUntil: 'networkidle' })
-    await expect(page.locator('main')).toContainText('Kitchen Panel Batch for a Nagercoil Studio')
-    await expect(page.locator('main')).toContainText('Wardrobe Carcass Batch for a Kanyakumari Builder')
+    await expect(page.locator('main')).toContainText('Warm Minimal 3 BHK Family Home in Nagercoil')
+    await expect(page.locator('main')).toContainText('Compact Kitchen Makeover in Kanyakumari')
     await page.locator('main').getByRole('link', { name: 'Warm Minimal', exact: true }).click()
     await expect(page).toHaveURL(/style=Warm\+Minimal/)
-    await expect(page.locator('main')).toContainText('Wardrobe Carcass Batch for a Kanyakumari Builder')
-    await expect(page.locator('main')).not.toContainText('Kitchen Panel Batch for a Nagercoil Studio')
-    await page.locator('main').getByRole('link', { name: 'Tirunelveli', exact: true }).click()
-    await expect(page).toHaveURL(/city=Tirunelveli/)
-    await expect(page.getByText('No case studies match those filters yet.')).toBeVisible()
+    await expect(page.locator('main')).toContainText('Warm Minimal 3 BHK Family Home in Nagercoil')
+    await expect(page.locator('main')).not.toContainText('Compact Kitchen Makeover in Kanyakumari')
+    await page.locator('main').getByRole('link', { name: 'Trivandrum', exact: true }).click()
+    await expect(page).toHaveURL(/city=Trivandrum/)
+    await expect(page.getByText('No projects match those filters yet.')).toBeVisible()
     await page.getByRole('link', { name: 'Clear filters' }).click()
     await expect(page).toHaveURL(/\/projects$/)
-    await expect(page.locator('main')).toContainText('Kitchen Panel Batch for a Nagercoil Studio')
+    await expect(page.locator('main')).toContainText('Warm Minimal 3 BHK Family Home in Nagercoil')
   })
 
   test('search: results → destination, empty state, suggestions & browse cards', async ({ page }) => {
     await page.goto('/search', { waitUntil: 'networkidle' })
     await expect(page).toHaveURL(/\/search/)
-    await expect(page.getByRole('heading', { name: 'What do you need machined?' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'What does your space need?' })).toBeVisible()
 
-    await page.locator('#site-search').fill('laminate')
+    await page.locator('#site-search').fill('kitchen')
     await page.getByRole('button', { name: 'Search', exact: true }).click()
-    await expect(page).toHaveURL(/\/search\?q=laminate/)
+    await expect(page).toHaveURL(/\/search\?q=kitchen/)
     await expect(page.locator('main')).toContainText(/results? for/i)
     await expect(page.getByRole('heading', { name: 'Price list' })).toBeVisible()
-    await expect(page.getByText('Double Side Laminate', { exact: true }).first()).toBeVisible()
-    await page.locator('main a[href="/offers#double-side-laminate"]').first().click()
-    await expect(page).toHaveURL(/\/offers#double-side-laminate$/)
+    await expect(page.getByText('L-Shape Kitchen', { exact: true }).first()).toBeVisible()
+    await page.locator('main a[href="/offers#l-shape-kitchen"]').first().click()
+    await expect(page).toHaveURL(/\/offers#l-shape-kitchen$/)
 
     // No-result state with recovery suggestions
     await page.goto('/search?q=zzqqxx', { waitUntil: 'networkidle' })
     await expect(page.getByRole('heading', { name: 'No matches for “zzqqxx”' })).toBeVisible()
-    await page.getByRole('link', { name: 'Cut list', exact: true }).first().click()
-    await expect(page.locator('main')).toContainText(/results? for “Cut list”/i)
+    await page.getByRole('link', { name: 'Modular kitchen', exact: true }).first().click()
+    await expect(page).toHaveURL(/\/search\?q=Modular/)
+    await expect(page.locator('main')).toContainText(/results? for “Modular kitchen”/i)
   })
 
   test('blog: category filtering, quick-answer GEO blocks and FAQ accordion', async ({ page }) => {
     await page.goto('/blog', { waitUntil: 'networkidle' })
-    await page.getByRole('link', { name: 'Rates & Quotes', exact: true }).first().click()
-    await expect(page).toHaveURL(/\/blog\/category\/rates-quotes$/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Rates & Quotes')
-    await page.getByRole('link', { name: /CNC Job Work Rates in Nagercoil/ }).first().click()
-    await expect(page).toHaveURL(/\/blog\/cnc-job-work-rates-nagercoil-2026$/)
+    await page.getByRole('link', { name: 'Cost & Finance', exact: true }).first().click()
+    await expect(page).toHaveURL(/\/blog\/category\/cost-finance$/)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Cost & Finance')
+    await page.getByRole('link', { name: /Interior Design Cost in Nagercoil/ }).first().click()
+    await expect(page).toHaveURL(/\/blog\/interior-design-cost-nagercoil-2026$/)
     await expect(page.getByText('Quick answer', { exact: true })).toBeVisible()
     await expect(page.getByText('Key takeaways', { exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Frequently asked questions' })).toBeVisible()
 
     // FAQ accordion expands
-    const faq = page.locator('details', { hasText: 'How do your CNC job-work rates work?' }).first()
+    const faq = page.locator('details', { hasText: 'How much does interior design cost in Nagercoil?' }).first()
     await faq.locator('summary').click()
     await expect(faq.locator('p')).toBeVisible()
-    await expect(faq.locator('p')).toContainText('Double Side Laminate ₹340')
+    await expect(faq.locator('p')).toContainText('₹1,499 per sq.ft')
   })
 })

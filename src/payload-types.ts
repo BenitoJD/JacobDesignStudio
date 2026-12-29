@@ -514,11 +514,11 @@ export interface Project {
   city: string;
   propertyType?: ('apartment' | 'villa' | 'independent-house' | 'commercial') | null;
   /**
-   * Batch size, e.g. 20 sheets
+   * Home size, e.g. 3 BHK
    */
   bhk?: string | null;
   /**
-   * Numeric sheets figure for job-work case studies (UI copy reads it as sheets).
+   * Built-up area in sq.ft for the case study.
    */
   areaSqft?: number | null;
   style?: ('Contemporary' | 'Warm Minimal' | 'Classic Indian' | 'Coastal' | 'Industrial' | 'Luxe') | null;
@@ -526,7 +526,7 @@ export interface Project {
   startDate?: string | null;
   handoverDate?: string | null;
   /**
-   * e.g. CNC nesting & cutting, Cold press lamination, Edge banding 2 mm, Side boring
+   * e.g. Turnkey home interiors, Modular kitchen, Hinged wardrobes, TV unit & false ceiling
    */
   scope?: string[] | null;
   challenge?: string | null;
@@ -560,13 +560,13 @@ export interface Project {
       }[]
     | null;
   /**
-   * Optional machine or job-work batch clip link.
+   * Optional project walkthrough clip link.
    */
   videoUrl?: string | null;
   packageUsed?: (number | null) | Package;
   productsUsed?: (number | Product)[] | null;
   /**
-   * Linked trade partner review shown on the case study.
+   * Linked client review shown on the case study.
    */
   testimonial?: (number | null) | Testimonial;
   isFeatured?: boolean | null;
@@ -940,7 +940,7 @@ export interface Testimonial {
   createdAt: string;
 }
 /**
- * Curated albums of machined components and factory photos. The public gallery page flattens all images and lets visitors filter by process, style and city.
+ * Curated albums of interiors and studio photos. The public gallery page flattens all images and lets visitors filter by room, style and city.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery-albums".
@@ -980,7 +980,7 @@ export interface GalleryAlbum {
   createdAt: string;
 }
 /**
- * Job-work videos shown on /videos and the homepage video band: machine clips, job-work batch tours and trade tips as YouTube links or self-hosted MP4 reels.
+ * Interior walkthroughs, project tours, studio reels and design tips shown on /videos and the homepage video band as YouTube links or self-hosted MP4 reels.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "videos".
@@ -1001,11 +1001,11 @@ export interface Video {
    */
   youtubeUrl?: string | null;
   /**
-   * Direct MP4 path, e.g. /media/reel-cnc-routing.mp4 (or a full https URL).
+   * Direct MP4 path, e.g. /media/reel-kitchen-tour.mp4 (or a full https URL).
    */
   videoUrl?: string | null;
   /**
-   * Optional poster image for self-hosted videos, e.g. /media/reel-cnc-routing.jpg.
+   * Optional poster image for self-hosted videos, e.g. /media/reel-kitchen-tour.jpg.
    */
   posterUrl?: string | null;
   /**
@@ -1116,7 +1116,7 @@ export interface Location {
    */
   slug: string;
   /**
-   * e.g. CNC job work and panel processing for trade partners in Nagercoil.
+   * e.g. Interior design and build studio in Nagercoil.
    */
   tagline?: string | null;
   heroImage?: (number | null) | Media;
@@ -1147,7 +1147,7 @@ export interface Location {
   nearbyLocations?: (number | Location)[] | null;
   sortOrder?: number | null;
   /**
-   * Legacy flag, keep off for the Nagercoil factory & pickup point.
+   * Legacy flag, keep off for the Nagercoil studio.
    */
   isServiceArea?: boolean | null;
   isActive?: boolean | null;
@@ -1230,7 +1230,7 @@ export interface Showroom {
   createdAt: string;
 }
 /**
- * Every job-work enquiry from the website. Leads are created by the website forms (not manually).
+ * Every design enquiry from the website. Leads are created by the website forms (not manually).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
@@ -1252,7 +1252,7 @@ export interface Lead {
    */
   interestLabel?: string | null;
   /**
-   * What the visitor built in the job-work estimator, if any.
+   * What the visitor built in the interior estimator, if any.
    */
   estimateSnapshot?:
     | {
@@ -1526,7 +1526,7 @@ export interface Job {
    */
   slug: string;
   /**
-   * e.g. Production, CNC, Quality
+   * e.g. Design, Projects, Studio
    */
   department?: string | null;
   location?: string | null;
@@ -1652,7 +1652,7 @@ export interface Translation {
   createdAt: string;
 }
 /**
- * 301/302 redirects, e.g. legacy Firebase URLs like /cnc_cutting.html.
+ * 301/302 redirects, e.g. /packages or legacy URLs.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
@@ -1660,11 +1660,11 @@ export interface Translation {
 export interface Redirect {
   id: number;
   /**
-   * e.g. /cnc_cutting.html or /old-offers
+   * e.g. /packages or /old-offers
    */
   from: string;
   /**
-   * e.g. /services/cnc-cutting
+   * e.g. /offers
    */
   to: string;
   type?: ('301' | '302') | null;
@@ -2684,7 +2684,7 @@ export interface HomePage {
     | (
         | {
             /**
-             * Each slide appears as a full-bleed hero banner. If no image is chosen a suitable machine or workshop photo is used automatically.
+             * Each slide appears as a full-bleed hero banner. If no image is chosen a suitable interior or studio photo is used automatically.
              */
             slides?:
               | {
@@ -2814,7 +2814,7 @@ export interface HomePage {
             ctaLabel?: string | null;
             ctaHref?: string | null;
             /**
-             * Leave empty to use photos from the Factory gallery album.
+             * Leave empty to use photos from the Studio & Craft gallery album.
              */
             images?:
               | {
@@ -2852,14 +2852,14 @@ export interface SiteSetting {
     tagline?: string | null;
     logo?: (number | null) | Media;
     /**
-     * Home page hero visual (portrait 4:5 works best). Replace the seeded illustration with a real machine or machined-panel photo when available.
+     * Home page hero visual (landscape). Replace with a real project photograph when available.
      */
     heroImage?: (number | null) | Media;
     defaultDescription?: string | null;
   };
   header?: {
     /**
-     * Short single-branch highlights shown in the header top bar, separated by hyphens. Keep to factory address, hours, pickup/delivery or trade-only notes.
+     * Short highlights shown in the header top bar, separated by hyphens. Keep to studio location, hours or service notes.
      */
     tickerCities?:
       | {
@@ -2888,7 +2888,7 @@ export interface SiteSetting {
     linkedin?: string | null;
   };
   /**
-   * Shop-floor facts only. Only publish numbers you can stand behind, e.g. 0.1 mm positioning accuracy, 4 core processes, 500+ jobs machined.
+   * Facts you can stand behind, e.g. years serving Nagercoil, spaces delivered, handover days, warranty years and the 3D Design Lookbook.
    */
   trustStats?:
     | {
@@ -2922,7 +2922,7 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
- * Notifications, response SLA and auto-reply copy used by the job-work enquiry engine.
+ * Notifications, response SLA and auto-reply copy used by the design enquiry engine.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "lead-settings".
@@ -2930,7 +2930,7 @@ export interface SiteSetting {
 export interface LeadSetting {
   id: number;
   /**
-   * Team inboxes notified when a new job-work enquiry arrives.
+   * Team inboxes notified when a new design enquiry arrives.
    */
   notificationEmails?: string[] | null;
   /**
@@ -2947,7 +2947,7 @@ export interface LeadSetting {
   createdAt?: string | null;
 }
 /**
- * Sheet-count factors, pickup/delivery zone factors and WhatsApp quote template used by the job-work estimator.
+ * Home-size factors, location factors and WhatsApp quote template used by the interior estimator.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "estimator-settings".

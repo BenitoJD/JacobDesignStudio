@@ -10,7 +10,7 @@ const title = `TST-QA AI Agent Draft ${stamp}`
 const runTopic = `TST-QA Agent topic ${stamp}`
 
 const editorUser = {
-  email: `tst-agent-editor-${stamp}@gracewood.test`,
+  email: `tst-agent-editor-${stamp}@jacob.test`,
   password: 'AgentE2E123!',
   name: 'Agent E2E Editor',
   role: 'editor' as const,
@@ -96,7 +96,7 @@ test.describe('Daily agent drafts: admin review, publish & public rendering', ()
               }),
               block('ctaBanner', {
                 heading: 'Talk to our designers',
-                body: 'Plan your interiors with the Gracewood team.',
+                body: 'Plan your interiors with the Jacob Design Studio team.',
                 buttonLabel: 'Book a consultation',
                 buttonHref: '/contact',
               }),
@@ -162,7 +162,7 @@ test.describe('Daily agent drafts: admin review, publish & public rendering', ()
     // Editors can trigger the content agent directly from the document controls.
     const triggerButton = page.locator('#gw-run-agent-button')
     await expect(triggerButton).toBeVisible()
-    await expect(triggerButton).toContainText('Generate blog post')
+    await expect(triggerButton).toContainText(/Generate blog post/i)
     // Source rows are visible/editable in the form
     const inputValues = await page
       .locator('input')

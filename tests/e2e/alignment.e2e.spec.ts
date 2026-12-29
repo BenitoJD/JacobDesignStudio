@@ -6,7 +6,7 @@ const BASE = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000'
 test.describe('Visual alignment contract', () => {
   test('page content always clears the fixed rail across breakpoints', async ({ browser }) => {
     test.setTimeout(180000)
-    const routes = ['/', '/offers', '/contact', '/blog', '/blog/cnc-job-work-rates-nagercoil-2026', '/factory', '/about', '/locations', '/showrooms/nagercoil']
+    const routes = ['/', '/offers', '/contact', '/blog', '/blog/interior-design-cost-nagercoil-2026', '/factory', '/about', '/locations', '/showrooms/nagercoil']
     for (const width of [390, 576, 768, 1024, 1440]) {
       const ctx = await browser.newContext({ viewport: { width, height: width > 1000 ? 900 : 844 } })
       const page = await ctx.newPage()
@@ -41,7 +41,7 @@ test.describe('Visual alignment contract', () => {
             })
             if (!rail) return true
             const railLeft = rail.getBoundingClientRect().left
-            const hs = [...document.querySelectorAll('main h2')].filter((h) => /Project Completion|Professional Home Interior/i.test(h.textContent || ''))
+            const hs = [...document.querySelectorAll('main h2')].filter((h) => /Our Packages|Explore Our Rooms|From Brief to|Spaces Designed & Delivered/i.test(h.textContent || ''))
             return hs.every((h) => {
               const cs = getComputedStyle(h)
               return h.getBoundingClientRect().right - parseFloat(cs.paddingRight) <= railLeft + 0.5
@@ -155,7 +155,7 @@ test.describe('Visual alignment contract', () => {
   test('product model CTAs share canonical height and mobile job CTAs are centered in their cards', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
     const page = await ctx.newPage()
-    await page.goto(`${BASE}/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter`, { waitUntil: 'load' })
+    await page.goto(`${BASE}/products/kitchen/l-shape-kitchen/l-shape-modular-kitchen`, { waitUntil: 'load' })
     const buttons = await page.locator('.border-t button, .border-t a').filter({ hasText: /Get a Quote|WhatsApp/ }).evaluateAll((els) =>
       els.map((el) => {
         const r = el.getBoundingClientRect()

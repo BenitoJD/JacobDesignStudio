@@ -89,7 +89,7 @@
 
 @media (min-width: 1340px) {
   :root {
-    --header-h: 103px;
+    --header-h: 100px;
   }
 }
 
@@ -1315,6 +1315,15 @@ html[lang='hi-IN'] .font-sans {
   font-family: var(--font-noto-devanagari), 'Noto Sans Devanagari', sans-serif;
 }
 
+/* Until Tamil/Hindi auto-translation is enabled the header still renders English labels; keep the
+   Latin font metrics on /ta and /hi so the 992px nav row and ticker never spill. */
+html[lang='ta-IN'] .gw-primary-nav,
+html[lang='hi-IN'] .gw-primary-nav,
+html[lang='ta-IN'] .gw-header-ticker,
+html[lang='hi-IN'] .gw-header-ticker {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
 /* Header utility ticker: keep the long location/hours line on one line instead of pushing the nav
    down on laptop widths. Below 1372px the type scales down slightly so the line still fits. */
 .gw-header-ticker {
@@ -1343,135 +1352,12 @@ html[lang='hi-IN'] .font-sans {
   }
 }
 
-/* Match the header offset to the single-line ticker header height at desktop widths. */
-@media (min-width: 992px) and (max-width: 1199px) {
-  html[lang='ta-IN'] {
-    --header-h: 90px;
-  }
-  html[lang='hi-IN'] {
-    --header-h: 94px;
-  }
-}
-@media (min-width: 1200px) and (max-width: 1339px) {
-  html[lang='ta-IN'] {
-    --header-h: 95px;
-  }
-  html[lang='hi-IN'] {
-    --header-h: 98px;
-  }
-}
-@media (min-width: 1340px) and (max-width: 1550px) {
-  html[lang='ta-IN'] {
-    --header-h: 97px;
-  }
-  html[lang='hi-IN'] {
-    --header-h: 98px;
-  }
-}
-@media (min-width: 1551px) and (max-width: 1759px) {
-  html[lang='ta-IN'] {
-    --header-h: 98px;
-  }
-  html[lang='hi-IN'] {
-    --header-h: 100px;
-  }
-}
-@media (min-width: 1760px) {
-  html[lang='ta-IN'],
-  html[lang='hi-IN'] {
-    --header-h: 106px;
-  }
-}
-
 /* Justified copy in narrow cards opens huge gaps in Indic scripts; keep it flush left. */
 html[lang='ta-IN'] .text-justify,
 html[lang='ta-IN'] [class*='text-justify'] p,
 html[lang='hi-IN'] .text-justify,
 html[lang='hi-IN'] [class*='text-justify'] p {
   text-align: left !important;
-}
-
-/* Keep the desktop primary nav on one row without spilling off the right edge of the header. */
-html[lang='ta-IN'] .gw-primary-nav {
-  font-size: 10.5px;
-}
-html[lang='hi-IN'] .gw-primary-nav {
-  font-size: 13px;
-}
-html[lang='ta-IN'] .gw-primary-nav > a,
-html[lang='ta-IN'] .gw-primary-nav > div > button {
-  padding-left: 4px;
-  padding-right: 4px;
-}
-html[lang='ta-IN'] .gw-primary-nav > div > button > svg {
-  margin-left: 4px;
-}
-html[lang='hi-IN'] .gw-primary-nav > a,
-html[lang='hi-IN'] .gw-primary-nav > div > button {
-  padding-left: 6px;
-  padding-right: 6px;
-}
-@media (min-width: 1200px) {
-  html[lang='ta-IN'] .gw-primary-nav {
-    font-size: 12px;
-  }
-  html[lang='ta-IN'] .gw-primary-nav > a,
-  html[lang='ta-IN'] .gw-primary-nav > div > button {
-    padding-left: 6px;
-    padding-right: 6px;
-  }
-  html[lang='ta-IN'] .gw-primary-nav > div > button > svg {
-    margin-left: 6px;
-  }
-  html[lang='hi-IN'] .gw-primary-nav > a,
-  html[lang='hi-IN'] .gw-primary-nav > div > button {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-}
-@media (min-width: 1340px) {
-  html[lang='ta-IN'] .gw-primary-nav {
-    font-size: 13px;
-  }
-  html[lang='ta-IN'] .gw-primary-nav > a,
-  html[lang='ta-IN'] .gw-primary-nav > div > button {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-  html[lang='ta-IN'] .gw-primary-nav > div > button > svg {
-    margin-left: 8px;
-  }
-}
-@media (min-width: 1551px) {
-  html[lang='ta-IN'] .gw-primary-nav {
-    font-size: 14px;
-  }
-  html[lang='hi-IN'] .gw-primary-nav {
-    font-size: 14px;
-  }
-  html[lang='ta-IN'] .gw-primary-nav > a,
-  html[lang='ta-IN'] .gw-primary-nav > div > button {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-  html[lang='hi-IN'] .gw-primary-nav > a,
-  html[lang='hi-IN'] .gw-primary-nav > div > button {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-}
-@media (min-width: 1760px) {
-  html[lang='ta-IN'] .gw-primary-nav {
-    font-size: 17px;
-  }
-  html[lang='ta-IN'] .gw-primary-nav > a,
-  html[lang='ta-IN'] .gw-primary-nav > div > button {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-  html[lang='hi-IN'] .gw-primary-nav {
-    font-size: 16px;
-  }
 }
 
 /* Fixed rail: localized labels wrap inside the narrow glass column and the tab grows to fit. */
