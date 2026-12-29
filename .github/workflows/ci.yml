@@ -75,7 +75,9 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Seed test database
-        run: npm run seed
+        run: |
+          npm run seed
+          npm run seed:home
 
       - name: Vitest - unit & integration suites
         run: npm run test:int

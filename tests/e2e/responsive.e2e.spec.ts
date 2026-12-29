@@ -109,10 +109,13 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
         await expect(page.locator('header a[href="/search"]:visible')).toHaveCount(0)
       }
 
-      await menuBtn.click()
       if (belowDesktop) {
         const drawer = page.getByRole('dialog', { name: 'Menu' })
-        await expect(drawer).toBeVisible()
+        // Retry the click: on slow CI runners the button can be clicked before React hydration binds handlers.
+        await expect(async () => {
+          await menuBtn.click()
+          await expect(drawer).toBeVisible({ timeout: 1200 })
+        }).toPass({ timeout: 15000 })
         await expect(drawer.locator('a[href="/search"]').first()).toBeAttached()
         const closeBtn = drawer.getByRole('button', { name: 'Close menu' })
         await expect(closeBtn).toBeVisible()
@@ -123,7 +126,10 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
       } else {
         // Desktop hamburger opens the white utility dropdown under the nav, like D'LIFE
         const util = page.locator('#desk-utility-panel')
-        await expect(util).toBeVisible()
+        await expect(async () => {
+          await menuBtn.click()
+          await expect(util).toBeVisible({ timeout: 1200 })
+        }).toPass({ timeout: 15000 })
         const uBox = await util.boundingBox()
         expect(uBox!.x + uBox!.width, `utility dropdown fits at ${w}px`).toBeLessThanOrEqual(w)
         await page.keyboard.press('Escape')
