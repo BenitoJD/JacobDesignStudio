@@ -236,6 +236,7 @@ function sitePostalAddress(site: SiteSettingsView) {
 
 /** Verified external profiles and local citations for Jacob Design Studio (entity / local SEO). */
 const KNOWN_LISTINGS = [
+  'https://www.google.com/maps/place/?q=place_id:ChIJM6YOOlHxBDsRG4bmm_dA5dM',
   'https://in.linkedin.com/in/jacob-design-studio-b52913251',
   'https://www.justdial.com/Nagercoil/Jacob-Design-Studio-Near-Mj-Hospital-Main-Road/9999P4652-4652-220921140015-M4B6_BZDET',
   'https://www.buildingworld.ai/services/5daddf-jacob-design-studio',

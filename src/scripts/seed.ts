@@ -70,7 +70,7 @@ async function main() {
         whatsappMessage: 'Hi Jacob Design Studio, I would like to discuss my interior project. Can you share a design consultation and quote?',
         email: 'info.jacobdesignstudio@gmail.com',
         addressLines: ['10/177K, Family Plaza', 'Colachel Main Road, Pambanvilai', 'Nagercoil, Kanyakumari, Tamil Nadu 629201'],
-        mapsUrl: 'https://maps.google.com/?q=8.0846,77.2657',
+        mapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJM6YOOlHxBDsRG4bmm_dA5dM',
         hours: 'Mon–Sat: 9:30 AM – 7:00 PM · Sunday: By appointment',
       },
       header: {

@@ -64,7 +64,7 @@ export const SiteSettings: GlobalConfig = {
         { name: 'whatsappMessage', type: 'textarea', defaultValue: 'Hi Jacob Design Studio, I would like to discuss my interior project. Can you share a design consultation and quote?' },
         { name: 'email', type: 'text', defaultValue: 'info.jacobdesignstudio@gmail.com', required: true },
         { name: 'addressLines', type: 'text', hasMany: true, defaultValue: ['10/177K, Family Plaza', 'Colachel Main Road, Pambanvilai', 'Nagercoil, Kanyakumari, Tamil Nadu 629201'] },
-        { name: 'mapsUrl', type: 'text', defaultValue: 'https://maps.google.com/?q=8.0846,77.2657' },
+        { name: 'mapsUrl', type: 'text', defaultValue: 'https://www.google.com/maps/place/?q=place_id:ChIJM6YOOlHxBDsRG4bmm_dA5dM' },
         { name: 'hours', type: 'text', defaultValue: 'Mon–Sat: 9:30 AM – 7:00 PM · Sunday: By appointment' },
       ],
     },

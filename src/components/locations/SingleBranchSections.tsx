@@ -14,7 +14,7 @@ function telDigits(showroom: Showroom, site: SiteSettingsView) {
 
 /** OpenStreetMap embed centred on the Jacob Design Studio studio in Nagercoil; loads without API keys or cookies. */
 const MAP_EMBED_URL =
-  'https://www.openstreetmap.org/export/embed.html?bbox=77.2587%2C8.0796%2C77.2727%2C8.0903&layer=mapnik&marker=8.0846%2C77.2657'
+  'https://www.openstreetmap.org/export/embed.html?bbox=77.3793%2C8.1645%2C77.3913%2C8.1725&layer=mapnik&marker=8.1685033%2C77.3853138'
 
 function mapEmbed() {
   return MAP_EMBED_URL

@@ -1061,9 +1061,9 @@ export const SHOWROOM = {
   whatsapp: '919344555508',
   email: 'info.jacobdesignstudio@gmail.com',
   hours: 'Mon–Sat: 9:30 AM – 7:00 PM\nSunday: By appointment',
-  mapsUrl: 'https://maps.google.com/?q=8.0846,77.2657',
-  lat: 8.0846,
-  lng: 77.2657,
+  mapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJM6YOOlHxBDsRG4bmm_dA5dM',
+  lat: 8.1685033,
+  lng: 77.3853138,
   sortOrder: 1,
 }
 

@@ -13,7 +13,7 @@ export const SITE_FALLBACK = {
   phoneE164: '+919344555508',
   whatsappNumber: '919344555508',
   addressLines: ['10/177K, Family Plaza', 'Colachel Main Road, Pambanvilai', 'Nagercoil, Kanyakumari, Tamil Nadu 629201'],
-  mapsUrl: 'https://maps.google.com/?q=8.0846,77.2657',
+  mapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJM6YOOlHxBDsRG4bmm_dA5dM',
   instagram: 'https://www.instagram.com/jacobdesignstudio2021',
   youtube: 'https://www.youtube.com/@jacobdesignstudio2966',
   hours: 'Mon–Sat: 9:30 AM – 7:00 PM · Sunday: By appointment',
