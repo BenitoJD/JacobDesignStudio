@@ -118,7 +118,9 @@ describe('content blocks: image with caption', () => {
       doc(block('imageWithCaption', { image: media, altText: 'Custom alt', caption: 'Finished kitchen' })),
     )
     const img = container.querySelector('figure.gw-figure img.gw-figure-image')
-    expect(img?.getAttribute('src')).toBe('https://cdn.example.com/photos/kitchen.jpg')
+    // next/image rewrites src to its optimiser URL; the original media URL stays in url= and the srcset.
+    expect(decodeURIComponent(img?.getAttribute('src') || '')).toContain('https://cdn.example.com/photos/kitchen.jpg')
+    expect(decodeURIComponent(img?.getAttribute('srcset') || '')).toContain('https://cdn.example.com/photos/kitchen.jpg')
     expect(img?.getAttribute('alt')).toBe('Custom alt')
     expect(img?.getAttribute('width')).toBe('1200')
     expect(img?.getAttribute('height')).toBe('800')
