@@ -1,0 +1,49 @@
+# Jacob Design Studio - production edge proxy (automatic HTTPS via Let's Encrypt / ZeroSSL).
+#
+# Primary hostname: jacobdesignstudio.203.57.85.52.sslip.io (resolves to the VPS IP 203.57.85.52, no DNS setup needed).
+# When jacobdesignstudio.com DNS is pointed at 203.57.85.52, add it here (and the www redirect below):
+#   jacobdesignstudio.com, www.jacobdesignstudio.com {
+#       ...
+#   }
+{
+	email info.jacobdesignstudio@gmail.com
+	log {
+		level WARN
+	}
+}
+
+jacobdesignstudio.203.57.85.52.sslip.io {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Browsers still probe /favicon.ico; serve the branded icon statically instead of paying for an SSR 404.
+	@favicon path /favicon.ico /apple-touch-icon.png /apple-touch-icon-precomposed.png
+	redir @favicon /logo/jacob-logo-192.png 308
+
+	# Blue/green load balancing: traffic only goes to slots whose /api/ready is 200.
+	# Slot IPs are pinned in docker-compose.yml (app_blue 10.88.0.10, app_green 10.88.0.11).
+	# deploy/deploy.sh starts the idle slot gated (ready → 503), smoke-tests it, promotes it,
+	# reloads Caddy, then drains the old slot (ready → 503) before stopping it - zero downtime.
+	# Health settings are deliberately generous (3 fails × 10s, 10s timeout): on a slow 1-vCPU box a
+	# single 15s SSR request must not eject the only live slot (which caused intermittent 503s).
+	reverse_proxy 10.88.0.10:3000 10.88.0.11:3000 {
+		lb_policy round_robin
+		lb_retries 2
+		lb_try_duration 8s
+		lb_try_interval 250ms
+		health_uri /api/ready
+		health_interval 10s
+		health_timeout 10s
+		health_status 200
+		health_fails 3
+		health_passes 1
+	}
+}

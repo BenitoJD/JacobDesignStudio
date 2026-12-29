@@ -1,0 +1,148 @@
+/* D'LIFE single-post body typography (scoped to the blog article card). */
+.body {
+  color: #33474D;
+  font-size: 15px;
+  line-height: 25px;
+  text-align: justify;
+}
+
+.body :global(.prose-jacob) {
+  color: #33474D;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.body :global(.prose-jacob) > * + * {
+  margin-top: 0;
+}
+
+.body :global(.prose-jacob) p {
+  margin-top: 0;
+  margin-bottom: 30px;
+  color: #33474D;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: justify;
+}
+
+.body :global(.prose-jacob) img,
+.body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 22px;
+  border-radius: 0;
+}
+
+.body :global(.prose-jacob) figure {
+  margin: 0 0 22px;
+  border-radius: 0;
+}
+
+.body :global(.prose-jacob) h2,
+.body :global(.prose-jacob) h3,
+.body :global(.prose-jacob) h4,
+.body :global(.prose-jacob) h5,
+.body :global(.prose-jacob) h6 {
+  margin: 0;
+  padding: 10px 0 20px;
+  color: #000;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: left;
+  text-transform: none;
+}
+
+.body :global(.prose-jacob) a {
+  color: #123B44;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.body :global(.prose-jacob) strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.body :global(.prose-jacob) ul,
+.body :global(.prose-jacob) ol {
+  margin-top: 0;
+  margin-bottom: 28px;
+  padding-left: 1.4rem;
+  text-align: left;
+}
+
+.body :global(.prose-jacob) li + li {
+  margin-top: 0.35em;
+}
+
+.body :global(.prose-jacob) blockquote {
+  margin: 0 0 28px;
+  border-left: 3px solid #123B44;
+  padding-left: 1rem;
+  color: #123B44;
+  font-size: 1rem;
+  line-height: 26px;
+  text-align: left;
+}
+
+.body :global(.prose-jacob) table {
+  margin-bottom: 28px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@media (min-width: 576px) {
+  .body :global(.prose-jacob) h2,
+  .body :global(.prose-jacob) h3,
+  .body :global(.prose-jacob) h4,
+  .body :global(.prose-jacob) h5,
+  .body :global(.prose-jacob) h6 {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .body {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .body :global(.prose-jacob) p {
+    margin-bottom: 35px;
+  }
+}
+
+@media (min-width: 992px) {
+  .body :global(.prose-jacob) h2,
+  .body :global(.prose-jacob) h3,
+  .body :global(.prose-jacob) h4,
+  .body :global(.prose-jacob) h5,
+  .body :global(.prose-jacob) h6 {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 33.6px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .body :global(.prose-jacob) p {
+    margin-bottom: 40px;
+  }
+}
+
+@media (min-width: 1441px) {
+  .body {
+    font-size: 18px;
+    line-height: 30px;
+  }
+
+  .body :global(.prose-jacob) h2,
+  .body :global(.prose-jacob) h3,
+  .body :global(.prose-jacob) h4,
+  .body :global(.prose-jacob) h5,
+  .body :global(.prose-jacob) h6 {
+    font-size: 24px;
+  }
+}
