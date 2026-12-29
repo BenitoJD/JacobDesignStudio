@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
@@ -90,14 +91,14 @@ export function ImageWithCaption({ fields }: { fields: BlockFields }) {
 
   return (
     <figure className="gw-block gw-figure">
-      {/* Fixed-size CMS photos keep native aspect ratio; the default Lexical upload converter also emits plain img tags. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         className="gw-figure-image"
         src={url}
         alt={alt}
-        width={media.width ?? undefined}
-        height={media.height ?? undefined}
+        width={media.width ?? 1200}
+        height={media.height ?? 800}
+        sizes="(min-width: 1200px) 810px, (min-width: 768px) 720px, 100vw"
+        quality={68}
         loading="lazy"
       />
       {caption ? <figcaption className="gw-figure-caption">{caption}</figcaption> : null}
