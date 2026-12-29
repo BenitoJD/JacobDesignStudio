@@ -125,9 +125,9 @@ const SOURCE_LABELS: Record<string, string> = {
   callback: 'Callback request',
   contact: 'Contact form',
   package_enquiry: 'Package enquiry',
-  product_enquiry: 'Component enquiry',
-  project_enquiry: 'Job-work enquiry',
-  estimate: 'Job-work estimate',
+  product_enquiry: 'Design enquiry',
+  project_enquiry: 'Project enquiry',
+  estimate: 'Interior estimate',
   style_quiz: 'Style quiz',
   other: 'Website',
 }
@@ -149,7 +149,7 @@ export async function POST(req: NextRequest) {
 
   // Honeypot: pretend everything is fine for bots
   if (data.website && data.website.trim().length > 0) {
-    return NextResponse.json({ ok: true, reference: 'GW-00000' })
+    return NextResponse.json({ ok: true, reference: 'JD-00000' })
   }
   // Bots submit instantly
   if (data.formStartedAt && Date.now() - data.formStartedAt < 1200) {
@@ -288,14 +288,14 @@ export async function POST(req: NextRequest) {
       },
     }).catch(() => undefined)
 
-    const reference = `GW-${String(lead.id).padStart(5, '0')}`
+    const reference = `JD-${String(lead.id).padStart(5, '0')}`
 
     // Notifications (best-effort)
     try {
       const settings = await payload.findGlobal({ slug: 'lead-settings', depth: 0 })
       const emails = (settings.notificationEmails || []).filter(Boolean) as string[]
       const lines = [
-        `New job-work enquiry from the website (${SOURCE_LABELS[data.source] || data.source})`,
+        `New interior design enquiry from the website (${SOURCE_LABELS[data.source] || data.source})`,
         ``,
         `Name: ${data.name}`,
         `Phone: ${phone}`,
@@ -336,6 +336,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, id: lead.id, reference })
   } catch (err) {
     console.error('[leads] create failed', err)
-    return NextResponse.json({ ok: false, error: 'Something went wrong while saving your enquiry. Please call us at +91 63740 43346.' }, { status: 500 })
+    return NextResponse.json({ ok: false, error: 'Something went wrong while saving your enquiry. Please call us at +91 93445 55508.' }, { status: 500 })
   }
 }

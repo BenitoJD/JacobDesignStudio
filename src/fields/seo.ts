@@ -43,5 +43,5 @@ export const seoField: Field = {
 export const seoDefaults = {
   title: 'Jacob Design Studio',
   description:
-    'Trade-only CNC job work in Nagercoil: laminate finishes, cutting, edgeband lipping, drilling, factory assembling and on-site installation at listed rates. Send your cut list or DXF and get labelled machined panels back.',
+    'Jacob Design Studio is a full-service interior design and build studio in Nagercoil, Kanyakumari. Turnkey home interiors, modular kitchens, wardrobes, office fit-outs and the signature 3D Design Lookbook.',
 }

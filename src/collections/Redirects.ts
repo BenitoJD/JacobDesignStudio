@@ -9,7 +9,7 @@ export const Redirects: CollectionConfig = {
     useAsTitle: 'from',
     defaultColumns: ['from', 'to', 'type'],
     group: 'Settings',
-    description: '301/302 redirects, e.g. legacy Firebase URLs like /cnc_cutting.html.',
+    description: '301/302 redirects, e.g. /packages or legacy URLs.',
   },
   access: {
     read: isAdminOrEditor,
@@ -24,14 +24,14 @@ export const Redirects: CollectionConfig = {
       required: true,
       unique: true,
       label: 'From (path)',
-      admin: { description: 'e.g. /cnc_cutting.html or /old-offers' },
+      admin: { description: 'e.g. /packages or /old-offers' },
     },
     {
       name: 'to',
       type: 'text',
       required: true,
       label: 'To (path or URL)',
-      admin: { description: 'e.g. /services/cnc-cutting' },
+      admin: { description: 'e.g. /offers' },
     },
     {
       name: 'type',

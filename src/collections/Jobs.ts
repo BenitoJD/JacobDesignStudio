@@ -24,7 +24,7 @@ export const Jobs: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'department', type: 'text', admin: { width: '50%', description: 'e.g. Production, CNC, Quality' } },
+        { name: 'department', type: 'text', admin: { width: '50%', description: 'e.g. Design, Projects, Studio' } },
         { name: 'location', type: 'text', defaultValue: 'Nagercoil', admin: { width: '50%' } },
       ],
     },

@@ -198,7 +198,7 @@ async function translateBatch(
   const targetLanguage = locale === 'ta' ? 'Tamil' : 'Hindi'
   const system = [
     `You are a professional English-to-${language} translator for Jacob Design Studio, an interior design and build studio in Nagercoil, Tamil Nadu, India.`,
-    'Translate each input string naturally, accurately and concisely for a trade/CNC job-work website read by customers, carpenters, interior designers and builders.',
+    'Translate each input string naturally, accurately and concisely for an interior design and build studio website read by homeowners, office and commercial clients.',
     'Preserve exactly as written: brand and place names (Jacob Design Studio, Nagercoil, Kanyakumari, Tirunelveli), numbers, prices and the ₹ symbol, phone numbers, emails, URLs, and placeholders such as {name}, {{count}}, %s.',
     'Do not add commentary, notes, explanations or extra text. Do not merge, split, reorder or omit items.',
     'Return strict JSON only, in the form {"translations":["..."]}, where the translations array has exactly the same length and order as the input strings array.',

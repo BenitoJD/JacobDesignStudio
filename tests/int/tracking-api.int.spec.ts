@@ -80,7 +80,7 @@ describe('POST /api/track: automatic visitor capture', () => {
       {
         type: 'page_view',
         path: '/products',
-        url: 'https://gracewoodindustry.in/products?utm_source=google&utm_medium=cpc&utm_campaign=rates',
+        url: 'http://localhost:3000/products?utm_source=google&utm_medium=cpc&utm_campaign=rates',
         referrer: 'https://www.google.com/',
         meta: { title: 'Products', language: 'en-IN', screen: '390x844' },
       },
@@ -120,12 +120,12 @@ describe('POST /api/track: automatic visitor capture', () => {
 
   it('saves estimator drafts server-side with computed totals and marks the visitor hot', async () => {
     const visitorId = newVisitorId()
-    await post({ type: 'page_view', path: '/estimate', url: 'https://gracewoodindustry.in/estimate' }, visitorId)
+    await post({ type: 'page_view', path: '/estimate', url: 'http://localhost:3000/estimate' }, visitorId)
     const saved = await post(
       {
         type: 'estimate_progress',
         path: '/estimate',
-        meta: { quantities: { 'double-side-laminate': '2', 'cutting-charge': '1', 'not-a-real-item': '9' } },
+        meta: { quantities: { 'hinged-wardrobe': '2', 'loft-storage': '1', 'not-a-real-item': '9' } },
       },
       visitorId,
     )
@@ -133,19 +133,19 @@ describe('POST /api/track: automatic visitor capture', () => {
 
     const session = await sessionFor(visitorId)
     expect(session?.engagement).toBe('hot')
-    expect(session?.estimateSummary).toContain('₹1,030')
-    expect(session?.estimateDraft).toMatchObject({ total: 1030, itemCount: 2 })
+    expect(session?.estimateSummary).toContain('₹4,550')
+    expect(session?.estimateDraft).toMatchObject({ total: 4550, itemCount: 2 })
     expect((session?.estimateDraft as Record<string, any>)?.quantities).toEqual({
-      'double-side-laminate': '2',
-      'cutting-charge': '1',
+      'hinged-wardrobe': '2',
+      'loft-storage': '1',
     })
 
     const state = await getState(visitorId)
     expect(state.status).toBe(200)
     expect(state.data.ok).toBe(true)
     expect(state.data.estimateDraft?.quantities).toEqual({
-      'double-side-laminate': '2',
-      'cutting-charge': '1',
+      'hinged-wardrobe': '2',
+      'loft-storage': '1',
     })
 
     // Clearing quantities clears the saved draft.
@@ -180,10 +180,10 @@ describe('POST /api/track: automatic visitor capture', () => {
     await post({ type: 'page_view', path: '/' }, visitorId)
     await post({ type: 'scroll_depth', path: '/', meta: { depth: 50 } }, visitorId)
     await post(
-      { type: 'whatsapp_click', path: '/', meta: { href: 'https://wa.me/916374043346', label: 'Chat on WhatsApp' } },
+      { type: 'whatsapp_click', path: '/', meta: { href: 'https://wa.me/919344555508', label: 'Chat on WhatsApp' } },
       visitorId,
     )
-    await post({ type: 'call_click', path: '/', meta: { href: 'tel:+916374043346' } }, visitorId)
+    await post({ type: 'call_click', path: '/', meta: { href: 'tel:+919344555508' } }, visitorId)
     const second = await post({ type: 'page_view', path: '/contact' }, visitorId)
 
     // A session is created on the first page view; subsequent events update it.
@@ -258,12 +258,12 @@ describe('lead linking and attribution', () => {
       {
         type: 'page_view',
         path: '/estimate',
-        url: 'https://gracewoodindustry.in/estimate?utm_source=meta&utm_medium=paid&utm_campaign=cnc-leads&utm_term=cnc%20job%20work&utm_content=carousel',
+        url: 'http://localhost:3000/estimate?utm_source=meta&utm_medium=paid&utm_campaign=interior-leads&utm_term=modular%20kitchen&utm_content=carousel',
         referrer: 'https://www.instagram.com/',
       },
       visitorId,
     )
-    await post({ type: 'estimate_progress', path: '/estimate', meta: { quantities: { 'cutting-charge': '4' } } }, visitorId)
+    await post({ type: 'estimate_progress', path: '/estimate', meta: { quantities: { 'electrical-point': '4' } } }, visitorId)
 
     const ip = uniqueIp()
     const leadRes = await postLead(
@@ -282,7 +282,7 @@ describe('lead linking and attribution', () => {
           source: 'estimate',
           consent: true,
           formStartedAt: Date.now() - 5000,
-          pageUrl: 'https://gracewoodindustry.in/contact',
+          pageUrl: 'http://localhost:3000/contact',
         }),
       }),
     )
@@ -295,8 +295,8 @@ describe('lead linking and attribution', () => {
     expect(lead.attribution?.landingPage).toBe('/estimate')
     expect(lead.attribution?.utmSource).toBe('meta')
     expect(lead.attribution?.utmMedium).toBe('paid')
-    expect(lead.attribution?.utmCampaign).toBe('cnc-leads')
-    expect(lead.attribution?.utmTerm).toBe('cnc job work')
+    expect(lead.attribution?.utmCampaign).toBe('interior-leads')
+    expect(lead.attribution?.utmTerm).toBe('modular kitchen')
     expect(lead.attribution?.utmContent).toBe('carousel')
     expect(lead.attribution?.referrer).toBe('https://www.instagram.com/')
 

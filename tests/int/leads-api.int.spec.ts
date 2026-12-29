@@ -78,7 +78,7 @@ describe('POST /api/leads: validation', () => {
     const phone = uniquePhone()
     const { status, data } = await call(validBody({ phone, website: 'http://spam.example' }))
     expect(status).toBe(200)
-    expect(data.reference).toBe('GW-00000')
+    expect(data.reference).toBe('JD-00000')
     const found = await payload.find({
       collection: 'leads',
       where: { phone: { equals: `+91${phone}` } },
@@ -103,7 +103,7 @@ describe('POST /api/leads: creation flow', () => {
         budget: '10-15l',
         timeline: '1-3-months',
         estimateSnapshot: { total: 1539000, tier: 'Signature' },
-        pageUrl: 'https://gracewoodindustry.in/estimate',
+        pageUrl: 'http://localhost:3000/estimate',
         utmSource: 'google',
         utmMedium: 'cpc',
         utmCampaign: 'interiors-nagercoil',
@@ -112,7 +112,7 @@ describe('POST /api/leads: creation flow', () => {
     )
     expect(status).toBe(200)
     expect(data.ok).toBe(true)
-    expect(data.reference).toMatch(/^GW-\d{5}$/)
+    expect(data.reference).toMatch(/^JD-\d{5}$/)
 
     const lead = await payload.findByID({ collection: 'leads', id: data.id, depth: 0 })
     expect(lead.name).toBe(`${TEST_PREFIX} Priya`)
@@ -128,7 +128,7 @@ describe('POST /api/leads: creation flow', () => {
     expect(lead.attribution?.utmSource).toBe('google')
     expect(lead.attribution?.utmCampaign).toBe('interiors-nagercoil')
     expect(lead.attribution?.gclid).toBe('abc123')
-    expect(lead.attribution?.pageUrl).toBe('https://gracewoodindustry.in/estimate')
+    expect(lead.attribution?.pageUrl).toBe('http://localhost:3000/estimate')
     expect(lead.attribution?.consentVersion).toBe('v1')
     expect(lead.attribution?.consentAt).toBeTruthy()
     expect(lead.attribution?.ipHash).toBeTruthy()
@@ -136,11 +136,11 @@ describe('POST /api/leads: creation flow', () => {
 
     const activities = await payload.find({ collection: 'lead-activities', where: { lead: { equals: data.id } }, depth: 0 })
     expect(activities.totalDocs).toBeGreaterThanOrEqual(1)
-    expect(activities.docs.some((a) => a.kind === 'system' && /Lead received via Job-work estimate/.test(a.body || ''))).toBe(true)
+    expect(activities.docs.some((a) => a.kind === 'system' && /Lead received via .*estimate/i.test(a.body || ''))).toBe(true)
   })
 
   it('links package interest and defaults interestLabel to the package title', async () => {
-    const pkgs = await payload.find({ collection: 'packages', where: { slug: { equals: 'complete-panel-kit' } }, limit: 1, depth: 0 })
+    const pkgs = await payload.find({ collection: 'packages', where: { slug: { equals: 'essential-interiors' } }, limit: 1, depth: 0 })
     const pkg = pkgs.docs[0]
     const { status, data } = await call(validBody({ source: 'package_enquiry', packageInterest: pkg.id }))
     expect(status).toBe(200)

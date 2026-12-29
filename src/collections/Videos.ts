@@ -11,7 +11,7 @@ export const Videos: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'source', 'orientation', 'category', 'isActive', 'sortOrder'],
     group: 'Content',
-    description: 'Job-work videos shown on /videos and the homepage video band: machine clips, job-work batch tours and trade tips as YouTube links or self-hosted MP4 reels.',
+    description: 'Interior walkthroughs, project tours, studio reels and design tips shown on /videos and the homepage video band as YouTube links or self-hosted MP4 reels.',
   },
   access: {
     read: anyone,
@@ -48,7 +48,7 @@ export const Videos: CollectionConfig = {
       type: 'text',
       label: 'Video file URL',
       admin: {
-        description: 'Direct MP4 path, e.g. /media/reel-cnc-routing.mp4 (or a full https URL).',
+        description: 'Direct MP4 path, e.g. /media/reel-kitchen-tour.mp4 (or a full https URL).',
         condition: (data) => data?.source === 'mp4',
       },
     },
@@ -56,7 +56,7 @@ export const Videos: CollectionConfig = {
       name: 'posterUrl',
       type: 'text',
       label: 'Poster image URL',
-      admin: { description: 'Optional poster image for self-hosted videos, e.g. /media/reel-cnc-routing.jpg.' },
+      admin: { description: 'Optional poster image for self-hosted videos, e.g. /media/reel-kitchen-tour.jpg.' },
     },
     {
       name: 'instagramUrl',
@@ -85,11 +85,11 @@ export const Videos: CollectionConfig = {
       type: 'select',
       defaultValue: 'tips',
       options: [
-        { label: 'Machine walkthrough', value: 'walkthrough' },
-        { label: 'Job-work batch tour', value: 'project-tour' },
-        { label: 'Factory & process', value: 'factory' },
-        { label: 'Trade partner testimonial', value: 'testimonial' },
-        { label: 'Trade tips', value: 'tips' },
+        { label: 'Interior walkthrough', value: 'walkthrough' },
+        { label: 'Project tour', value: 'project-tour' },
+        { label: 'Studio & craft', value: 'factory' },
+        { label: 'Client testimonial', value: 'testimonial' },
+        { label: 'Design tips', value: 'tips' },
       ],
       admin: { position: 'sidebar' },
     },

@@ -8,7 +8,7 @@ export const EstimatorSettings: GlobalConfig = {
   label: 'Estimator Settings',
   admin: {
     group: 'Settings',
-    description: 'Sheet-count factors, pickup/delivery zone factors and WhatsApp quote template used by the job-work estimator.',
+    description: 'Home-size factors, location factors and WhatsApp quote template used by the interior estimator.',
   },
   access: {
     read: anyone,
@@ -18,16 +18,16 @@ export const EstimatorSettings: GlobalConfig = {
     {
       name: 'bhkOptions',
       type: 'array',
-      label: 'Sheet-count options',
+      label: 'Home size options',
       fields: [
         { name: 'label', type: 'text', required: true },
         { name: 'factor', type: 'number', required: true, admin: { description: 'Area factor applied to the per-sq.ft package rate (e.g. 0.6 for 1 BHK, 1 for 2 BHK)' } },
       ],
       defaultValue: [
-        { label: 'Up to 5 sheets', factor: 5 },
-        { label: '6–10 sheets', factor: 10 },
-        { label: '11–25 sheets', factor: 20 },
-        { label: '25+ sheets', factor: 40 },
+        { label: '1 BHK (approx. 600 sq.ft)', factor: 0.6 },
+        { label: '2 BHK (approx. 1,000 sq.ft)', factor: 1 },
+        { label: '3 BHK (approx. 1,500 sq.ft)', factor: 1.5 },
+        { label: '4 BHK / Villa (approx. 2,500 sq.ft)', factor: 2.5 },
       ],
     },
     {
@@ -47,7 +47,7 @@ export const EstimatorSettings: GlobalConfig = {
     {
       name: 'emi',
       type: 'group',
-      label: 'EMI assumptions (legacy, not used in job-work estimator)',
+      label: 'EMI assumptions',
       fields: [
         { name: 'downPaymentPercent', type: 'number', defaultValue: 20 },
         { name: 'annualInterestRate', type: 'number', defaultValue: 12, admin: { description: 'Percent per annum (reducing balance)' } },
@@ -58,7 +58,7 @@ export const EstimatorSettings: GlobalConfig = {
       name: 'disclaimer',
       type: 'textarea',
       defaultValue:
-        'Indicative estimate for machine work only, based on standard rates and assumed sheet counts. Customer-supplied boards; material supply, GST, packing, delivery and custom setup quoted separately. Final quote confirmed after cut-list review.',
+        'Indicative turnkey interior estimate in ₹ per sq.ft of built-up area. Civil work, loose furniture, appliances, painting, GST and site-specific customisation are quoted separately. Final quote confirmed after site measurement and lookbook approval.',
     },
     {
       name: 'whatsappTemplate',

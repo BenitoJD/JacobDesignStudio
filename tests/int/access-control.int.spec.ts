@@ -87,7 +87,7 @@ describe('role permissions', () => {
       user: editor as never,
       data: { analytics: { ga4Id: null, gtmId: null, metaPixelId: null } } as never,
     })
-    expect(updated.brand?.siteName).toBe('Gracewood Industry')
+    expect(updated.brand?.siteName).toBe('Jacob Design Studio')
   })
 
   it('sales: works leads (read + stage update) but cannot delete, create, or touch HR records', async () => {
@@ -147,6 +147,6 @@ describe('role permissions', () => {
 
     // admin can read settings, editor cannot update them (checked above)
     const settings = await payload.findGlobal({ slug: 'site-settings', overrideAccess: false, user: admin as never, depth: 0 })
-    expect(settings.brand?.siteName).toBe('Gracewood Industry')
+    expect(settings.brand?.siteName).toBe('Jacob Design Studio')
   })
 })

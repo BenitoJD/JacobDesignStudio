@@ -26,7 +26,7 @@ export const SiteSettings: GlobalConfig = {
           name: 'heroImage',
           type: 'upload',
           relationTo: 'media',
-          admin: { description: 'Home page hero visual (portrait 4:5 works best). Replace the seeded illustration with a real machine or machined-panel photo when available.' },
+          admin: { description: 'Home page hero visual (landscape). Replace with a real project photograph when available.' },
         },
         { name: 'defaultDescription', type: 'textarea', defaultValue: 'Jacob Design Studio is a full-service interior design and build studio in Nagercoil, Kanyakumari. We design and build homes, modular kitchens, wardrobes, offices and commercial interiors with a personalised 3D Design Lookbook.' },
       ],
@@ -42,12 +42,12 @@ export const SiteSettings: GlobalConfig = {
           label: 'Top-bar highlights',
           defaultValue: [
             { city: 'Chettikulam, Nagercoil' },
-            { city: 'Factory & Pickup Point' },
+            { city: 'Interior Design & Build Studio' },
             { city: 'Mon–Sat · 9:00 AM – 7:00 PM' },
             { city: 'Pickup or delivery at actuals' },
           ],
           admin: {
-            description: 'Short single-branch highlights shown in the header top bar, separated by hyphens. Keep to factory address, hours, pickup/delivery or trade-only notes.',
+            description: 'Short highlights shown in the header top bar, separated by hyphens. Keep to studio location, hours or service notes.',
           },
           fields: [{ name: 'city', type: 'text', required: true }],
         },
@@ -83,7 +83,7 @@ export const SiteSettings: GlobalConfig = {
       name: 'trustStats',
       type: 'array',
       label: 'Trust stats (hero / trust bar)',
-      admin: { description: 'Shop-floor facts only. Only publish numbers you can stand behind, e.g. 0.1 mm positioning accuracy, 4 core processes, 500+ jobs machined.' },
+      admin: { description: 'Facts you can stand behind, e.g. years serving Nagercoil, spaces delivered, handover days, warranty years and the 3D Design Lookbook.' },
       fields: [
         { name: 'value', type: 'text', required: true },
         { name: 'label', type: 'text', required: true },

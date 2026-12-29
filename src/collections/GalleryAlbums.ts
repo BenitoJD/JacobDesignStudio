@@ -10,7 +10,7 @@ export const GalleryAlbums: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'albumType', 'sortOrder', 'isActive'],
     group: 'Content',
-    description: 'Curated albums of machined components and factory photos. The public gallery page flattens all images and lets visitors filter by process, style and city.',
+    description: 'Curated albums of interiors and studio photos. The public gallery page flattens all images and lets visitors filter by room, style and city.',
   },
   access: {
     read: anyone,
@@ -27,7 +27,7 @@ export const GalleryAlbums: CollectionConfig = {
       type: 'select',
       defaultValue: 'interior',
       options: [
-        { label: 'Machined components', value: 'interior' },
+        { label: 'Signature interiors', value: 'interior' },
         { label: 'Factory & machinery', value: 'factory' },
         { label: 'Trial & sample', value: 'before-after' },
       ],

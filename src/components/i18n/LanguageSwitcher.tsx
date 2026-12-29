@@ -32,9 +32,6 @@ const NAV_CLASS: Record<LanguageSwitcherVariant, string> = {
  * server layout re-reads `x-gw-locale` and sets the correct <html lang> and fonts.
  */
 export function LanguageSwitcher({ variant = 'header', className }: LanguageSwitcherProps) {
-  // Tamil/Hindi auto-translation needs an LLM key configured in Admin → AI Agent Settings.
-  // Until then the switcher is hidden so visitors never land on an untranslated page.
-  if (process.env.NEXT_PUBLIC_I18N_ENABLED !== 'true') return null
   const { locale } = useLocale()
   const pathname = usePathname() || '/'
   const basePath = stripLocalePrefix(pathname)
@@ -46,6 +43,10 @@ export function LanguageSwitcher({ variant = 'header', className }: LanguageSwit
     window.addEventListener('popstate', sync)
     return () => window.removeEventListener('popstate', sync)
   }, [pathname])
+
+  // Tamil/Hindi auto-translation needs an LLM key configured in Admin → AI Agent Settings.
+  // Until then the switcher is hidden so visitors never land on an untranslated page.
+  if (process.env.NEXT_PUBLIC_I18N_ENABLED !== 'true') return null
 
   const compact = variant === 'header' || variant === 'inline'
   const onDark = variant === 'drawer' || variant === 'footer' || variant === 'mobile'

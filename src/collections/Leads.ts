@@ -5,7 +5,7 @@ export const LEAD_STAGES = [
   { label: 'New', value: 'new' },
   { label: 'Contacted', value: 'contacted' },
   { label: 'Qualified', value: 'qualified' },
-  { label: 'Cut-list review scheduled', value: 'consultation_scheduled' },
+  { label: 'Design consultation scheduled', value: 'consultation_scheduled' },
   { label: 'Proposal sent', value: 'proposal_sent' },
   { label: 'Won', value: 'won' },
   { label: 'Lost', value: 'lost' },
@@ -35,7 +35,7 @@ export const Leads: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'phone', 'city', 'source', 'stage', 'priority', 'assignedTo', 'createdAt'],
     group: 'CRM',
-    description: 'Every job-work enquiry from the website. Leads are created by the website forms (not manually).',
+    description: 'Every design enquiry from the website. Leads are created by the website forms (not manually).',
     listSearchableFields: ['name', 'phone', 'email', 'city', 'message'],
   },
   access: {
@@ -73,11 +73,11 @@ export const Leads: CollectionConfig = {
           name: 'bhk',
           type: 'select',
           options: [
-            { label: 'Up to 5 sheets', value: '1BHK' },
-            { label: '6–10 sheets', value: '2BHK' },
-            { label: '11–25 sheets', value: '3BHK' },
-            { label: '25+ sheets', value: '4BHK' },
-            { label: '100+ sheets / month', value: 'Villa' },
+            { label: '1 BHK', value: '1BHK' },
+            { label: '2 BHK', value: '2BHK' },
+            { label: '3 BHK', value: '3BHK' },
+            { label: '4 BHK', value: '4BHK' },
+            { label: 'Villa', value: 'Villa' },
           ],
           admin: { width: '15%' },
         },
@@ -119,7 +119,7 @@ export const Leads: CollectionConfig = {
     {
       name: 'estimateSnapshot',
       type: 'json',
-      admin: { description: 'What the visitor built in the job-work estimator, if any.' },
+      admin: { description: 'What the visitor built in the interior estimator, if any.' },
     },
     {
       name: 'source',

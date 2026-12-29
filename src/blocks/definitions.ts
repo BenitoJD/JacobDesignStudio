@@ -143,7 +143,7 @@ export const CtaBannerBlock: Block = {
       type: 'text',
       label: 'Button label',
       required: true,
-      defaultValue: 'Send Your Cut List',
+      defaultValue: 'Book a Free Consultation',
     },
     {
       name: 'buttonHref',
