@@ -1000,6 +1000,78 @@
    "suggestedSlugs": [
     "kitchen-makeover-after"
    ]
+  },
+  {
+   "file": "package-essential-2bhk.jpg",
+   "sourcePage": "https://unsplash.com/s/photos/luxury-kitchen",
+   "directUrl": "https://images.unsplash.com/photo-1785535573585-8f962fa3cda5",
+   "photographer": "Unsplash contributor",
+   "license": "Unsplash License",
+   "subject": "Luxury kitchen with marble island, dining table and contemporary cabinetry",
+   "match": "strong",
+   "suggestedSlugs": [
+    "package-package-essential-2bhk"
+   ]
+  },
+  {
+   "file": "package-essential-detail.jpg",
+   "sourcePage": "https://unsplash.com/s/photos/luxury-kitchen",
+   "directUrl": "https://images.unsplash.com/photo-1696986681436-f5ee12981bc9",
+   "photographer": "Unsplash contributor",
+   "license": "Unsplash License",
+   "subject": "Modern dark kitchen with stone countertop, gas hob and warm pendant lighting",
+   "match": "strong",
+   "suggestedSlugs": [
+    "package-package-essential-detail"
+   ]
+  },
+  {
+   "file": "package-premium-3bhk.jpg",
+   "sourcePage": "https://unsplash.com/photos/modern-living-room-and-kitchen-with-natural-wood-accents-Hnec2oEbbxk",
+   "directUrl": "https://images.unsplash.com/photo-1774200981075-a728eaaa3824",
+   "photographer": "Unsplash contributor",
+   "license": "Unsplash License",
+   "subject": "Open-plan living and dining room with natural wood accents and large windows",
+   "match": "strong",
+   "suggestedSlugs": [
+    "package-package-premium-3bhk"
+   ]
+  },
+  {
+   "file": "package-premium-detail.jpg",
+   "sourcePage": "https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-table-3ylz3cc8T3k",
+   "directUrl": "https://images.unsplash.com/photo-1721742122228-e804c2091828",
+   "photographer": "Unsplash contributor",
+   "license": "Unsplash License",
+   "subject": "Bright minimalist living and dining space with light oak table and soft seating",
+   "match": "strong",
+   "suggestedSlugs": [
+    "package-package-premium-detail"
+   ]
+  },
+  {
+   "file": "package-luxe-3bhk.jpg",
+   "sourcePage": "https://unsplash.com/photos/modern-living-room-with-large-windows-and-comfortable-seating-LqGf5UvHCZ8",
+   "directUrl": "https://images.unsplash.com/photo-1757924461488-ef9ad0670978",
+   "photographer": "Unsplash contributor",
+   "license": "Unsplash License",
+   "subject": "Luxury living room with marble feature wall, sectional sofa and floor-to-ceiling windows",
+   "match": "strong",
+   "suggestedSlugs": [
+    "package-package-luxe-3bhk"
+   ]
+  },
+  {
+   "file": "package-luxe-detail.jpg",
+   "sourcePage": "https://unsplash.com/s/photos/luxury-home",
+   "directUrl": "https://images.unsplash.com/photo-1757524552833-4dba4949a5b2",
+   "photographer": "Unsplash contributor",
+   "license": "Unsplash License",
+   "subject": "Luxury open living room with fireplace, designer lighting and layered furnishings",
+   "match": "strong",
+   "suggestedSlugs": [
+    "package-package-luxe-detail"
+   ]
   }
  ],
  "notes": [
@@ -1009,6 +1081,7 @@
   "Category covers (6 files) are landscape 1600 px wide. Extras: 9 editorial/workshop photos. Total 63 unique Pexels photo IDs, no photo reused across outputs.",
   "Match is honest and conservative: 'strong' = subject/object closely matches the product or category; 'related' = plausible real woodworking/CNC/cabinetry equivalent or finished-installation/process context; 'generic' = material/stock texture only.",
   "Weakest matches: drawer-bottom-panel-2.jpg (OSB panel texture, generic), two-mm-edge-banded-shutter-1/2.jpg and edge-banding-real.jpg (real edge trimming/routing on wood, not a PVC edge-banding machine), hinge photos show butt-hinge fixing rather than cup-boring patterns, BWP shutter photos show a bathroom vanity and plywood plies rather than a stamped BWP board, and cnc-screen-real.jpg shows a generic CNC control panel rather than woodworking CAD software.",
-  "Photographer names are taken from Pexels page/embed metadata where visible; where not verifiable the field reads \"Pexels contributor\"."
+  "Photographer names are taken from Pexels page/embed metadata where visible; where not verifiable the field reads \"Pexels contributor\".",
+  "Package offer images (6 files): real photographs sourced via Unsplash under the Unsplash License (free for commercial use; attribution recorded here as a courtesy)."
  ]
 }

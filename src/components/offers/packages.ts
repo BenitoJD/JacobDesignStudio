@@ -47,6 +47,7 @@ export type PackageView = {
   customisationNote?: string | null
   footnotes: { mark: string; text: string }[]
   heroImage?: Media | null
+  gallery: Media[]
 }
 
 export type OfficePackage = {
@@ -108,6 +109,7 @@ export function toPackageView(pkg: PackageDoc): PackageView {
       .filter((footnote) => Boolean(footnote && footnote.text))
       .map((footnote) => ({ mark: footnote.mark || '*', text: footnote.text })),
     heroImage: pkg.heroImage && typeof pkg.heroImage === 'object' ? pkg.heroImage : null,
+    gallery: (pkg.gallery ?? []).filter((item): item is Media => Boolean(item && typeof item === 'object')),
   }
 }
 
@@ -141,6 +143,7 @@ function offerToView(offer: PackageOffer): PackageView {
     customisationNote: offer.customisationNote,
     footnotes: offer.footnotes.length ? offer.footnotes : PACKAGE_OFFER_FOOTNOTES,
     heroImage: null,
+    gallery: [],
   }
 }
 

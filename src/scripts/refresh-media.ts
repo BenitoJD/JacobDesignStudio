@@ -88,12 +88,12 @@ const KEY_MAP: Record<string, string> = {
   'service-design-visualisation': 'jacob-living-room.jpg',
 
   // Packages
-  'package-essential-interiors': 'jacob-kitchen.jpg',
-  'package-essential-interiors-detail': 'jacob-bedroom.jpg',
-  'package-premium-interiors': 'jacob-living-room.jpg',
-  'package-premium-interiors-detail': 'jacob-kitchen.jpg',
-  'package-luxe-interiors': 'hero-living.jpg',
-  'package-luxe-interiors-detail': 'jacob-dining.jpg',
+  'package-essential-interiors': 'package-essential-2bhk.jpg',
+  'package-essential-interiors-detail': 'package-essential-detail.jpg',
+  'package-premium-interiors': 'package-premium-3bhk.jpg',
+  'package-premium-interiors-detail': 'package-premium-detail.jpg',
+  'package-luxe-interiors': 'package-luxe-3bhk.jpg',
+  'package-luxe-interiors-detail': 'package-luxe-detail.jpg',
 
   // Location & studio
   'location-nagercoil': 'hero-showroom.jpg',

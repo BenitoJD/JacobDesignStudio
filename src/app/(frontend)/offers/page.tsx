@@ -19,6 +19,7 @@ import {
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
 import { ButtonLink } from '@/components/ui/Button'
+import { SmartImage } from '@/components/ui/SmartImage'
 import { Container, LineHeading, Section, SectionHeading } from '@/components/ui/Section'
 import { getFAQs, getGalleryAlbums, getPackages, getSiteSettings, one } from '@/lib/data'
 import { waLink } from '@/lib/format'
@@ -149,18 +150,19 @@ export default async function OffersPage() {
           <SectionHeading
             align="center"
             title="What’s included in each package"
-            description="Each room group below is planned in your Design Lookbook. Included items are part of the package; optional add-ons and upgrades are priced transparently before work begins."
+            description="Every package is planned room by room in your Design Lookbook — the complete scope below is included in your package, with finishes, hardware and any customisation confirmed in writing before work begins."
             className="mb-8 min-[992px]:mb-11"
           />
           <div className="space-y-8 min-[992px]:space-y-10">
             {packages.map((pkg) => {
               const badge = resolveBadge(pkg)
               const popular = pkg.slug === 'premium-interiors' || badge?.toLowerCase() === 'most popular'
+              const detailImage = pkg.gallery[1] ?? pkg.gallery[0] ?? pkg.heroImage ?? null
               return (
                 <div
                   key={pkg.slug}
                   id={`package-${pkg.slug}`}
-                  className="scroll-mt-28 border border-[#D6E4E8] bg-white p-5 min-[576px]:p-7 min-[992px]:p-8"
+                  className="scroll-mt-28 border border-[#D6E4E8] bg-white p-5 shadow-[0_18px_48px_rgba(11,34,40,0.06)] min-[576px]:p-7 min-[992px]:p-8"
                 >
                   <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E8F1F4] pb-5">
                     <div>
@@ -210,8 +212,21 @@ export default async function OffersPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="mt-5 grid gap-6 min-[992px]:grid-cols-[0.8fr_1.2fr] min-[992px]:gap-10">
+                  <div className="mt-5 grid gap-6 min-[992px]:grid-cols-[0.9fr_1.1fr] min-[992px]:gap-10">
                     <div>
+                      <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden bg-[#0B2228]">
+                        <SmartImage
+                          media={detailImage}
+                          alt={`${pkg.title} — ${pkg.tagline || pkg.bhk}`}
+                          label={pkg.title}
+                          seed={`package-${pkg.slug}-detail`}
+                          sizes="(min-width: 992px) 460px, 100vw"
+                        />
+                        <div
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06161B]/35 via-transparent to-transparent"
+                          aria-hidden="true"
+                        />
+                      </div>
                       {pkg.tagline ? (
                         <p className="text-[15px] font-medium leading-[23px] text-[#0B2228] min-[576px]:text-[16px]">{pkg.tagline}</p>
                       ) : null}
