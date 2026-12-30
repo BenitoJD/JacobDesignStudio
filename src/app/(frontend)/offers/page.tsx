@@ -164,8 +164,8 @@ export default async function OffersPage() {
                   id={`package-${pkg.slug}`}
                   className="scroll-mt-28 border border-[#D6E4E8] bg-white p-5 shadow-[0_18px_48px_rgba(11,34,40,0.06)] min-[576px]:p-7 min-[992px]:p-8"
                 >
-                  <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E8F1F4] pb-5">
-                    <div>
+                  <div className="flex flex-col gap-4 border-b border-[#E8F1F4] pb-5 min-[768px]:flex-row min-[768px]:items-end min-[768px]:justify-between">
+                    <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">
                           {pkg.eyebrow || pkg.bhk}
@@ -189,30 +189,32 @@ export default async function OffersPage() {
                         {pkg.people}
                       </p>
                     </div>
-                    <div className="text-left min-[468px]:text-right">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">Offer price</p>
-                      <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 min-[468px]:justify-end">
+                    <div className="shrink-0 min-[768px]:text-right">
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-[768px]:justify-end">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">Offer price</p>
                         {pkg.originalPrice && pkg.originalPrice > pkg.offerPrice ? (
-                          <span className="text-[13px] font-medium text-[#5F7479] line-through decoration-[#5F7479]/70">
+                          <span className="text-[12px] font-medium text-[#5F7479] line-through decoration-[#5F7479]/70">
                             {formatPackagePrice(pkg.originalPrice)}
                           </span>
                         ) : null}
-                        <span className="font-display text-[26px] font-semibold leading-none text-[#123B44] min-[576px]:text-[30px]">
-                          {formatPackagePrice(pkg.offerPrice)}
-                          <span className="align-super text-[14px]">*</span>
-                        </span>
+                      </div>
+                      <p className="mt-1.5 font-display text-[26px] font-semibold leading-none text-[#123B44] min-[576px]:text-[30px]">
+                        {formatPackagePrice(pkg.offerPrice)}
+                        <span className="align-super text-[14px]">*</span>
+                      </p>
+                      <div className="mt-2 flex min-h-[24px] flex-wrap items-center gap-2 min-[768px]:justify-end">
                         {packageSavings(pkg.originalPrice, pkg.offerPrice) ? (
                           <span className="inline-flex rounded-full bg-[#E3F0F4] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#123B44]">
                             Save {formatPackagePrice(packageSavings(pkg.originalPrice, pkg.offerPrice))}
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-1 text-[11px] uppercase tracking-[0.1em] text-[#5F7479]">
+                      <p className="mt-1.5 text-[11px] uppercase tracking-[0.1em] text-[#5F7479]">
                         Fixed package price · GST extra
                       </p>
                     </div>
                   </div>
-                  <div className="mt-5 grid gap-6 min-[992px]:grid-cols-[0.9fr_1.1fr] min-[992px]:gap-10">
+                  <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-6 min-[992px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[992px]:gap-10">
                     <div>
                       <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden bg-[#0B2228]">
                         <SmartImage

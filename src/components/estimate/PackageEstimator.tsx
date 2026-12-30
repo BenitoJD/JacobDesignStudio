@@ -33,11 +33,13 @@ export function PackageEstimator({ packages, whatsappNumber, phone, phoneE164, s
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 min-[992px]:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] min-[992px]:items-start">
       <div className="space-y-6">
         <section className="overflow-hidden rounded-card border border-line bg-white">
-          <div className="flex items-center justify-between gap-3 bg-[#0B2228] px-4 py-3 text-white min-[576px]:px-5">
-            <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] min-[576px]:text-[14px]">
+          <div className="flex flex-col gap-1 bg-[#0B2228] px-4 py-3 text-white min-[576px]:flex-row min-[576px]:items-center min-[576px]:justify-between min-[576px]:gap-3 min-[576px]:px-5">
+            <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-white min-[576px]:text-[14px]">
               Choose your package
             </h2>
-            <span className="text-[11px] uppercase tracking-[0.08em] text-white/65">Fixed package price · GST extra</span>
+            <span className="text-[10px] uppercase tracking-[0.08em] text-white/65 min-[576px]:text-[11px]">
+              Fixed package price · GST extra
+            </span>
           </div>
           <div className="space-y-4 p-4 min-[576px]:p-5">
             {packages.map((pkg) => {

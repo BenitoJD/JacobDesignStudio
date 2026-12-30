@@ -18,30 +18,28 @@ const TYPE_CLASS: Record<InclusionType, string> = {
 
 function RoomItemRow({ item }: { item: PackageRoomItemView }) {
   return (
-    <li className="flex items-start justify-between gap-3 border-b border-[#D6E4E8] pb-3 last:border-b-0 last:pb-0">
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className={cn(
-              'inline-flex shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]',
-              TYPE_CLASS[item.inclusionType],
-            )}
-          >
-            {TYPE_LABEL[item.inclusionType]}
-          </span>
-          <span className="text-[14px] font-medium leading-[20px] text-[#0B2228] min-[576px]:text-[15px]">{item.name}</span>
-        </div>
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2 border-b border-[#D6E4E8] pb-3 last:border-b-0 last:pb-0 min-[576px]:grid-cols-[auto_minmax(0,1fr)_auto]">
+      <span
+        className={cn(
+          'order-1 mt-[1px] inline-flex shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]',
+          TYPE_CLASS[item.inclusionType],
+        )}
+      >
+        {TYPE_LABEL[item.inclusionType]}
+      </span>
+      {item.qty ? (
+        <span className="order-2 justify-self-end text-right text-[12px] leading-[18px] text-[#5F7479] min-[576px]:order-3 min-[576px]:max-w-[150px] min-[576px]:text-[13px]">
+          {item.qty}
+        </span>
+      ) : null}
+      <div className={cn('order-3 col-span-2 min-w-0 min-[576px]:order-2 min-[576px]:col-span-1', !item.qty && 'min-[576px]:col-span-2')}>
+        <p className="text-[14px] font-medium leading-[20px] text-[#0B2228] min-[576px]:text-[15px]">{item.name}</p>
         {item.brand ? <p className="mt-1 text-[12px] leading-[18px] text-[#5F7479]">Brand: {item.brand}</p> : null}
         {item.warrantyNote ? <p className="mt-1 text-[12px] leading-[18px] text-[#5F7479]">{item.warrantyNote}</p> : null}
         {item.inclusionType !== 'included' ? (
           <p className="mt-1 text-[12px] leading-[18px] text-[#5F7479]">Quoted separately in your written quote.</p>
         ) : null}
       </div>
-      {item.qty ? (
-        <span className="max-w-[110px] shrink-0 text-right text-[12px] leading-[18px] text-[#5F7479] min-[576px]:max-w-[180px] min-[576px]:text-[13px]">
-          {item.qty}
-        </span>
-      ) : null}
     </li>
   )
 }
@@ -75,7 +73,7 @@ export function PackageInclusions({ pkg }: { pkg: PackageView }) {
             </span>
           ),
           answer: (
-            <div>
+            <div className="text-left">
               {image ? (
                 <div className="relative mb-4 aspect-[16/9] w-full overflow-hidden rounded-[4px] bg-[#0B2228]">
                   <Image

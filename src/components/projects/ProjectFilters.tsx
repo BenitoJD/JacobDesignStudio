@@ -58,7 +58,7 @@ export function ProjectFilters({
       >
         {groups.map((group) => (
           <div key={group.label} className="flex w-full min-w-0 flex-wrap items-center gap-2 min-[992px]:w-auto">
-            <span className="w-full text-[11px] font-semibold uppercase tracking-[0.12em] text-muted min-[992px]:w-12 min-[992px]:shrink-0">
+            <span className="w-full whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.12em] text-muted min-[992px]:w-auto min-[992px]:shrink-0">
               {group.label}
             </span>
             <Link href={group.allHref} className={pill(group.allActive)}>

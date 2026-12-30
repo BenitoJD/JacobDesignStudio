@@ -74,17 +74,19 @@ export function PackageCard({
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">{pkg.bhk}</p>
 
         <div className="mt-3 border-b border-[#E8F1F4] pb-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">Offer price</p>
-          <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">Offer price</p>
             {pkg.originalPrice && pkg.originalPrice > pkg.offerPrice ? (
-              <span className="text-[14px] font-medium text-[#5F7479] line-through decoration-[#5F7479]/70">
+              <span className="text-[12px] font-medium text-[#5F7479] line-through decoration-[#5F7479]/70">
                 {formatPackagePrice(pkg.originalPrice)}
               </span>
             ) : null}
-            <span className="font-display text-[30px] font-semibold leading-none text-[#123B44] min-[992px]:text-[34px]">
-              {formatPackagePrice(pkg.offerPrice)}
-              <span className="align-super text-[15px]">*</span>
-            </span>
+          </div>
+          <p className="mt-1.5 font-display text-[30px] font-semibold leading-none text-[#123B44] min-[992px]:text-[34px]">
+            {formatPackagePrice(pkg.offerPrice)}
+            <span className="align-super text-[15px]">*</span>
+          </p>
+          <div className="mt-2 flex min-h-[24px] flex-wrap items-center gap-2">
             {savings ? (
               <span className="inline-flex rounded-full bg-[#E3F0F4] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#123B44]">
                 Save {formatPackagePrice(savings)}
@@ -94,14 +96,9 @@ export function PackageCard({
           <p className="mt-1.5 text-[11px] uppercase tracking-[0.08em] text-[#5F7479]">Fixed package price · GST extra</p>
         </div>
 
-        {pkg.tagline ? (
-          <p className="mt-4 text-[15px] font-medium leading-[22px] text-[#0B2228] min-[576px]:text-[16px]">{pkg.tagline}</p>
-        ) : null}
-        {pkg.description ? (
-          <p className="mt-2 text-[13px] leading-[21px] text-[#33474D] min-[576px]:text-[14px] min-[576px]:leading-[22px]">
-            {pkg.description}
-          </p>
-        ) : null}
+        <p className="mt-4 min-h-[44px] text-[15px] font-medium leading-[22px] text-[#0B2228] min-[576px]:text-[16px]">
+          {pkg.tagline || pkg.people || ''}
+        </p>
 
         {highlights.length ? (
           <ul className="mt-4 space-y-2 text-[13px] leading-[20px] text-[#33474D] min-[576px]:text-[14px]">
@@ -115,12 +112,12 @@ export function PackageCard({
         ) : null}
 
         <div className="mt-auto pt-5">
-          <div className="grid gap-2.5 min-[468px]:grid-cols-2">
+          <div className="grid gap-2.5 min-[468px]:grid-cols-2 min-[992px]:grid-cols-1 min-[1200px]:grid-cols-2">
             <ButtonLink href={href} variant={popular ? 'primary' : 'outline'} size="md">
-              View package details
+              View details
             </ButtonLink>
             <ButtonLink href="/contact" variant={popular ? 'outline' : 'primary'} size="md">
-              Book a site visit
+              Enquire now
             </ButtonLink>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium">
