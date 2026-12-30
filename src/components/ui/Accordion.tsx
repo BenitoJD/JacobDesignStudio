@@ -4,7 +4,7 @@ import { cn } from '@/lib/format'
 
 export type AccordionItem = {
   id?: string
-  question: string
+  question: ReactNode
   answer: ReactNode
 }
 
@@ -39,7 +39,7 @@ export function Accordion({
     return (
       <div className={cn('space-y-3', className)}>
         {items.map((item, i) => (
-          <details key={item.id ?? item.question} name={name} open={defaultFirst && i === 0} className="group border border-[#C7DBE0] bg-white">
+          <details key={item.id ?? (typeof item.question === 'string' || typeof item.question === 'number' ? String(item.question) : `${name}-${i}`)} name={name} open={defaultFirst && i === 0} className="group border border-[#C7DBE0] bg-white">
             <summary className="relative flex cursor-pointer list-none items-start bg-[#E8F1F4] py-[15px] pl-[10px] pr-10 text-left text-[16px] font-normal leading-[22px] text-black transition-colors group-open:bg-transparent min-[576px]:py-[19px] min-[576px]:pl-[25px] min-[576px]:pr-[70px] min-[576px]:text-[17px] min-[992px]:text-[18px] min-[1200px]:text-[19px] min-[1441px]:text-[20px]">
               {numbered ? (
                 <span className="shrink-0 pr-[6px] font-medium text-[#123B44] min-[576px]:pr-3 min-[992px]:pr-[18px] min-[1200px]:pr-[22px]">
@@ -67,7 +67,7 @@ export function Accordion({
   return (
     <div className={cn('divide-y divide-line rounded-card border border-line bg-card', tone === 'dark' && 'border-canvas/15 bg-white/5 divide-canvas/15', className)}>
       {items.map((item, i) => (
-        <details key={item.id ?? item.question} name={name} open={defaultFirst && i === 0} className="group">
+        <details key={item.id ?? (typeof item.question === 'string' || typeof item.question === 'number' ? String(item.question) : `${name}-${i}`)} name={name} open={defaultFirst && i === 0} className="group">
           <summary
             className={cn(
               'flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-[0.9375rem] font-medium md:px-6 md:py-5',

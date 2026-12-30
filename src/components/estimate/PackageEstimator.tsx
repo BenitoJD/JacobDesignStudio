@@ -1,10 +1,11 @@
 'use client'
 
+import Image from 'next/image'
 import { Check, MessageCircle, Phone, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { formatPackagePrice, packageSavings, type PackageView } from '@/components/offers/packages'
-import { waLink } from '@/lib/format'
+import { normalizeMediaUrl, waLink } from '@/lib/format'
 
 type Props = {
   packages: PackageView[]
@@ -21,6 +22,7 @@ type Props = {
 export function PackageEstimator({ packages, whatsappNumber, phone, phoneE164, slaMinutes = 5 }: Props) {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
   const selected = packages.find((pkg) => pkg.slug === selectedSlug) ?? null
+  const selectedHeroUrl = normalizeMediaUrl(selected?.heroImage?.url)
   const savings = selected ? packageSavings(selected.originalPrice, selected.offerPrice) : null
 
   const whatsappMessage = selected
@@ -41,6 +43,7 @@ export function PackageEstimator({ packages, whatsappNumber, phone, phoneE164, s
             {packages.map((pkg) => {
               const isSelected = selectedSlug === pkg.slug
               const save = packageSavings(pkg.originalPrice, pkg.offerPrice)
+              const heroUrl = normalizeMediaUrl(pkg.heroImage?.url)
               return (
                 <button
                   key={pkg.slug}
@@ -54,13 +57,20 @@ export function PackageEstimator({ packages, whatsappNumber, phone, phoneE164, s
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">
-                        {pkg.eyebrow || pkg.bhk} · {pkg.bhk}
-                      </p>
-                      <p className="mt-1 font-display text-[22px] font-semibold leading-[28px] text-[#0B2228] min-[576px]:text-[24px]">
-                        {pkg.title}
-                      </p>
+                    <div className="flex min-w-0 items-center gap-3">
+                      {heroUrl ? (
+                        <span className="relative block h-[56px] w-[82px] shrink-0 overflow-hidden rounded-[5px] bg-[#0B2228] min-[576px]:h-[62px] min-[576px]:w-[92px]">
+                          <Image src={heroUrl} alt="" fill sizes="96px" quality={68} className="object-cover" />
+                        </span>
+                      ) : null}
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">
+                          {pkg.eyebrow || pkg.bhk} · {pkg.bhk}
+                        </p>
+                        <p className="mt-1 font-display text-[22px] font-semibold leading-[28px] text-[#0B2228] min-[576px]:text-[24px]">
+                          {pkg.title}
+                        </p>
+                      </div>
                     </div>
                     <span
                       aria-hidden="true"
@@ -146,7 +156,12 @@ export function PackageEstimator({ packages, whatsappNumber, phone, phoneE164, s
         <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#123B44]">Your package estimate</p>
         {selected ? (
           <>
-            <p className="mt-2 font-display text-[20px] font-medium leading-[26px] text-[#0B2228]">{selected.title}</p>
+            {selectedHeroUrl ? (
+              <div className="relative mt-3 aspect-[16/9] w-full overflow-hidden rounded-[6px] bg-[#0B2228]">
+                <Image src={selectedHeroUrl} alt="" fill sizes="(min-width: 992px) 420px, 100vw" quality={68} className="object-cover" />
+              </div>
+            ) : null}
+            <p className="mt-3 font-display text-[20px] font-medium leading-[26px] text-[#0B2228]">{selected.title}</p>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
               {selected.originalPrice && selected.originalPrice > selected.offerPrice ? (
                 <span className="text-[13px] font-medium text-[#5F7479] line-through decoration-[#5F7479]/70">

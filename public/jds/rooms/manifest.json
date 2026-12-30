@@ -1,0 +1,137 @@
+{
+  "notes": [
+    "Room images for the room-by-room package inclusions accordions on /offers. Free-license photographs from Unsplash (Unsplash License) and Pexels (Pexels Free License); attribution recorded as a courtesy."
+  ],
+  "images": [
+    {
+      "file": "lookbook.jpg",
+      "subject": "Design & lookbook — interior material samples, colour swatches and finishes flatlay",
+      "sourcePage": "https://unsplash.com/s/photos/interior-design-moodboard",
+      "directUrl": "https://images.unsplash.com/photo-1664638413302-d1ca29ac885b",
+      "credit": "Unsplash",
+      "license": "Unsplash License",
+      "width": 1200,
+      "height": 873
+    },
+    {
+      "file": "foyer.jpg",
+      "subject": "Foyer — bright entryway with bench, wall hooks and storage",
+      "sourcePage": "https://www.pexels.com/search/simple%20entryway%20bench/",
+      "directUrl": "https://images.pexels.com/photos/19846374/pexels-photo-19846374/free-photo-of-white-hallway-with-wooden-furniture.jpeg",
+      "credit": "Pexels contributor",
+      "license": "Pexels Free License",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "living-room.jpg",
+      "subject": "Living room — TV display wall with fluted panelling and lounge seating",
+      "sourcePage": "https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-flat-screen-tv-ezQBUrpg7vs",
+      "directUrl": "https://images.unsplash.com/photo-1737253293076-7b40c63fd8ca",
+      "credit": "Unsplash contributor",
+      "license": "Unsplash License",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "file": "dining-room.jpg",
+      "subject": "Dining room — dining table, chairs and warm chandelier",
+      "sourcePage": "https://unsplash.com/photos/modern-dining-room-with-a-round-table-and-large-windows-zCvlyeUfALc",
+      "directUrl": "https://images.unsplash.com/photo-1780659760416-3b62b5f18e11",
+      "credit": "Unsplash contributor",
+      "license": "Unsplash License",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "master-bedroom.jpg",
+      "subject": "Master bedroom — built-in wardrobe, vanity and king bed",
+      "sourcePage": "https://unsplash.com/photos/modern-bedroom-with-large-wardrobe-and-vanity-area-fortable-bed-Jxam7P99NMA",
+      "directUrl": "https://images.unsplash.com/photo-1760072513393-b9d81f65dd7e",
+      "credit": "Unsplash contributor",
+      "license": "Unsplash License",
+      "width": 1200,
+      "height": 801
+    },
+    {
+      "file": "kids-bedroom.jpg",
+      "subject": "Kids bedroom — wardrobe, study shelving and playful storage",
+      "sourcePage": "https://unsplash.com/photos/a-childs-bedroom-with-white-and-yellow-furniture-qQ83SVgFAtM",
+      "directUrl": "https://images.unsplash.com/photo-1778075642254-5418a12335cb",
+      "credit": "Unsplash contributor",
+      "license": "Unsplash License",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "guest-bedroom.jpg",
+      "subject": "Guest bedroom — queen bed, soft linens and wall art",
+      "sourcePage": "https://unsplash.com/photos/bedroom-with-bed-and-wall-art-XM-miHibz64",
+      "directUrl": "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a",
+      "credit": "Unsplash contributor",
+      "license": "Unsplash License",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "file": "modular-kitchen.jpg",
+      "subject": "Modular kitchen — white and wood cabinets with island and pendant lights",
+      "sourcePage": "https://unsplash.com/s/photos/modular-kitchen",
+      "directUrl": "https://images.unsplash.com/photo-1771371854543-bb274762389e",
+      "credit": "Unsplash contributor",
+      "license": "Unsplash License",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "site-execution.jpg",
+      "subject": "Site execution — craftsman finishing custom woodwork",
+      "sourcePage": "https://unsplash.com/s/photos/carpentry-workshop",
+      "directUrl": "https://images.unsplash.com/photo-1779031242515-205111711b23",
+      "credit": "Unsplash contributor",
+      "license": "Unsplash License",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "handover.jpg",
+      "subject": "Handover — designer walking clients through their finished home",
+      "sourcePage": "https://www.pexels.com/photo/an-agent-talking-to-her-clients-inside-the-house-7415022/",
+      "directUrl": "https://images.pexels.com/photos/7415022/pexels-photo-7415022.jpeg",
+      "credit": "Pexels contributor",
+      "license": "Pexels Free License",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "styling.jpg",
+      "subject": "Finishes & styling — styled living room with sofa, cushions and curtains",
+      "sourcePage": "https://www.pexels.com/photo/interior-of-a-clean-living-room-with-two-sofas-curtains-and-pictures-hanging-on-a-wall-20019416/",
+      "directUrl": "https://images.pexels.com/photos/20019416/pexels-photo-20019416.jpeg",
+      "credit": "Pexels contributor",
+      "license": "Pexels Free License",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "file": "office-starter.jpg",
+      "subject": "Starter office — modern workstations and chairs for small teams",
+      "sourcePage": "https://unsplash.com/photos/modern-office-interior-with-desks-and-chairs-IN_YVhv-Le8",
+      "directUrl": "https://images.unsplash.com/photo-1758630737900-a28682c5aa69",
+      "credit": "Unsplash contributor",
+      "license": "Unsplash License",
+      "width": 1200,
+      "height": 912
+    },
+    {
+      "file": "office-corporate.jpg",
+      "subject": "Corporate office — executive meeting room with city view",
+      "sourcePage": "https://unsplash.com/photos/modern-meeting-room-with-city-view-yzOieLQof-U",
+      "directUrl": "https://images.unsplash.com/photo-1774186184398-1cc2da3d029e",
+      "credit": "Unsplash contributor",
+      "license": "Unsplash License",
+      "width": 1200,
+      "height": 800
+    }
+  ]
+}

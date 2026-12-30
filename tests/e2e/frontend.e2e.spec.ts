@@ -96,6 +96,8 @@ test.describe('Public site smoke tests', () => {
     for (const label of ['Starter Office', 'Corporate', 'Flagship']) {
       await expect(page.getByRole('heading', { name: label }).first(), `office package ${label}`).toBeVisible()
     }
+    expect(await page.locator('#inclusions details summary img').count(), 'room images in package inclusions').toBeGreaterThanOrEqual(20)
+    expect(await page.locator('#office-fitouts article img').count(), 'office package images').toBe(3)
     for (const label of ['Design & Lookbook', 'Modular Kitchen', 'Master Bedroom', 'Site Execution & Handover']) {
       await expect(page.locator('main').getByText(label, { exact: true }).first(), `inclusion ${label}`).toBeVisible()
     }
