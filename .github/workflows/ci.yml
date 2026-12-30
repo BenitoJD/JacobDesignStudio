@@ -138,5 +138,5 @@ jobs:
           build-args: |
             DATABASE_URL=postgres://build:build@127.0.0.1:5432/build
             PAYLOAD_SECRET=ci-build-secret-not-used-at-runtime
-            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://jacobdesignstudio.203.57.85.52.sslip.io' }}
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://jacobdesignstudio.com' }}
             NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}

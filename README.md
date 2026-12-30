@@ -4,7 +4,7 @@ Full-service interior design & build studio website for **Nagercoil, Kanyakumari
 
 > Designing spaces that define your lifestyle. Turnkey home interiors, modular kitchens, wardrobes, office & commercial interiors, architecture, exteriors and landscape — designed in 3D, quoted transparently and delivered on schedule.
 
-**Live:** https://jacobdesignstudio.203.57.85.52.sslip.io · **Admin:** `/admin` · **Brand facts:** [BRAND.md](BRAND.md)
+**Live:** https://jacobdesignstudio.com · **Admin:** `/admin` · **Brand facts:** [BRAND.md](BRAND.md)
 
 ## What is inside
 

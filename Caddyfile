@@ -1,10 +1,7 @@
 # Jacob Design Studio - production edge proxy (automatic HTTPS via Let's Encrypt / ZeroSSL).
 #
-# Primary hostname: jacobdesignstudio.203.57.85.52.sslip.io (resolves to the VPS IP 203.57.85.52, no DNS setup needed).
-# When jacobdesignstudio.com DNS is pointed at 203.57.85.52, add it here (and the www redirect below):
-#   jacobdesignstudio.com, www.jacobdesignstudio.com {
-#       ...
-#   }
+# Canonical hostname: https://jacobdesignstudio.com (www → apex 308 redirect)
+# Legacy hostname:    https://jacobdesignstudio.203.57.85.52.sslip.io (308 → custom domain)
 {
 	email info.jacobdesignstudio@gmail.com
 	log {
@@ -12,7 +9,8 @@
 	}
 }
 
-jacobdesignstudio.203.57.85.52.sslip.io {
+# Shared behaviour for the live site (headers, favicon, blue/green proxy).
+(jds_site) {
 	encode zstd gzip
 
 	header {
@@ -46,4 +44,16 @@ jacobdesignstudio.203.57.85.52.sslip.io {
 		health_fails 3
 		health_passes 1
 	}
+}
+
+# Apex is canonical; www and HTTP requests redirect to https://jacobdesignstudio.com.
+jacobdesignstudio.com, www.jacobdesignstudio.com {
+	@www host www.jacobdesignstudio.com
+	redir @www https://jacobdesignstudio.com{uri} permanent
+	import jds_site
+}
+
+# Temporary sslip.io hostname kept as a permanent redirect for old links and bookmarks.
+jacobdesignstudio.203.57.85.52.sslip.io {
+	redir https://jacobdesignstudio.com{uri} permanent
 }

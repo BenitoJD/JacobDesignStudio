@@ -28,7 +28,7 @@ jobs:
     steps:
       - name: Call daily content agent endpoint
         env:
-          SITE_URL: ${{ secrets.AGENT_SITE_URL || 'https://jacobdesignstudio.203.57.85.52.sslip.io' }}
+          SITE_URL: ${{ secrets.AGENT_SITE_URL || 'https://jacobdesignstudio.com' }}
           AGENT_CRON_SECRET: ${{ secrets.AGENT_CRON_SECRET }}
         run: |
           set -euo pipefail

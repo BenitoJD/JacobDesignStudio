@@ -102,4 +102,4 @@ Leads API validation/consent/rate limiting/duplicates/attribution, applications 
 - [ ] Turnstile enabled: form passes with widget, blocked when token missing.
 - [ ] Admin: edit a package price, a product, homepage block order; verify the site updates.
 - [ ] LMS: run `npm run test:e2e` against the production URL with a staging DB only.
-- [ ] Verify https://jacobdesignstudio.203.57.85.52.sslip.io `/api/ready`, `/sitemap.xml`, `/llms.txt`, `/robots.txt` and structured data.
+- [ ] Verify https://jacobdesignstudio.com `/api/ready`, `/sitemap.xml`, `/llms.txt`, `/robots.txt` and structured data.

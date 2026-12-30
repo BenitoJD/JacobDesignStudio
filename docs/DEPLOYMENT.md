@@ -14,12 +14,12 @@ CI/CD: GitHub Actions → checks + Vitest/Playwright → image on GHCR → zero-
 Backups: daily cron on the server → ./backups/daily (DB dump + MinIO/private archive), weekly copies
 ```
 
-- **Public URL:** https://jacobdesignstudio.203.57.85.52.sslip.io (sslip.io resolves the VPS IP, so Caddy can issue a Let's Encrypt certificate without any DNS work).
-- **Admin:** https://jacobdesignstudio.203.57.85.52.sslip.io/admin
+- **Public URL:** https://jacobdesignstudio.com (apex canonical; `www` and the legacy sslip.io hostname 308-redirect here).
+- **Admin:** https://jacobdesignstudio.com/admin
 - **GitHub repo:** https://github.com/BenitoJD/JacobDesignStudio
 - **Image:** `ghcr.io/benitojd/jacobdesignstudio:{latest,sha-<short>}`
 
-> When `jacobdesignstudio.com` is ready, point its DNS `A` records (apex + `www`) at `203.57.85.52`, add the hostnames to `Caddyfile` (a ready-to-uncomment block is at the top of the file), update the repository variable `NEXT_PUBLIC_SITE_URL=https://jacobdesignstudio.com`, commit, and let CI build + deploy a fresh image. Then update Admin → Site Settings / SEO defaults if needed.
+> Custom domain is live: `A @ → 203.57.85.52` and `CNAME www → jacobdesignstudio.com`, TLS issued automatically by Caddy. Repository variable `NEXT_PUBLIC_SITE_URL=https://jacobdesignstudio.com` and production `.env` `NEXT_PUBLIC_SITE_URL/SITE_URL=https://jacobdesignstudio.com` must stay in sync with the canonical hostname in `Caddyfile`.
 
 ---
 
@@ -71,8 +71,8 @@ POSTGRES_DB=jacob
 POSTGRES_USER=jacob
 POSTGRES_PASSWORD=<openssl rand -hex 20>
 PAYLOAD_SECRET=<openssl rand -hex 32>
-NEXT_PUBLIC_SITE_URL=https://jacobdesignstudio.203.57.85.52.sslip.io
-SITE_URL=https://jacobdesignstudio.203.57.85.52.sslip.io
+NEXT_PUBLIC_SITE_URL=https://jacobdesignstudio.com
+SITE_URL=https://jacobdesignstudio.com
 SEED_ADMIN_PASSWORD=<temporary admin password — change after first login>
 MINIO_ROOT_USER=jacobadmin
 MINIO_ROOT_PASSWORD=<strong secret>
@@ -109,7 +109,7 @@ Repository secrets / variables configured on **BenitoJD/JacobDesignStudio**:
 | Secret | `VPS_HOST` | `203.57.85.52` |
 | Secret | `VPS_USER` | `deploy` |
 | Secret | `VPS_SSH_KEY` | private key (`~/.ssh/jacob_vps`) whose public key is in `/home/deploy/.ssh/authorized_keys` |
-| Variable | `NEXT_PUBLIC_SITE_URL` | `https://jacobdesignstudio.203.57.85.52.sslip.io` |
+| Variable | `NEXT_PUBLIC_SITE_URL` | `https://jacobdesignstudio.com` |
 | Variable (optional) | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key |
 | Secret (optional) | `TINYFISH_API_KEY` | synced into `/opt/jacob/.env` on deploy |
 | Secret (optional) | `AGENT_CRON_SECRET`, `AGENT_SITE_URL` | for the optional `.github/workflows/daily-blog.yml` backup trigger (skipped while the secret is absent) |
@@ -160,7 +160,7 @@ Notes:
 
 - `caddy_test` (profile `test`, bound to `127.0.0.1:8080`) mirrors production load balancing without ACME:
   `docker compose --profile test up -d caddy_test` then `curl -fsS http://127.0.0.1:8080/api/health`.
-- Public HTTPS is served by Caddy on `https://jacobdesignstudio.203.57.85.52.sslip.io` (Let's Encrypt via HTTP-01; ports 80/443 must stay open).
+- Public HTTPS is served by Caddy on `https://jacobdesignstudio.com` (Let's Encrypt via HTTP-01; ports 80/443 must stay open; `www` and `sslip.io` redirect to the apex).
 
 ---
 
@@ -205,14 +205,14 @@ Useful checks:
 ```bash
 docker compose ps
 docker compose logs --tail 80 app_blue app_green caddy
-curl -fsS https://jacobdesignstudio.203.57.85.52.sslip.io/api/health
-curl -fsS https://jacobdesignstudio.203.57.85.52.sslip.io/api/ready
+curl -fsS https://jacobdesignstudio.com/api/health
+curl -fsS https://jacobdesignstudio.com/api/ready
 cat /opt/jacob/.deploy-state
 ```
 
 Go-live checklist:
 - [ ] CI is green (checks + tests + docker) and Deploy production succeeded.
-- [ ] `https://…sslip.io/` loads with a valid Let's Encrypt certificate; `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, `/feed.xml` return 200.
+- [ ] `https://jacobdesignstudio.com/` loads with a valid Let's Encrypt certificate (and `www`/sslip redirect to it); `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, `/feed.xml` return 200.
 - [ ] `/admin` login works; admin password changed from the seeded one.
 - [ ] A test lead submitted from `/contact` appears in Admin → Leads (then delete/mark it as test).
 - [ ] `docker compose ps` shows postgres, minio, caddy healthy and one app slot live (the other stopped after drain).

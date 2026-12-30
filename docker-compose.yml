@@ -26,7 +26,7 @@ x-app-base: &app-base
     NODE_ENV: production
     PORT: '3000'
     HOSTNAME: 0.0.0.0
-    SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://jacobdesignstudio.203.57.85.52.sslip.io}
+    SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://jacobdesignstudio.com}
     # Caddy uses /api/ready, which returns 503 while this gate file exists (slot not yet promoted)
     PROMOTION_GATE_FILE: /app/gate/draining
   depends_on:
@@ -154,7 +154,7 @@ services:
       context: .
       target: tools
       args:
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://jacobdesignstudio.203.57.85.52.sslip.io}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://jacobdesignstudio.com}
     image: jacob-tools:local
     env_file: .env
     environment:
