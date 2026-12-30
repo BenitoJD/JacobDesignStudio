@@ -52,13 +52,13 @@ export function ProjectFilters({
       <div
         id="project-filters"
         className={cn(
-          'mt-3 flex-wrap items-center gap-x-5 gap-y-2 min-[992px]:mt-0 min-[992px]:flex',
+          'mt-3 flex-wrap items-center gap-x-5 gap-y-3 min-[992px]:mt-0 min-[992px]:flex min-[992px]:gap-y-2',
           open ? 'flex' : 'hidden',
         )}
       >
         {groups.map((group) => (
-          <div key={group.label} className="flex shrink-0 flex-wrap items-center gap-2">
-            <span className="w-12 shrink-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+          <div key={group.label} className="flex w-full min-w-0 flex-wrap items-center gap-2 min-[992px]:w-auto">
+            <span className="w-full text-[11px] font-semibold uppercase tracking-[0.12em] text-muted min-[992px]:w-12 min-[992px]:shrink-0">
               {group.label}
             </span>
             <Link href={group.allHref} className={pill(group.allActive)}>

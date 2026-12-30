@@ -206,6 +206,37 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
   })
 })
 
+test.describe('Responsive: interactive filters and disclosure panels', () => {
+  test('projects filters drawer stays inside the viewport and wraps its pills at every breakpoint', async ({ browser }) => {
+    for (const [w, h] of [
+      [280, 653],
+      [320, 568],
+      [390, 844],
+      [768, 1024],
+      [992, 900],
+      [1440, 900],
+    ] as const) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: w < 768, hasTouch: w < 768 })
+      const page = await ctx.newPage()
+      await page.goto('/projects', { waitUntil: 'load' })
+      const toggle = page.locator('button[aria-controls="project-filters"]')
+      if (w < 992) {
+        await expect(toggle, `filters toggle visible at ${w}px`).toBeVisible()
+        await toggle.click()
+      } else {
+        await expect(toggle, `filters toggle hidden at ${w}px`).toBeHidden()
+      }
+      await expect(page.locator('#project-filters')).toBeVisible()
+      await expectNoOverflow(page, `projects filters @ ${w}px`)
+      const maxRight = await page.locator('#project-filters a:visible').evaluateAll((els) =>
+        Math.max(...els.map((el) => el.getBoundingClientRect().right)),
+      )
+      expect(maxRight, `filter pills fit at ${w}px`).toBeLessThanOrEqual(w + 1)
+      await ctx.close()
+    }
+  })
+})
+
 test.describe('Responsive: laptop widths (992–1760px)', () => {
   const LAPTOP_BASE = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000'
   const LAPTOP_WIDTHS = [992, 1024, 1200, 1280, 1309, 1332, 1340, 1366, 1440, 1441, 1551, 1681, 1760]
