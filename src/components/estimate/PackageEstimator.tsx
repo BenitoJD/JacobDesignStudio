@@ -30,7 +30,7 @@ export function PackageEstimator({ packages, whatsappNumber, phone, phoneE164, s
     : 'Hi Jacob Design Studio, please help me choose the right interior package for my home.'
 
   return (
-    <div className="grid gap-8 min-[992px]:grid-cols-[1.25fr_0.75fr] min-[992px]:items-start">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 min-[992px]:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] min-[992px]:items-start">
       <div className="space-y-6">
         <section className="overflow-hidden rounded-card border border-line bg-white">
           <div className="flex items-center justify-between gap-3 bg-[#0B2228] px-4 py-3 text-white min-[576px]:px-5">
@@ -50,67 +50,78 @@ export function PackageEstimator({ packages, whatsappNumber, phone, phoneE164, s
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setSelectedSlug(pkg.slug)}
-                  className={`block w-full rounded-[10px] border p-4 text-left transition-all min-[576px]:p-5 ${
+                  className={`relative block w-full overflow-hidden rounded-[10px] border text-left transition-all ${
                     isSelected
                       ? 'border-[#123B44] bg-[#F4F9FA] ring-2 ring-[#123B44]/20'
                       : 'border-[#D6E4E8] bg-white hover:border-[#1AA3C8]/70 hover:bg-[#F9FCFD]'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      {heroUrl ? (
-                        <span className="relative block h-[56px] w-[82px] shrink-0 overflow-hidden rounded-[5px] bg-[#0B2228] min-[576px]:h-[62px] min-[576px]:w-[92px]">
-                          <Image src={heroUrl} alt="" fill sizes="96px" quality={68} className="object-cover" />
+                  {heroUrl ? (
+                    <span className="relative block h-[112px] w-full overflow-hidden bg-[#0B2228] min-[576px]:hidden">
+                      <Image src={heroUrl} alt="" fill sizes="(max-width: 575px) 100vw, 1px" quality={68} className="object-cover" />
+                      <span
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06161B]/45 via-transparent to-transparent"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  ) : null}
+                  <div className="p-4 min-[576px]:p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        {heroUrl ? (
+                          <span className="relative hidden h-[58px] w-[86px] shrink-0 overflow-hidden rounded-[5px] bg-[#0B2228] min-[576px]:block min-[992px]:h-[64px] min-[992px]:w-[96px]">
+                            <Image src={heroUrl} alt="" fill sizes="96px" quality={68} className="object-cover" />
+                          </span>
+                        ) : null}
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">
+                            {pkg.eyebrow || pkg.bhk} · {pkg.bhk}
+                          </p>
+                          <p className="mt-1 font-display text-[22px] font-semibold leading-[28px] text-[#0B2228] min-[576px]:text-[24px]">
+                            {pkg.title}
+                          </p>
+                        </div>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2 ${
+                          isSelected ? 'border-[#123B44] bg-[#123B44] text-white' : 'border-[#C7DBE0] text-transparent'
+                        }`}
+                      >
+                        <Check className="size-3.5" />
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                      {pkg.originalPrice && pkg.originalPrice > pkg.offerPrice ? (
+                        <span className="text-[13px] font-medium text-[#5F7479] line-through decoration-[#5F7479]/70">
+                          {formatPackagePrice(pkg.originalPrice)}
                         </span>
                       ) : null}
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">
-                          {pkg.eyebrow || pkg.bhk} · {pkg.bhk}
-                        </p>
-                        <p className="mt-1 font-display text-[22px] font-semibold leading-[28px] text-[#0B2228] min-[576px]:text-[24px]">
-                          {pkg.title}
-                        </p>
-                      </div>
+                      <span className="font-display text-[26px] font-semibold leading-none text-[#123B44]">
+                        {formatPackagePrice(pkg.offerPrice)}
+                        <span className="align-super text-[13px]">*</span>
+                      </span>
+                      {save ? (
+                        <span className="inline-flex rounded-full bg-[#E3F0F4] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#123B44]">
+                          Save {formatPackagePrice(save)}
+                        </span>
+                      ) : null}
                     </div>
-                    <span
-                      aria-hidden="true"
-                      className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2 ${
-                        isSelected ? 'border-[#123B44] bg-[#123B44] text-white' : 'border-[#C7DBE0] text-transparent'
-                      }`}
-                    >
-                      <Check className="size-3.5" />
-                    </span>
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                    {pkg.originalPrice && pkg.originalPrice > pkg.offerPrice ? (
-                      <span className="text-[13px] font-medium text-[#5F7479] line-through decoration-[#5F7479]/70">
-                        {formatPackagePrice(pkg.originalPrice)}
-                      </span>
+                    {pkg.tagline ? (
+                      <p className="mt-2 text-[14px] font-medium leading-[21px] text-[#0B2228]">{pkg.tagline}</p>
                     ) : null}
-                    <span className="font-display text-[26px] font-semibold leading-none text-[#123B44]">
-                      {formatPackagePrice(pkg.offerPrice)}
-                      <span className="align-super text-[13px]">*</span>
-                    </span>
-                    {save ? (
-                      <span className="inline-flex rounded-full bg-[#E3F0F4] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#123B44]">
-                        Save {formatPackagePrice(save)}
-                      </span>
+                    {pkg.highlights.length ? (
+                      <ul className="mt-3 grid gap-1.5 text-[13px] leading-[20px] text-[#33474D] min-[576px]:grid-cols-2">
+                        {pkg.highlights.slice(0, 4).map((highlight) => (
+                          <li key={highlight} className="flex items-start gap-2">
+                            <Check className="mt-0.5 size-3.5 shrink-0 text-[#123B44]" aria-hidden="true" />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
                     ) : null}
                   </div>
-                  {pkg.tagline ? (
-                    <p className="mt-2 text-[14px] font-medium leading-[21px] text-[#0B2228]">{pkg.tagline}</p>
-                  ) : null}
-                  {pkg.highlights.length ? (
-                    <ul className="mt-3 grid gap-1.5 text-[13px] leading-[20px] text-[#33474D] min-[576px]:grid-cols-2">
-                      {pkg.highlights.slice(0, 4).map((highlight) => (
-                        <li key={highlight} className="flex items-start gap-2">
-                          <Check className="mt-0.5 size-3.5 shrink-0 text-[#123B44]" aria-hidden="true" />
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
                 </button>
               )
             })}
