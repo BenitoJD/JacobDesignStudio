@@ -989,7 +989,7 @@ export const TESTIMONIALS = [
   {
     authorName: 'Arun K.',
     slug: 'arun-three-bhk-nagercoil',
-    portraitKey: '32',
+    portraitKey: '03',
     city: 'Nagercoil',
     homeType: '3 BHK apartment · Nagercoil',
     rating: 5,
@@ -1002,7 +1002,7 @@ export const TESTIMONIALS = [
   {
     authorName: 'Priya Kumar',
     slug: 'priya-kitchen-kanyakumari',
-    portraitKey: '08',
+    portraitKey: '06',
     city: 'Kanyakumari',
     homeType: '2 BHK apartment · Kanyakumari',
     rating: 5,
@@ -1023,7 +1023,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: true,
-    portraitKey: '11',
+    portraitKey: '23',
   },
   {
     authorName: 'Revathi R.',
@@ -1036,7 +1036,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: false,
-    portraitKey: '04',
+    portraitKey: '28',
   },
   {
     authorName: 'Vignesh S.',
@@ -1049,7 +1049,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: true,
-    portraitKey: '07',
+    portraitKey: '17',
   },
   {
     authorName: 'M. Prabhu',
@@ -1062,7 +1062,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: false,
-    portraitKey: '07',
+    portraitKey: '29',
   },
   {
     authorName: 'Lakshmi R.',
@@ -1075,7 +1075,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: true,
-    portraitKey: '01',
+    portraitKey: '14',
   },
   {
     authorName: 'T. Suresh',
@@ -1088,7 +1088,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: false,
-    portraitKey: '35',
+    portraitKey: '01',
   },
   {
     authorName: 'A. Fathima',
@@ -1101,7 +1101,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: true,
-    portraitKey: '14',
+    portraitKey: '16',
   },
   {
     authorName: 'Deepa Nair',
@@ -1114,7 +1114,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: false,
-    portraitKey: '19',
+    portraitKey: '10',
   },
   {
     authorName: 'J. Beno',
@@ -1127,7 +1127,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: true,
-    portraitKey: '22',
+    portraitKey: '34',
   },
   {
     authorName: 'K. Anitha',
@@ -1140,7 +1140,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: false,
-    portraitKey: '26',
+    portraitKey: '02',
   },
   {
     authorName: 'R. Ganesh',
@@ -1153,7 +1153,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: false,
-    portraitKey: '29',
+    portraitKey: '33',
   },
   {
     authorName: 'S. Meena',
@@ -1166,7 +1166,7 @@ export const TESTIMONIALS = [
     source: 'direct',
     verified: false,
     isFeatured: false,
-    portraitKey: '33',
+    portraitKey: '18',
   },
 ]
 
