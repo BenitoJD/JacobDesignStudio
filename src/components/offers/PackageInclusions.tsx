@@ -56,9 +56,9 @@ export function PackageInclusions({ pkg }: { pkg: PackageView }) {
         return {
           id: room.anchor ? `${pkg.slug}-${room.anchor}` : `${pkg.slug}-room-${index}`,
           question: (
-            <span className="flex items-center gap-3">
+            <span className="flex w-full min-w-0 items-center gap-2 min-[390px]:gap-3">
               {image ? (
-                <span className="relative block h-[38px] w-[52px] shrink-0 overflow-hidden rounded-[4px] bg-[#0B2228] min-[576px]:h-[44px] min-[576px]:w-[60px]">
+                <span className="relative block h-[40px] w-[52px] shrink-0 overflow-hidden rounded-[5px] bg-[#0B2228] ring-1 ring-[#123B44]/10 min-[390px]:h-[44px] min-[390px]:w-[60px] min-[576px]:h-[54px] min-[576px]:w-[76px]">
                   <Image
                     src={image}
                     alt=""
@@ -69,7 +69,7 @@ export function PackageInclusions({ pkg }: { pkg: PackageView }) {
                   />
                 </span>
               ) : null}
-              <span className="min-w-0">{room.name}</span>
+              <span className="min-w-0 flex-1">{room.name}</span>
             </span>
           ),
           answer: (
