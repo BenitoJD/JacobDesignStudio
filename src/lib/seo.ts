@@ -459,7 +459,6 @@ export function offerSchema(pkg: {
         price: pkg.offerPrice,
         priceCurrency: 'INR',
         valueAddedTaxIncluded: false,
-        unitText: 'per sq.ft',
       },
     },
   }

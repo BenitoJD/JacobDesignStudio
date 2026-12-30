@@ -596,7 +596,7 @@ export interface Project {
   createdAt: string;
 }
 /**
- * Legacy package records. Public pricing now uses the itemised price list on /offers and /estimate.
+ * Fixed-price interior package offers shown on the homepage, /offers and /estimate. Prices are one-time package prices in rupees.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "packages".
@@ -605,7 +605,7 @@ export interface Package {
   id: number;
   title: string;
   /**
-   * Small label above the title, e.g. "Starter · cutting only"
+   * Small label above the title, e.g. "Smart start" or "Most popular"
    */
   eyebrow?: string | null;
   /**
@@ -613,7 +613,7 @@ export interface Package {
    */
   slug: string;
   /**
-   * Batch size note, e.g. 10+ sheets or 100+ sheets / month
+   * Home size for the package, e.g. 2 BHK or 3 BHK
    */
   bhk: string;
   /**
@@ -621,19 +621,19 @@ export interface Package {
    */
   badge?: string | null;
   /**
-   * e.g. Ideal for kitchen and wardrobe studios
+   * Who the package suits, e.g. Essential interiors for a 2 BHK home
    */
   people?: string | null;
   /**
-   * e.g. Pressed, nested, banded, bored and labelled
+   * Short offer line, e.g. Essential interiors for a 2 BHK
    */
   tagline: string;
   /**
-   * Reference rate in ₹ per 8×4 sheet (same as offer price; no strike-through discount)
+   * Regular package price in ₹ shown struck through, e.g. 849000
    */
   originalPrice: number;
   /**
-   * Starting rate in ₹ per 8×4 sheet (e.g. 450)
+   * Offer package price in ₹ (one-time package price), e.g. 599000
    */
   offerPrice: number;
   sortOrder?: number | null;
@@ -645,26 +645,26 @@ export interface Package {
    */
   videoUrl?: string | null;
   /**
-   * Short bullet points shown on cards and detail pages.
+   * Short selling points shown on the package cards and /offers.
    */
   highlights?: string[] | null;
   /**
-   * Scope groups and inclusions (e.g. CNC Cutting & Nesting, Cold Press Lamination). The estimator uses these to build a custom job-work quote.
+   * Room-by-room package scope and inclusions (e.g. Design & Lookbook, Foyer, Master Bedroom, Modular Kitchen).
    */
   rooms: {
     /**
-     * e.g. CNC Cutting & Nesting
+     * e.g. Modular Kitchen
      */
     name: string;
     /**
-     * Anchor id, e.g. cnc-cutting (auto-generated if blank)
+     * Anchor id, e.g. modular-kitchen (auto-generated if blank)
      */
     anchor?: string | null;
     note?: string | null;
     items: {
       name: string;
       /**
-       * e.g. Per 8×4 sheet, Per sheet, Approx. 8–9 running m / sheet
+       * e.g. 1 No, 2 Nos, Included
        */
       qty?: string | null;
       inclusionType?: ('included' | 'optional' | 'upgrade') | null;
@@ -673,7 +673,7 @@ export interface Package {
        */
       brand?: string | null;
       /**
-       * e.g. QC checked against approved cut list
+       * Optional warranty note, e.g. 10-year warranty on modular woodwork
        */
       warrantyNote?: string | null;
       /**
@@ -681,11 +681,11 @@ export interface Package {
        */
       allowRemove?: boolean | null;
       /**
-       * Credit in per-sheet rate units when removed
+       * Legacy internal field (not displayed on the site)
        */
       removalCredit?: number | null;
       /**
-       * Add-on rate in per-sheet rate units
+       * Legacy internal field (not displayed on the site)
        */
       addOnPrice?: number | null;
       id?: string | null;
@@ -693,7 +693,7 @@ export interface Package {
     id?: string | null;
   }[];
   /**
-   * Explains how the package can be adjusted to the customer cut list.
+   * Explains how the package can be customised; shown on the card and detail section.
    */
   customisationNote?: string | null;
   footnotes?:
@@ -2958,7 +2958,7 @@ export interface EstimatorSetting {
     | {
         label: string;
         /**
-         * Area factor applied to the per-sq.ft package rate (e.g. 0.6 for 1 BHK, 1 for 2 BHK)
+         * Legacy multiplier kept for older saved drafts; the public /estimate page now uses fixed package offers.
          */
         factor: number;
         id?: string | null;

@@ -9,33 +9,38 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
     await cleanupE2EData()
   })
 
-  test('price calculator: quantities update the indicative total, WhatsApp text and reset', async ({ page }) => {
+  test('package selector: choosing an offer updates the total, WhatsApp text and reset', async ({ page }) => {
     const errors = trackErrors(page)
     await page.goto('/estimate', { waitUntil: 'networkidle' })
     const aside = page.locator('main aside')
     await expect(aside).toContainText('₹0')
 
-    await page.getByLabel('L-Shape Kitchen', { exact: true }).fill('2') // 2 × 2,100 = 4,200
-    await page.getByLabel('False Ceiling', { exact: true }).fill('10') // 10 × 95 = 950 → 5,150
-    await expect(aside).toContainText('₹5,150')
-    await expect(aside).toContainText('L-Shape Kitchen × 2')
+    await page.getByRole('button', { name: /Essential Interiors/ }).click()
+    await expect(aside).toContainText('₹5.99 Lac')
+    await expect(aside).toContainText('₹8.49 Lac')
+    await expect(aside).toContainText('You save ₹2.5 Lac')
 
-    const waHref = await aside.getByRole('link', { name: /Send estimate on WhatsApp/ }).getAttribute('href')
-    expect(decodeURIComponent(waHref || '')).toContain('₹5,150')
+    const waHref = await aside.getByRole('link', { name: /Send package enquiry on WhatsApp/ }).getAttribute('href')
+    expect(decodeURIComponent(waHref || '')).toContain('Essential Interiors package (₹5.99 Lac for 2 BHK)')
 
-    await aside.getByRole('button', { name: /Reset quantities/ }).click()
+    await page.getByRole('button', { name: /Premium Interiors/ }).click()
+    await expect(aside).toContainText('₹10.99 Lac')
+    await expect(aside).toContainText('₹15.49 Lac')
+
+    await aside.getByRole('button', { name: /Clear selection/ }).click()
     await expect(aside).toContainText('₹0')
     expect(errors).toEqual([])
   })
 
-  test('price calculator: per-Sq.ft wardrobe and painting rates compute correctly', async ({ page }) => {
+  test('package selector: Luxe shows its offer, savings and fixed-scope copy; no per-sq.ft rates anywhere', async ({ page }) => {
     await page.goto('/estimate', { waitUntil: 'networkidle' })
     const aside = page.locator('main aside')
-    await page.getByLabel('Hinged Wardrobe', { exact: true }).fill('3') // 3 × 1,650 = 4,950
-    await page.getByLabel('Interior Painting', { exact: true }).fill('100') // 100 × 38 = 3,800 → 8,750
-    await expect(aside).toContainText('₹8,750')
-    await expect(aside).toContainText('Hinged Wardrobe × 3')
-    await expect(aside).toContainText('Interior Painting × 100')
+    await page.getByRole('button', { name: /Luxe Interiors/ }).click()
+    await expect(aside).toContainText('₹15.99 Lac')
+    await expect(aside).toContainText('₹22.99 Lac')
+    await expect(aside).toContainText('You save ₹7 Lac')
+    await expect(page.locator('main')).not.toContainText('/ sq.ft')
+    await expect(page.locator('main')).not.toContainText('₹1,499')
   })
 
   test('style quiz: coastal answers produce Coastal, result CTA creates a quiz lead, retake resets', async ({ page }) => {
@@ -150,10 +155,10 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
     await page.getByRole('button', { name: 'Search', exact: true }).click()
     await expect(page).toHaveURL(/\/search\?q=kitchen/)
     await expect(page.locator('main')).toContainText(/results? for/i)
-    await expect(page.getByRole('heading', { name: 'Price list' })).toBeVisible()
-    await expect(page.getByText('L-Shape Kitchen', { exact: true }).first()).toBeVisible()
-    await page.locator('main a[href="/offers#l-shape-kitchen"]').first().click()
-    await expect(page).toHaveURL(/\/offers#l-shape-kitchen$/)
+    await expect(page.getByRole('heading', { name: 'Package offers' })).toBeVisible()
+    await expect(page.getByText('Essential Interiors', { exact: true }).first()).toBeVisible()
+    await page.locator('main a[href="/offers#package-essential-interiors"]').first().click()
+    await expect(page).toHaveURL(/\/offers#package-essential-interiors$/)
 
     // No-result state with recovery suggestions
     await page.goto('/search?q=zzqqxx', { waitUntil: 'networkidle' })
@@ -178,6 +183,6 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
     const faq = page.locator('details', { hasText: 'How much does interior design cost in Nagercoil?' }).first()
     await faq.locator('summary').click()
     await expect(faq.locator('p')).toBeVisible()
-    await expect(faq.locator('p')).toContainText('₹1,499 per sq.ft')
+    await expect(faq.locator('p')).toContainText('₹5.99 Lac')
   })
 })

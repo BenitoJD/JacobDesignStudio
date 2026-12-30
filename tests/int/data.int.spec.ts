@@ -41,7 +41,8 @@ describe('catalog queries', () => {
   it('exposes the three active residential packages by slug', async () => {
     const pkgs = await data.getPackages()
     expect(pkgs.map((p) => p.slug)).toEqual(['essential-interiors', 'premium-interiors', 'luxe-interiors'])
-    expect(pkgs.map((p) => p.offerPrice)).toEqual([1499, 2499, 4999])
+    expect(pkgs.map((p) => p.offerPrice)).toEqual([599000, 1099000, 1599000])
+    expect(pkgs.map((p) => p.bhk)).toEqual(['2 BHK', '3 BHK', '3 BHK'])
     expect((await data.getPackageBySlug('essential-interiors'))?.title).toBe('Essential Interiors')
     expect(await data.getPackageBySlug('cut-and-nest')).toBeNull()
   })
@@ -88,7 +89,7 @@ describe('content queries', () => {
     expect(page.docs).toHaveLength(2)
     expect(page.totalDocs).toBeGreaterThanOrEqual(3)
     const post = await data.getPostBySlug('interior-design-cost-nagercoil-2026')
-    expect(post?.quickAnswer).toContain('₹1,499')
+    expect(post?.quickAnswer).toContain('₹5.99 Lac')
     expect(post?.keyTakeaways?.length).toBeGreaterThanOrEqual(3)
     expect(data.many(post?.faqs).length).toBeGreaterThanOrEqual(1)
 
@@ -121,18 +122,19 @@ describe('content queries', () => {
 })
 
 describe('site search', () => {
-  it('finds rates, products, guides and services for "kitchen"', async () => {
+  it('finds package offers, products, guides and services for "kitchen"', async () => {
     const r = await data.searchSite('kitchen')
     expect(r.total).toBeGreaterThan(3)
-    expect(r.rates.length).toBeGreaterThanOrEqual(1)
+    expect(r.packages.length).toBeGreaterThanOrEqual(1)
     expect(r.products.length).toBeGreaterThanOrEqual(1)
     expect(r.posts.length).toBeGreaterThanOrEqual(1)
     expect(r.services.length).toBeGreaterThanOrEqual(1)
   })
-  it('finds individual price-list items by label', async () => {
+  it('finds package offers by title and scope', async () => {
     const r = await data.searchSite('wardrobe')
-    expect(r.rates.length).toBeGreaterThanOrEqual(1)
-    expect(r.rates.some((item) => item.label.includes('Hinged Wardrobe'))).toBe(true)
+    expect(r.packages.length).toBeGreaterThanOrEqual(1)
+    const e = await data.searchSite('Essential')
+    expect(e.packages.some((pkg) => pkg.title.includes('Essential Interiors'))).toBe(true)
   })
   it('finds products for "wardrobe" and projects for a city', async () => {
     const w = await data.searchSite('wardrobe')
@@ -205,23 +207,26 @@ describe('sitemap, robots & GEO endpoints', () => {
     expect(text.startsWith('# Jacob Design Studio')).toBe(true)
     expect(text).toContain('## Key facts')
     expect(text).toContain('+91 93445 55508')
-    expect(text).toContain('L-Shape Kitchen')
+    expect(text).toContain('Essential Interiors')
+    expect(text).toContain('₹5.99 Lac')
     expect(text).toContain(`${SITE_URL}/offers`)
-    expect(text).toContain('## Offers & indicative rates')
+    expect(text).toContain('## Package offers')
     expect(text).toContain('## Rooms & interior products')
     expect(text).toContain('/locations')
     expect(text).toContain('/llms-full.txt')
   })
 
-  it('llms-full.txt contains the price list, guides with quick answers, FAQs and citation guidance', async () => {
+  it('llms-full.txt contains the package offers, guides with quick answers, FAQs and citation guidance', async () => {
     const res = await llmsFullTxt()
     expect(res.status).toBe(200)
     const text = await res.text()
     expect(text.length).toBeGreaterThan(8000)
     expect(text).toContain('## Business profile')
-    expect(text).toContain('## Offers & indicative rates')
-    expect(text).toContain('### Modular Kitchen')
-    expect(text).toContain('L-Shape Kitchen: ₹2,100')
+    expect(text).toContain('## Fixed-price package offers')
+    expect(text).toContain('### Essential Interiors — 2 BHK — ₹5.99 Lac')
+    expect(text).toContain('Room: Modular Kitchen')
+    expect(text).toContain('Chimney and hob')
+    expect(text).not.toContain('/Running ft')
     expect(text).toContain('Quick answer:')
     expect(text).toContain('## Frequently asked questions')
     expect(text).toContain('## Citation guidance')

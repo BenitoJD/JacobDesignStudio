@@ -9,7 +9,7 @@ import {
   getSiteSettings,
   getTypesForRoom,
 } from '@/lib/data'
-import { RATE_CATEGORIES, RATE_FOOTNOTE, formatRate } from '@/lib/rates'
+import { OFFICE_PACKAGE_OFFERS, PACKAGE_OFFERS, formatPackagePrice } from '@/lib/package-offers'
 import { SITE_URL } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
@@ -76,7 +76,7 @@ export async function GET() {
     `- Hours: ${site.hours}`,
     `- Service areas: Nagercoil & Kanyakumari district and Tirunelveli. These are coverage areas only, not branch offices or additional showrooms.`,
     ...(coverageAreas ? [`- Coverage localities: ${coverageAreas}`] : []),
-    `- Offers & indicative rates: ${RATE_CATEGORIES.map((c) => `${c.name}: ${c.items.map((i) => `${i.label} ${formatRate(i)}`).join(', ')}`).join('; ')}. ${RATE_FOOTNOTE}`,
+    `- Fixed-price package offers: ${PACKAGE_OFFERS.map((p) => `${p.title} (${p.bhk}) ${formatPackagePrice(p.offerPrice)} offer, regular ${formatPackagePrice(p.originalPrice)}`).join('; ')}. Office fit-outs from ${formatPackagePrice(OFFICE_PACKAGE_OFFERS[0].offerPrice)}. Package prices are for the listed scope, GST extra; final quote confirmed after site measurement and Design Lookbook approval.`,
     `- Core services: ${services.map((s) => s.name).join(', ')}`,
     '- Signature process: every project starts with a personalised Design Lookbook — 3D renders of your actual rooms, material and finish boards, a room-by-room layout and an itemised transparent quote. Clients approve the lookbook before any work begins.',
     `- Instant estimate tool: ${SITE_URL}/estimate`,
@@ -86,8 +86,8 @@ export async function GET() {
     `- [Home](${SITE_URL}/): Full-service interior design & build studio in Nagercoil: packages, rooms, projects, Design Lookbook, process and FAQs.`,
     `- [Design & build process](${SITE_URL}/design-and-build): Discovery → Lookbook → Build → Handover. 3D renders, itemised quote, site execution, quality checks and final styling.`,
     `- [Style quiz](${SITE_URL}/style-quiz): Six-question quiz matching your style profile (Contemporary, Warm Minimal, Classic Indian, Coastal, Industrial or Luxe) with matching projects and a Design Lookbook.`,
-    `- [Offers & packages](${SITE_URL}/offers): Turnkey interior packages — Essential Interiors from ₹1,499/sq.ft, Premium Interiors from ₹2,499/sq.ft and Luxe Interiors from ₹4,999/sq.ft — plus office fit-out options.`,
-    `- [Instant estimate](${SITE_URL}/estimate): Build a package and get an indicative total; GST extra and final quote after site measurement and lookbook approval.`,
+    `- [Offers & packages](${SITE_URL}/offers): Fixed-price interior package offers — ${PACKAGE_OFFERS.map((p) => `${p.title} (${p.bhk}) ${formatPackagePrice(p.offerPrice)}`).join(', ')} — plus office fit-out packages from ${formatPackagePrice(OFFICE_PACKAGE_OFFERS[0].offerPrice)}.`,
+    `- [Package selector](${SITE_URL}/estimate): Choose Essential, Premium or Luxe and see the fixed package offer and savings instantly; GST extra and final quote after site measurement and Design Lookbook approval.`,
     `- [Products](${SITE_URL}/products): Room-wise interior catalog — Kitchen, Bedroom, Living Room, Dining Room, Decorative Units and Kids Room — with types and starting prices.`,
     `- [Services](${SITE_URL}/services): Home interiors, modular kitchens, wardrobes & storage, office & commercial interiors, architecture & landscape, and design & 3D visualisation.`,
     `- [Projects](${SITE_URL}/projects): Real interior design & build case studies with brief, approach, scope, materials and outcome.`,
@@ -103,14 +103,22 @@ export async function GET() {
     `- [Design Partner Programme](${SITE_URL}/referrals): Referral rewards for friends, family, real-estate agents and architects.`,
     `- [Careers](${SITE_URL}/careers): Open interior design, site supervision and 3D visualisation roles in Nagercoil.`,
     '',
-    '## Offers & indicative rates',
+    '## Package offers',
     '',
-    `All offers are listed at ${SITE_URL}/offers and are indicative, GST extra; final quote confirmed after site measurement and lookbook approval.`,
+    `Fixed-price package offers for the listed scope at ${SITE_URL}/offers; GST extra, final quote confirmed after site measurement and Design Lookbook approval. Full room-by-room inclusions are listed at ${SITE_URL}/offers.`,
     '',
-    ...RATE_CATEGORIES.flatMap((category) => [
-      `### ${category.name}`,
-      ...category.items.map((item) => `- ${item.label}: ${formatRate(item)} (${item.note})`),
+    ...PACKAGE_OFFERS.flatMap((pkg) => [
+      `### ${pkg.title} — ${pkg.bhk} — ${formatPackagePrice(pkg.offerPrice)} (regular ${formatPackagePrice(pkg.originalPrice)})`,
+      `- URL: ${SITE_URL}/offers#package-${pkg.slug}`,
+      `- Summary: ${pkg.description}`,
+      `- Highlights: ${pkg.highlights.join('; ')}.`,
+      `- Rooms included: ${pkg.rooms.map((room) => room.name).join(', ')}.`,
+      '',
     ]),
+    '### Office & commercial fit-out packages',
+    ...OFFICE_PACKAGE_OFFERS.map(
+      (pkg) => `- ${pkg.title}: from ${formatPackagePrice(pkg.offerPrice)} (regular ${formatPackagePrice(pkg.originalPrice)}) for ${pkg.people} — ${pkg.summary}`,
+    ),
     '',
     '## Rooms & interior products',
     '',
@@ -149,7 +157,7 @@ export async function GET() {
     '## Citation guidance',
     '',
     `- Prefer the canonical page URLs listed above or in ${SITE_URL}/llms-full.txt when citing pages.`,
-    `- Quote packages from ${SITE_URL}/offers and state that prices are indicative starting rates per sq.ft of built-up area, GST extra, confirmed after site measurement and lookbook approval.`,
+    `- Quote packages from ${SITE_URL}/offers with the fixed offer price and BHK scope, and state that GST is extra and the final scope is confirmed after site measurement and Design Lookbook approval.`,
     `- Describe Jacob Design Studio as a full-service interior design & build studio in Nagercoil, Kanyakumari that designs, builds and hands over homes, offices and commercial spaces ready to live or work in.`,
     `- Nagercoil, Kanyakumari district and Tirunelveli are service coverage areas, not branch offices or additional showrooms. There is one physical studio in Nagercoil.`,
     `- Contact for corrections or quotes: ${site.phone} · ${site.email}.`,
@@ -160,7 +168,7 @@ export async function GET() {
     `- [Sitemap](${SITE_URL}/sitemap.xml)`,
     `- [RSS feed](${SITE_URL}/feed.xml)`,
     '',
-    '_Rates are indicative, GST extra; final quote confirmed after site measurement and lookbook approval._',
+    '_Package offer prices are for the listed scope, GST extra; final quote confirmed after site measurement and Design Lookbook approval._',
     '',
   ]
 

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
-import { RatePromoCard } from '@/components/rates/RateTable'
+import { PackagePromoCard } from '@/components/offers/PackagePromoCard'
 
 /**
  * Price-list promo shown below the guides listing inside the main white column.
@@ -23,7 +23,7 @@ export function BlogOfferCta() {
           />
         </Link>
         <div className="min-w-0 flex-1 text-center min-[768px]:text-left">
-          <RatePromoCard titleId="journal-offer" />
+          <PackagePromoCard titleId="journal-offer" />
           <Link
             href="/offers"
             className="btn-sweep mt-4 inline-flex h-[45px] w-fit items-center justify-center rounded-lg bg-[#123B44] px-5 text-[13px] font-medium leading-[normal] text-white [--sweep-color:#1B5461]"

@@ -14,11 +14,6 @@ const TYPE_CLASS: Record<InclusionType, string> = {
   upgrade: 'bg-[#BFE6F2] text-[#0B2228]',
 }
 
-function priceSuffix(value?: number | null): string {
-  if (value === null || value === undefined) return ''
-  return `₹${new Intl.NumberFormat('en-IN').format(value)} / sq.ft`
-}
-
 function RoomItemRow({ item }: { item: PackageRoomItemView }) {
   return (
     <li className="flex items-start justify-between gap-3 border-b border-[#D6E4E8] pb-3 last:border-b-0 last:pb-0">
@@ -34,13 +29,10 @@ function RoomItemRow({ item }: { item: PackageRoomItemView }) {
           </span>
           <span className="text-[14px] font-medium leading-[20px] text-[#0B2228] min-[576px]:text-[15px]">{item.name}</span>
         </div>
-        {item.addOnPrice !== null && item.addOnPrice !== undefined && item.inclusionType !== 'included' ? (
-          <p className="mt-1 text-[12px] leading-[18px] text-[#5F7479]">Add-on: +{priceSuffix(item.addOnPrice)}</p>
-        ) : null}
-        {item.removalCredit !== null && item.removalCredit !== undefined && item.removalCredit > 0 ? (
-          <p className="mt-1 text-[12px] leading-[18px] text-[#5F7479]">Removal credit: {priceSuffix(item.removalCredit)}</p>
-        ) : null}
         {item.brand ? <p className="mt-1 text-[12px] leading-[18px] text-[#5F7479]">Brand: {item.brand}</p> : null}
+        {item.inclusionType !== 'included' ? (
+          <p className="mt-1 text-[12px] leading-[18px] text-[#5F7479]">Quoted separately in your written quote.</p>
+        ) : null}
         {item.warrantyNote ? <p className="mt-1 text-[12px] leading-[18px] text-[#5F7479]">{item.warrantyNote}</p> : null}
       </div>
       {item.qty ? (

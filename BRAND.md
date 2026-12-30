@@ -64,17 +64,18 @@ Logo: `public/logo/jacob-logo.png` (cyan monogram, for light header/footer tones
 
 ## 3. Packages (`PACKAGES` in seed + `/offers` page)
 
-Residential turnkey packages (price = starting ₹ per sq.ft of built-up area, indicative, GST extra; final quote after site visit & lookbook):
+Fixed-price package offers (D'LIFE-style "set of packages"; one-time package price in ₹, GST extra; final scope after site visit & Design Lookbook approval). Shared data lives in `src/lib/package-offers.ts`:
 
-| # | Title | Slug | Eyebrow / badge | BHK | ₹/sq.ft | Summary |
-|---|---|---|---|---|---|---|
-| 1 | Essential Interiors | `essential-interiors` | Smart start | 1–2 BHK | 1499 | Complete essential interiors: modular kitchen, wardrobes, false ceiling in living, electrical planning, standard finishes. |
-| 2 | Premium Interiors | `premium-interiors` | Most popular | 2–3 BHK | 2499 | Premium modular kitchen, acrylic/membrane wardrobes, designer false ceiling, complete electricals, premium hardware, 3D lookbook, 5-year warranty. |
-| 3 | Luxe Interiors | `luxe-interiors` | Signature luxury | 3–4 BHK & villas | 4999 | Italian modular kitchen, walk-in wardrobes, smart-home integration, imported finishes, dedicated project manager, VR walkthrough, 10-year warranty, post-handover support. |
+| # | Title | Slug | Eyebrow / badge | BHK | Regular ₹ | Offer ₹ | Summary |
+|---|---|---|---|---|---|---|---|
+| 1 | Essential Interiors | `essential-interiors` | Smart start | 2 BHK | 8.49 Lac | 5.99 Lac | Modular kitchen with chimney/hob/countertop/sink, wardrobes + beds in both bedrooms, dining set, TV unit, foyer shoe rack, living false ceiling, 3D Design Lookbook, 5-year workmanship warranty. |
+| 2 | Premium Interiors | `premium-interiors` | Detailed interiors / Most popular | 3 BHK | 15.49 Lac | 10.99 Lac | Everything in Essential plus kids room, pooja unit, living-dining partition, designer false ceilings, premium kitchen + tall pantry, VR walkthrough, project manager, 10-year woodwork warranty. |
+| 3 | Luxe Interiors | `luxe-interiors` | Signature luxury / Signature | 3 BHK | 22.99 Lac | 15.99 Lac | Everything in Premium plus complete furnishing & beautification: sofa set, mattresses, curtains, blinds, wall panelling, wallpapers, layered lighting, interior painting, smart lighting points, post-handover support. |
 
-- Package `rooms[]` groups: e.g. **Design & Lookbook**, **Modular Kitchen**, **Wardrobes & Storage**, **Living & Dining**, **False Ceiling & Lighting**, **Electrical & Plumbing**, **Site Execution & Handover**. Each item uses `locked(...)`, `inc(name, qty, removalCredit)` or `opt(...)` helpers like the old seed; `removalCredit` / `addOnPrice` are in ₹ per sq.ft units (small integers, e.g. 40–220).
-- Footnotes: “*Indicative starting rate per sq.ft of built-up area for a turnkey interior; GST extra. Final quote confirmed after site measurement and lookbook approval.”
-- `/offers` also mentions **Office & Commercial fit-out packages** (from the studio's current site): Starter Office ₹1,999/sq.ft, Corporate ₹3,499/sq.ft (most popular), Flagship ₹5,999/sq.ft — as a separate info section/table (not in the packages collection, or as content on the page).
+- Package `rooms[]` groups: **Design & Lookbook**, **Foyer**, **Living Room**, **Dining Room**, **Master Bedroom**, **Kids Bedroom**, **Guest Bedroom**, **Modular Kitchen**, **Finishes & Handover** (varies by package). Optional add-ons are listed without prices ("quoted separately in your written quote"); no per-sq.ft or per-running-ft rates are shown anywhere.
+- Footnotes: “*Offer price is for the listed package scope; GST extra. Final scope and price are confirmed after site visit, measurement and Design Lookbook approval.” + “**Electrical points, civil work, plumbing changes, loose appliances (except chimney and hob where listed), site-specific carpentry and extra rooms are quoted separately unless listed in your package.”
+- `/offers` also shows **Office & Commercial fit-out packages**: Starter Office ₹2.49 Lac* (regular ₹3.49 Lac), Corporate ₹5.49 Lac* (regular ₹7.49 Lac, most popular), Flagship ₹9.99 Lac* (regular ₹13.99 Lac).
+- `/estimate` is a fixed-package selector (choose Essential / Premium / Luxe → sees offer price, savings and WhatsApp enquiry). The old per-unit rate grid and rate estimator were removed; `src/lib/rates.ts` survives only for legacy visitor-draft validation.
 
 ## 4. Services (`SERVICES` in seed, `/services`, `/services/[slug]`, header mega-menu)
 
@@ -122,8 +123,8 @@ tagline: "Dining storage, counters and crockery units for a welcoming table."
 ### Room 5 — `decorative-units` — **Decorative Units**
 tagline: "Pooja units, ceilings and wall features that finish a room."
 - `pooja-units` / **Pooja Units** → product **Carved Pooja Mandir Unit** (`carved-pooja-mandir-unit`, from ₹46,000)
-- `false-ceilings` / **False Ceilings** → product **Cove & Tray False Ceiling** (`cove-tray-false-ceiling`, from ₹75/sq.ft)
-- `wall-panelling` / **Wall Panelling** → product **Fluted Wall Panelling Set** (`fluted-wall-panelling-set`, from ₹1,250/sq.ft)
+- `false-ceilings` / **False Ceilings** → product **Cove & Tray False Ceiling** (`cove-tray-false-ceiling`, pricing quoted after measurement)
+- `wall-panelling` / **Wall Panelling** → product **Fluted Wall Panelling Set** (`fluted-wall-panelling-set`, pricing quoted after measurement)
 - `study-tables` / **Study Tables** → product **Study Table with Bookshelf** (`study-table-with-bookshelf`, from ₹26,000)
 
 ### Room 6 — `kids-room` — **Kids Room**
@@ -150,7 +151,7 @@ Every product needs: shortDescription, description (2–3 sentences), materials 
 
 ## 8. FAQs, blog, jobs, legal pages
 
-- **FAQs** (~12): categories `general`, `process`, `products`, `cost`, `service`. Cover: what Jacob Design Studio does, how the Design Lookbook works, packages & pricing (₹1,499 / ₹2,499 / ₹4,999 per sq.ft), timeline (40–45 working days), warranty (5/10 years), which cities served, 3D visualisation, EMI/financing, site supervision, customisation, WhatsApp/call contact, materials & finishes.
+- **FAQs** (~12): categories `general`, `process`, `products`, `cost`, `service`. Cover: what Jacob Design Studio does, how the Design Lookbook works, fixed package offers (Essential ₹5.99 Lac* / Premium ₹10.99 Lac* / Luxe ₹15.99 Lac*), timeline (40–45 working days), warranty (5/10 years), which cities served, 3D visualisation, EMI/financing, site supervision, customisation, WhatsApp/call contact, materials & finishes.
 - **Blog categories**: `design-ideas` (Design Ideas), `room-guides` (Room Guides), `cost-finance` (Cost & Finance), `studio-notes` (Studio Notes).
 - **Author**: "Jacob Design Studio Team", slug `jacob-design-studio-team`, role "Interior Design & Build, Jacob Design Studio", bio.
 - **Blog posts**: 6 posts with title, slug, category, excerpt, quickAnswer, keyTakeaways, faqQuestions, readTimeMinutes, isFeatured, and Lexical `content` via `lexicalDoc([...])` (h2/paragraph/list blocks). Ideas: "Interior Design Cost in Nagercoil (2026): 2BHK & 3BHK Guide", "Modular Kitchen Layouts Explained: L-Shape vs Parallel vs Straight", "Hinged or Sliding Wardrobe: Which Should You Choose?", "How Our Design Lookbook Works: From 3D Renders to Handover", "False Ceiling Designs for Indian Homes: Cost & Ideas", "Small Bedroom Storage Ideas That Actually Work". Do **not** use `['` style URLs in Markdown; no special Tailwind tokens.

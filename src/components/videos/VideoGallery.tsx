@@ -436,7 +436,7 @@ export function VideoGallery({
                 ) : null}
                 {active.packageSlug ? (
                   <Link href="/offers" className="text-white transition-colors hover:text-[#1AA3C8]">
-                    View price list
+                    View package offers
                   </Link>
                 ) : null}
               </div>

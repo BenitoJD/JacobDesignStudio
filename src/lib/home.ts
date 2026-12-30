@@ -202,9 +202,9 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
       },
       {
         image: null,
-        title: 'Turnkey interiors, from ₹1,499 per sq.ft.',
+        title: 'Turnkey interiors, from ₹5.99 Lac*.',
         badge: 'View Packages',
-        note: 'Essential, Premium and Luxe packages with a Design Lookbook for every project.',
+        note: 'Fixed-price Essentials, Premium and Luxe package offers with a Design Lookbook for every project.',
         href: '/offers',
       },
       {
@@ -220,7 +220,8 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
   {
     type: 'packages',
     heading: 'Our Packages',
-    intro: null,
+    intro:
+      'Fixed-price package offers for 2 BHK and 3 BHK homes — choose the scope that fits and we tailor every room in your Design Lookbook.',
     limit: 3,
     ctaLabel: '',
     ctaHref: '/offers',

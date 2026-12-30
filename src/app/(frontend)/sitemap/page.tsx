@@ -17,7 +17,7 @@ import {
   getTestimonials,
   one,
 } from '@/lib/data'
-import { RATE_CATEGORIES } from '@/lib/rates'
+import { PACKAGE_OFFERS } from '@/lib/package-offers'
 import { absoluteUrl, SITE_URL } from '@/lib/seo'
 import { buildLocalizedMetadata } from '@/i18n/server'
 
@@ -71,7 +71,7 @@ export default async function SitemapPage() {
         { label: 'Studio & service areas', href: '/locations' },
       ],
     },
-    { title: 'Offers & packages', links: RATE_CATEGORIES.map((c) => ({ label: c.name, href: `/offers#${c.id}` })) },
+    { title: 'Offers & packages', links: PACKAGE_OFFERS.map((pkg) => ({ label: `${pkg.title} (${pkg.bhk})`, href: `/offers#package-${pkg.slug}` })) },
     {
       title: 'Products',
       links: rooms.flatMap((room) => {

@@ -31,7 +31,7 @@ const ALT_LOOKBOOK = '3D render and Design Lookbook by Jacob Design Studio'
 const WHY_POINTS = [
   'A personalised Design Lookbook with 3D renders of your actual rooms before work begins.',
   'Turnkey delivery: design, materials, carpentry, electricals, painting, styling and handover under one roof.',
-  'Transparent, itemised quotes with clear package options from ₹1,499 per sq.ft; GST extra, final quote after site visit.',
+  'Transparent, itemised quotes with fixed package offers from ₹5.99 Lac*; GST extra, final quote after site visit.',
   'One studio in Nagercoil serving Kanyakumari district and Tirunelveli, with regular site supervision.',
   'In-house project managers and trained carpenters, electricians and finishers who work to one schedule.',
   'A material and finish library at our Nagercoil studio with laminates, acrylics, PU, veneers, hardware and counters.',

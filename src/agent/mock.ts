@@ -22,7 +22,7 @@ export function createMockServices(): AgentServices {
       'Measure the room and note window, door and plumbing positions before choosing a layout.',
       'L-shape kitchens work well in compact corners; parallel kitchens suit two-cook households; straight kitchens fit narrow rooms.',
       'Plan tall units and drawers around daily storage needs, not just shutters.',
-      'Indicative turnkey packages start from ₹1,499 per sq.ft, GST extra, with the final quote after site measurement and Design Lookbook approval.',
+      'Fixed-price package offers start from ₹5.99 Lac* (Essential Interiors, 2 BHK), with Premium Interiors at ₹10.99 Lac* and Luxe Interiors at ₹15.99 Lac* for a 3 BHK; GST extra, with the final quote after site measurement and Design Lookbook approval.',
     ],
     categorySlug: 'room-guides',
     heroImageQuery: 'modern modular kitchen interior with L-shape counter',
@@ -73,7 +73,7 @@ export function createMockServices(): AgentServices {
       },
       {
         type: 'paragraph',
-        text: 'In Kanyakumari district, coastal humidity makes material choices matter. BWP or MR plywood with a quality laminate or acrylic finish is easier to maintain than untreated timber in wet zones. Jacob Design Studio turnkey packages start from ₹1,499 per sq.ft (Essential Interiors), ₹2,499 per sq.ft (Premium Interiors) and ₹4,999 per sq.ft (Luxe Interiors) for built-up area, indicative and GST extra. Your final quote is itemised after site measurement and Design Lookbook approval, where you can see 3D renders of your actual rooms and compare material boards.',
+        text: 'In Kanyakumari district, coastal humidity makes material choices matter. BWP or MR plywood with a quality laminate or acrylic finish is easier to maintain than untreated timber in wet zones. Jacob Design Studio’s fixed-price package offers are Essential Interiors at ₹5.99 Lac* for a 2 BHK, Premium Interiors at ₹10.99 Lac* and Luxe Interiors at ₹15.99 Lac* for a 3 BHK — for the listed scope, GST extra. Your final quote is itemised after site measurement and Design Lookbook approval, where you can see 3D renders of your actual rooms and compare material boards.',
       },
       {
         type: 'ctaBanner',
@@ -103,7 +103,7 @@ export function createMockServices(): AgentServices {
               title: 'What interior design costs in Nagercoil in 2026',
               url: 'https://example.com/guides/interior-design-cost-nagercoil',
               source: 'Example Guides',
-              snippet: 'Turnkey packages are quoted per sq.ft of built-up area, with final costs confirmed after site measurement and lookbook approval.',
+              snippet: 'Fixed-price interior packages are quoted for the listed room-by-room scope, with final costs confirmed after site measurement and Design Lookbook approval.',
               kind: 'search',
             },
           ],

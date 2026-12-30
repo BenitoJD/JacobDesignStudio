@@ -108,7 +108,7 @@ export default async function LocationsPage() {
         points={[
           'Free consultation and site visit across Kanyakumari district and Tirunelveli',
           'Personalised Design Lookbook with 3D renders and an itemised transparent quote',
-          'Turnkey packages from ₹1,499 per sq.ft; GST extra, final quote after site visit',
+          'Fixed-price packages from ₹5.99 Lac*; GST extra, final quote after site visit',
         ]}
         defaultCity="Nagercoil"
       />

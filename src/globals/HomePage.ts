@@ -46,12 +46,12 @@ const statsBlock: Block = {
 
 const packagesBlock: Block = {
   slug: 'packages',
-  labels: { singular: 'Price list / rate cards', plural: 'Price lists / rate cards' },
+  labels: { singular: 'Package offers grid', plural: 'Package offers grids' },
   fields: [
-    text('heading', 'Heading', { defaultValue: 'Price List', required: true }),
-    text('intro', 'Optional intro line (legacy, not shown on the homepage)'),
+    text('heading', 'Heading', { defaultValue: 'Our Packages', required: true }),
+    text('intro', 'Optional intro line shown under the heading'),
     { name: 'limit', type: 'number', label: 'Number of packages to show', defaultValue: 3, min: 1, max: 6 },
-    text('ctaLabel', 'Button label (legacy, not shown on the homepage)', { defaultValue: '' }),
+    text('ctaLabel', 'Button label (leave empty to hide the button)', { defaultValue: 'Compare packages' }),
     text('ctaHref', 'Button link', { defaultValue: '/offers' }),
   ],
 }

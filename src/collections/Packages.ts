@@ -10,7 +10,7 @@ export const Packages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'bhk', 'offerPrice', 'isActive'],
     group: 'Catalog',
-    description: 'Legacy package records. Public pricing now uses the itemised price list on /offers and /estimate.',
+    description: 'Fixed-price interior package offers shown on the homepage, /offers and /estimate. Prices are one-time package prices in rupees.',
   },
   access: {
     read: isStaff,
@@ -24,24 +24,24 @@ export const Packages: CollectionConfig = {
       type: 'row',
       fields: [
         { name: 'title', type: 'text', required: true, admin: { width: '50%' } },
-        { name: 'eyebrow', type: 'text', admin: { width: '50%', description: 'Small label above the title, e.g. "Starter · cutting only"' } },
+        { name: 'eyebrow', type: 'text', admin: { width: '50%', description: 'Small label above the title, e.g. "Smart start" or "Most popular"' } },
       ],
     },
     slugField('title'),
     {
       type: 'row',
       fields: [
-        { name: 'bhk', type: 'text', required: true, admin: { width: '33%', description: 'Batch size note, e.g. 10+ sheets or 100+ sheets / month' } },
+        { name: 'bhk', type: 'text', required: true, admin: { width: '33%', description: 'Home size for the package, e.g. 2 BHK or 3 BHK' } },
         { name: 'badge', type: 'text', admin: { width: '33%', description: 'e.g. Most popular' } },
-        { name: 'people', type: 'text', admin: { width: '34%', description: 'e.g. Ideal for kitchen and wardrobe studios' } },
+        { name: 'people', type: 'text', admin: { width: '34%', description: 'Who the package suits, e.g. Essential interiors for a 2 BHK home' } },
       ],
     },
-    { name: 'tagline', type: 'text', required: true, admin: { description: 'e.g. Pressed, nested, banded, bored and labelled' } },
+    { name: 'tagline', type: 'text', required: true, admin: { description: 'Short offer line, e.g. Essential interiors for a 2 BHK' } },
     {
       type: 'row',
       fields: [
-        { name: 'originalPrice', type: 'number', required: true, admin: { width: '33%', description: 'Reference rate in ₹ per 8×4 sheet (same as offer price; no strike-through discount)' } },
-        { name: 'offerPrice', type: 'number', required: true, admin: { width: '33%', description: 'Starting rate in ₹ per 8×4 sheet (e.g. 450)' } },
+        { name: 'originalPrice', type: 'number', required: true, admin: { width: '33%', description: 'Regular package price in ₹ shown struck through, e.g. 849000' } },
+        { name: 'offerPrice', type: 'number', required: true, admin: { width: '33%', description: 'Offer package price in ₹ (one-time package price), e.g. 599000' } },
         { name: 'sortOrder', type: 'number', defaultValue: 0, admin: { width: '34%' } },
       ],
     },
@@ -49,19 +49,19 @@ export const Packages: CollectionConfig = {
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
     { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true },
     { name: 'videoUrl', type: 'text', admin: { description: 'YouTube link for the package walkthrough (optional).' } },
-    { name: 'highlights', type: 'text', hasMany: true, admin: { description: 'Short bullet points shown on cards and detail pages.' } },
+    { name: 'highlights', type: 'text', hasMany: true, admin: { description: 'Short selling points shown on the package cards and /offers.' } },
     {
       name: 'rooms',
       type: 'array',
       required: true,
       minRows: 1,
-      admin: { description: 'Scope groups and inclusions (e.g. CNC Cutting & Nesting, Cold Press Lamination). The estimator uses these to build a custom job-work quote.' },
+      admin: { description: 'Room-by-room package scope and inclusions (e.g. Design & Lookbook, Foyer, Master Bedroom, Modular Kitchen).' },
       fields: [
         {
           type: 'row',
           fields: [
-            { name: 'name', type: 'text', required: true, admin: { width: '50%', description: 'e.g. CNC Cutting & Nesting' } },
-            { name: 'anchor', type: 'text', admin: { width: '50%', description: 'Anchor id, e.g. cnc-cutting (auto-generated if blank)' } },
+            { name: 'name', type: 'text', required: true, admin: { width: '50%', description: 'e.g. Modular Kitchen' } },
+            { name: 'anchor', type: 'text', admin: { width: '50%', description: 'Anchor id, e.g. modular-kitchen (auto-generated if blank)' } },
           ],
         },
         { name: 'note', type: 'text' },
@@ -72,7 +72,7 @@ export const Packages: CollectionConfig = {
           minRows: 1,
           fields: [
             { name: 'name', type: 'text', required: true },
-            { name: 'qty', type: 'text', admin: { description: 'e.g. Per 8×4 sheet, Per sheet, Approx. 8–9 running m / sheet' } },
+            { name: 'qty', type: 'text', admin: { description: 'e.g. 1 No, 2 Nos, Included' } },
             {
               name: 'inclusionType',
               type: 'select',
@@ -84,20 +84,20 @@ export const Packages: CollectionConfig = {
               ],
             },
             { name: 'brand', type: 'text', admin: { description: 'Optional tape / material brand (can be left empty)' } },
-            { name: 'warrantyNote', type: 'text', admin: { description: 'e.g. QC checked against approved cut list' } },
+            { name: 'warrantyNote', type: 'text', admin: { description: 'Optional warranty note, e.g. 10-year warranty on modular woodwork' } },
             {
               type: 'row',
               fields: [
                 { name: 'allowRemove', type: 'checkbox', defaultValue: true, admin: { width: '25%', description: 'Can be removed in customiser' } },
-                { name: 'removalCredit', type: 'number', admin: { width: '35%', description: 'Credit in per-sheet rate units when removed' } },
-                { name: 'addOnPrice', type: 'number', admin: { width: '40%', description: 'Add-on rate in per-sheet rate units' } },
+                { name: 'removalCredit', type: 'number', admin: { width: '35%', description: 'Legacy internal field (not displayed on the site)' } },
+                { name: 'addOnPrice', type: 'number', admin: { width: '40%', description: 'Legacy internal field (not displayed on the site)' } },
               ],
             },
           ],
         },
       ],
     },
-    { name: 'customisationNote', type: 'textarea', admin: { description: 'Explains how the package can be adjusted to the customer cut list.' } },
+    { name: 'customisationNote', type: 'textarea', admin: { description: 'Explains how the package can be customised; shown on the card and detail section.' } },
     {
       name: 'footnotes',
       type: 'array',

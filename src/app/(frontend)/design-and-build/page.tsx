@@ -55,7 +55,7 @@ const ROWS = [
       'Visit our Nagercoil studio material library or shortlist finishes on WhatsApp',
       'Choose BWP/MR plywood, HDHMR, laminates, acrylic, PU, veneer and counters',
       'An itemised quote for every room with no hidden charges',
-      'Packages from ₹1,499, ₹2,499 and ₹4,999 per sq.ft; GST extra, final quote after site visit',
+      'Fixed package offers — Essential ₹5.99 Lac*, Premium ₹10.99 Lac* and Luxe ₹15.99 Lac*; GST extra, final quote after site visit',
       'Confirm scope, timeline and payment milestones in writing',
     ],
     ctaLabel: 'Discuss Material Options',

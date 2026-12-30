@@ -50,8 +50,8 @@ async function main() {
         {
           image: await mediaId('package-luxe-interiors'),
           title: 'Transparent packages. No surprises.',
-          badge: 'From ₹1,499 per sq.ft',
-          note: 'Build your own interior budget in seconds and talk to a designer on WhatsApp.',
+          badge: 'Package offers from ₹5.99 Lac*',
+          note: 'Compare the Essential, Premium and Luxe package offers and talk to a designer on WhatsApp.',
           href: '/estimate',
         },
       ],
@@ -60,7 +60,8 @@ async function main() {
     {
       blockType: 'packages',
       heading: 'Our Packages',
-      intro: 'Turnkey interiors starting at ₹1,499 per sq.ft — choose a package and we tailor every room to you in your Design Lookbook.',
+      intro:
+        'Fixed-price package offers for 2 BHK and 3 BHK homes — choose the scope that fits and we tailor every room in your Design Lookbook.',
       limit: 3,
       ctaLabel: 'Compare packages',
       ctaHref: '/offers',

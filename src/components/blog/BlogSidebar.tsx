@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react'
 import { LocalizedDate } from '@/components/i18n/LocalizedDate'
 import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
-import { RatePromoCard } from '@/components/rates/RateTable'
+import { PackagePromoCard } from '@/components/offers/PackagePromoCard'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { cn } from '@/lib/format'
 import type { BlogCategory, Post } from '@/lib/types'
@@ -168,7 +168,7 @@ export function BlogSidebar({
           <h2 id="sidebar-offer" className="mb-4 text-[22px] font-medium leading-5 text-[#081A1E] min-[1441px]:mb-[22px]">
             Packages &amp; Offers
           </h2>
-          <RatePromoCard />
+          <PackagePromoCard />
           <Link
             href="/offers"
             className="btn-sweep mx-auto mt-4 flex h-[45px] w-fit min-w-[208px] items-center justify-center rounded-lg bg-[#123B44] px-5 text-center text-[13px] font-medium leading-[normal] text-white"

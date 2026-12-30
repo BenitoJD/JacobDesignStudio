@@ -1,320 +1,8 @@
 import { lexicalDoc } from './lexical'
 
-/* ------------------------------------------------------------------ */
-/* Packages (D'LIFE-style turnkey interior packages)                   */
-/* ------------------------------------------------------------------ */
+import { PACKAGE_OFFERS } from '../lib/package-offers'
 
-type SeedItem = {
-  name: string
-  qty?: string
-  inclusionType?: 'included' | 'optional' | 'upgrade'
-  brand?: string
-  warrantyNote?: string
-  allowRemove?: boolean
-  removalCredit?: number
-  addOnPrice?: number
-}
-
-const inc = (name: string, qty: string, removalCredit: number, extra: Partial<SeedItem> = {}): SeedItem => ({
-  name,
-  qty,
-  inclusionType: 'included',
-  allowRemove: true,
-  removalCredit,
-  ...extra,
-})
-const locked = (name: string, qty: string, extra: Partial<SeedItem> = {}): SeedItem => ({
-  name,
-  qty,
-  inclusionType: 'included',
-  allowRemove: false,
-  ...extra,
-})
-const opt = (name: string, qty: string, addOnPrice: number): SeedItem => ({
-  name,
-  qty,
-  inclusionType: 'optional',
-  addOnPrice,
-})
-
-const PACKAGE_FOOTNOTES = [
-  { mark: '*', text: 'Indicative starting rate per sq.ft of built-up area for a turnkey interior; GST extra. Final quote confirmed after site measurement and lookbook approval.' },
-  { mark: '*', text: 'Civil work, loose furniture, appliances, curtains and painting are quoted separately unless included in your package.' },
-  { mark: '*', text: 'Rates vary with home size, site condition, finish selection and scope; your itemised quote lists every inclusion and exclusion.' },
-]
-
-const LOOKBOOK_ROOM = {
-  name: 'Design & Lookbook',
-  anchor: 'design-lookbook',
-  items: [
-    locked('Site visit, measurement & requirement study', 'Included'),
-    locked('Personalised Design Lookbook with 3D renders of your rooms', 'Included'),
-    locked('Material, colour & finish board', 'Included'),
-    locked('Design revisions before approval', '2 rounds included'),
-  ],
-}
-
-export const PACKAGES = [
-  {
-    title: 'Essential Interiors',
-    slug: 'essential-interiors',
-    eyebrow: 'Smart start',
-    bhk: '1–2 BHK',
-    badge: '',
-    people: 'Ideal for first homes and compact 1–2 BHK apartments',
-    tagline: 'Everything essential, designed and delivered',
-    originalPrice: 1499,
-    offerPrice: 1499,
-    sortOrder: 1,
-    isFeatured: true,
-    description:
-      'A complete, thoughtfully planned interior for your 1–2 BHK — modular kitchen, wardrobes, living room storage, false ceiling and electrical planning in clean, durable finishes. We start with your personalised Design Lookbook so you can see every room before we build.',
-    highlights: [
-      'Modular kitchen with laminate shutters and soft-close hardware',
-      'Hinged wardrobes with loft storage in every bedroom',
-      'Living room TV unit and basic false ceiling',
-      'Electrical point planning with branded switches',
-      '3D Design Lookbook and 5-year workmanship warranty',
-    ],
-    customisationNote:
-      'Swap any item in your lookbook or add a room and we rebuild the quote item by item. The starting rate is per sq.ft of built-up area; civil work, appliances and GST are extra.',
-    footnotes: PACKAGE_FOOTNOTES,
-    rooms: [
-      LOOKBOOK_ROOM,
-      {
-        name: 'Modular Kitchen',
-        anchor: 'modular-kitchen',
-        items: [
-          inc('Modular kitchen cabinets in laminate finish', 'Per running ft', 110),
-          inc('Soft-close hinges & telescopic drawer channels', 'Per kitchen', 35),
-          locked('Countertop layout & backsplash planning', 'Included'),
-          opt('Acrylic or membrane shutter upgrade', 'Per running ft', 95),
-          opt('Tall unit / pantry pull-out', 'Per unit', 45),
-        ],
-      },
-      {
-        name: 'Wardrobes & Storage',
-        anchor: 'wardrobes-storage',
-        items: [
-          inc('Hinged wardrobe with loft storage', 'Per bedroom', 130),
-          locked('Internal shelving, hanging rods & drawers', 'Included'),
-          opt('Sliding wardrobe upgrade', 'Per bedroom', 110),
-          opt('Dressing unit with mirror', 'Per unit', 40),
-        ],
-      },
-      {
-        name: 'Living Room',
-        anchor: 'living-room',
-        items: [
-          inc('Wall-mounted TV unit with storage', 'Per home', 55),
-          inc('Basic false ceiling in living room', 'Per home', 40),
-          opt('Fluted wall panelling or accent wall', 'Per sq.ft', 12),
-          opt('Foyer console & mirror unit', 'Per unit', 28),
-        ],
-      },
-      {
-        name: 'Electrical & Finishing',
-        anchor: 'electrical-finishing',
-        items: [
-          inc('Electrical point planning & switches', 'Per home', 45),
-          locked('Standard laminate & PU finish options', 'Included'),
-          inc('Final styling & handover clean-up', 'Per home', 20),
-        ],
-      },
-    ],
-  },
-  {
-    title: 'Premium Interiors',
-    slug: 'premium-interiors',
-    eyebrow: 'Most popular',
-    bhk: '2–3 BHK',
-    badge: 'Most popular',
-    people: 'Ideal for 2–3 BHK family homes',
-    tagline: 'Premium finishes, full-home comfort',
-    originalPrice: 2499,
-    offerPrice: 2499,
-    sortOrder: 2,
-    isFeatured: true,
-    description:
-      'Our most-loved package for 2–3 BHK homes: a premium modular kitchen, acrylic or membrane wardrobes, designer false ceiling with profile lighting, complete electrical work, premium hardware and a detailed Design Lookbook with a VR walkthrough.',
-    highlights: [
-      'Premium modular kitchen with acrylic or membrane shutters',
-      'Acrylic, membrane or veneer wardrobes with premium hardware',
-      'Designer false ceiling with profile lighting in living & dining',
-      'Complete electrical work with branded switches and sockets',
-      'Detailed 3D Design Lookbook and VR walkthrough',
-      'Dedicated project manager and 5-year warranty',
-    ],
-    customisationNote:
-      'Upgrade selected rooms to Luxe finishes (imported laminates, PU lacquer, smart lighting) without changing the whole package. The starting rate is per sq.ft of built-up area; GST and civil work are extra.',
-    footnotes: PACKAGE_FOOTNOTES,
-    rooms: [
-      {
-        name: 'Design & Lookbook',
-        anchor: 'design-lookbook',
-        items: [
-          locked('Site visit, measurement & requirement study', 'Included'),
-          locked('Personalised Design Lookbook with 3D renders of every room', 'Included'),
-          locked('VR walkthrough of your approved design', 'Included'),
-          locked('Material, colour & finish board with curated samples', 'Included'),
-          locked('Design revisions before approval', '3 rounds included'),
-        ],
-      },
-      {
-        name: 'Modular Kitchen',
-        anchor: 'modular-kitchen',
-        items: [
-          inc('Premium modular kitchen with acrylic / membrane shutters', 'Per running ft', 160),
-          inc('Premium soft-close hardware & tandem drawer units', 'Per kitchen', 60),
-          inc('Under-sink & overhead cabinet organisers', 'Per kitchen', 25),
-          locked('Countertop, backsplash & chimney planning', 'Included'),
-          opt('Tall unit with built-in appliance housing', 'Per unit', 55),
-        ],
-      },
-      {
-        name: 'Wardrobes & Storage',
-        anchor: 'wardrobes-storage',
-        items: [
-          inc('Wardrobes in acrylic, membrane or veneer finish', 'Per bedroom', 150),
-          locked('Internal drawers, pull-out trays, hanging rods & loft', 'Included'),
-          opt('Walk-in wardrobe conversion', 'Per bedroom', 130),
-          opt('Sliding wardrobe with soft-close track', 'Per bedroom', 90),
-        ],
-      },
-      {
-        name: 'Living & Dining',
-        anchor: 'living-dining',
-        items: [
-          inc('Designer TV unit with fluted panelling & storage', 'Per home', 85),
-          inc('Crockery unit with glass-front display', 'Per home', 60),
-          opt('Pooja mandir unit', 'Per unit', 38),
-          opt('Dining bench & console storage', 'Per unit', 32),
-        ],
-      },
-      {
-        name: 'False Ceiling & Lighting',
-        anchor: 'false-ceiling-lighting',
-        items: [
-          inc('Designer false ceiling in living & dining', 'Per home', 75),
-          inc('Profile lighting in living room & cove lighting in bedrooms', 'Per home', 55),
-          opt('Smart lighting scenes & dimmers', 'Per home', 45),
-        ],
-      },
-      {
-        name: 'Electrical & Plumbing',
-        anchor: 'electrical-plumbing',
-        items: [
-          inc('Complete electrical work with branded switches and sockets', 'Per home', 70),
-          locked('Module-wise point planning for every room', 'Included'),
-          inc('Basic plumbing fittings & kitchen sink installation', 'Per home', 30),
-          opt('Smart switch upgrade', 'Per home', 40),
-        ],
-      },
-      {
-        name: 'Site Execution & Handover',
-        anchor: 'site-execution-handover',
-        items: [
-          locked('Dedicated project manager & scheduled site supervision', 'Included'),
-          locked('Quality checks at carpentry, finishing & installation stages', 'Included'),
-          inc('Final styling, deep clean & handover walkthrough', 'Per home', 25),
-          locked('5-year warranty on modular woodwork', 'Included'),
-        ],
-      },
-    ],
-  },
-  {
-    title: 'Luxe Interiors',
-    slug: 'luxe-interiors',
-    eyebrow: 'Signature luxury',
-    bhk: '3–4 BHK & villas',
-    badge: 'Signature',
-    people: 'Ideal for villas, 3–4 BHK homes and premium renovations',
-    tagline: 'Imported finishes, smart living, crafted details',
-    originalPrice: 4999,
-    offerPrice: 4999,
-    sortOrder: 3,
-    isFeatured: true,
-    description:
-      'A bespoke, design-led interior for villas and large homes: Italian modular kitchen, walk-in wardrobes, integrated smart-home features, imported materials and finishes, a dedicated project manager, VR walkthrough and post-handover support.',
-    highlights: [
-      'Italian modular kitchen with premium appliances planning',
-      'Walk-in wardrobes with dressing areas',
-      'Smart-home integration for lighting, curtains & climate',
-      'Premium imported materials, veneers & PU lacquer finishes',
-      'Dedicated project manager and VR walkthrough',
-      '10-year warranty and post-handover support',
-    ],
-    customisationNote:
-      'Luxe is fully customisable: your lookbook defines every finish, light fitting and piece of storage. The starting rate is per sq.ft of built-up area; site-specific civil changes and imported fittings are quoted after the design freeze.',
-    footnotes: PACKAGE_FOOTNOTES,
-    rooms: [
-      {
-        name: 'Design & Lookbook',
-        anchor: 'design-lookbook',
-        items: [
-          locked('Detailed site study, structural & services check', 'Included'),
-          locked('Fully customised Design Lookbook with photoreal 3D renders', 'Included'),
-          locked('VR walkthrough & material library session', 'Included'),
-          locked('Unlimited design consultations before approval', 'Included'),
-          opt('Architectural 3D walkthrough film', 'Per home', 80),
-        ],
-      },
-      {
-        name: 'Italian Modular Kitchen',
-        anchor: 'modular-kitchen',
-        items: [
-          inc('Italian modular kitchen with handle-less acrylic / lacquered glass shutters', 'Per running ft', 240),
-          inc('Imported soft-close hardware, lift-ups & internal lighting', 'Per kitchen', 95),
-          inc('Quartz / engineered stone countertop & stone backsplash', 'Per running ft', 80),
-          locked('Appliance planning for oven, hob, dishwasher & chimney', 'Included'),
-          opt('Tall pantry with motorised pull-outs', 'Per unit', 70),
-        ],
-      },
-      {
-        name: 'Wardrobes & Walk-in Dressing',
-        anchor: 'wardrobes-storage',
-        items: [
-          inc('Walk-in wardrobes with island & dressing area', 'Per bedroom', 260),
-          inc('Veneer / PU lacquer / tinted glass wardrobe finishes', 'Per bedroom', 140),
-          locked('LED profile lighting, soft-close hardware & internal organisers', 'Included'),
-          opt('Motorised shutter / lift system', 'Per wardrobe', 85),
-        ],
-      },
-      {
-        name: 'Living, Dining & Feature Rooms',
-        anchor: 'living-dining',
-        items: [
-          inc('Designer TV wall with fluted veneer / stone & lighting', 'Per home', 150),
-          inc('Statement crockery & bar unit with glass display', 'Per home', 95),
-          inc('Carved pooja mandir unit', 'Per unit', 65),
-          inc('False ceiling with cove, profile & designer pendant lighting', 'Per home', 120),
-          opt('Home theatre / acoustic panelling', 'Per room', 110),
-        ],
-      },
-      {
-        name: 'Smart Home & Electricals',
-        anchor: 'smart-home',
-        items: [
-          inc('Smart lighting scenes, motorised curtains & smart switches', 'Per home', 150),
-          inc('Complete electrical & low-voltage planning', 'Per home', 85),
-          inc('Smart video door phone & security-ready wiring', 'Per home', 55),
-          opt('HVAC / climate control integration', 'Per home', 90),
-        ],
-      },
-      {
-        name: 'Finishes, Execution & Aftercare',
-        anchor: 'execution-aftercare',
-        items: [
-          locked('Dedicated project manager & weekly site reviews', 'Included'),
-          locked('Stage-wise quality audits & snag list closure', 'Included'),
-          inc('Imported wall finishes, wallpapers & designer accents', 'Per home', 90),
-          locked('10-year warranty on modular woodwork', 'Included'),
-          locked('Post-handover support & annual maintenance check-in', 'Included'),
-        ],
-      },
-    ],
-  },
-]
+export const PACKAGES = PACKAGE_OFFERS
 
 /* ------------------------------------------------------------------ */
 /* Product catalog (rooms → types → models), D'LIFE-style room browse  */
@@ -770,12 +458,12 @@ export const PRODUCTS: {
     materials: ['Gypsum board', 'POP', 'GI framework', 'LED profile lighting'],
     finishes: ['Emulsion paint', 'PU border', 'Cove lighting'],
     specs: [
-      { label: 'Rate', value: 'From ₹75 / sq.ft' },
+      { label: 'Pricing', value: 'Included in packages or quoted after site measurement' },
       { label: 'Lighting', value: 'Cove, profile, recessed spotlights' },
       { label: 'Delivery', value: '10–15 working days' },
       { label: 'Warranty', value: '2-year warranty' },
     ],
-    startingPrice: 75,
+    startingPrice: null,
     leadTimeDays: 14,
     warranty: '2-year warranty on workmanship',
   },
@@ -789,12 +477,12 @@ export const PRODUCTS: {
     materials: ['WPC / HDHMR fluted panels', 'Veneer', 'Laminate'],
     finishes: ['Veneer', 'PU lacquer', 'Ash wood laminate', 'Walnut'],
     specs: [
-      { label: 'Rate', value: 'From ₹1,250 / sq.ft' },
+      { label: 'Pricing', value: 'Included in packages or quoted after site measurement' },
       { label: 'Typical wall', value: '6–10 ft wide' },
       { label: 'Delivery', value: '10–15 working days' },
       { label: 'Warranty', value: '5-year warranty' },
     ],
-    startingPrice: 1250,
+    startingPrice: null,
     leadTimeDays: 14,
     warranty: '5-year warranty on panels',
   },
@@ -1025,7 +713,7 @@ export const LOCATIONS = [
       'From apartments and independent houses in Nagercoil town to villas in Kanyakumari and workspaces in Tirunelveli, our design and site teams handle everything from 3D visualisation to installation and styling. Visit the studio at Family Plaza on Colachel Main Road, or call +91 93445 55508 to book a free design consultation.',
     whyChooseUs: [
       'Personalised 3D Design Lookbook before a single nail is driven',
-      'Transparent package pricing from ₹1,499 per sq.ft',
+      'Fixed-price package offers from ₹5.99 Lac*',
       'In-house designers, carpenters and site supervisors',
       'Single studio in Nagercoil — no franchise, no middlemen',
     ],
@@ -1504,14 +1192,14 @@ export const FAQS = [
   {
     question: 'How much does interior design cost in Nagercoil?',
     answer:
-      'Our residential packages start at ₹1,499 per sq.ft for Essential Interiors, ₹2,499 per sq.ft for Premium Interiors and ₹4,999 per sq.ft for Luxe Interiors. The rate depends on the scope — kitchen, wardrobes, TV units, false ceilings, electrical work — finishes and package. Use our online estimator for an instant budget, then we confirm an itemised quote after the site visit and lookbook. Office fit-out packages start at ₹1,999 per sq.ft.',
+      'Our fixed-price package offers are Essential Interiors at ₹5.99 Lac* for a 2 BHK, Premium Interiors at ₹10.99 Lac* and Luxe Interiors at ₹15.99 Lac* for a 3 BHK. Each offer is for the listed room-by-room scope with GST extra; office fit-out packages start from ₹2.49 Lac*. Use our package selector to compare the offers, then we confirm an itemised written quote after the site visit and Design Lookbook approval.',
     category: 'cost',
     sortOrder: 3,
   },
   {
     question: 'What is included in the Essential, Premium and Luxe packages?',
     answer:
-      'Essential covers the foundations for a 1–2 BHK: a modular kitchen with laminate shutters, hinged wardrobes with loft, TV unit, basic false ceiling, electrical planning and a Design Lookbook. Premium adds premium kitchen shutters, acrylic or membrane wardrobes, designer false ceiling with profile lighting, complete electrical work, premium hardware, VR walkthrough and a dedicated project manager. Luxe includes an Italian modular kitchen, walk-in wardrobes, smart-home integration, imported finishes, VR walkthrough and post-handover support.',
+      'Essential Interiors (2 BHK, ₹5.99 Lac*) covers the Design Lookbook, foyer shoe rack, TV unit, basic living-room false ceiling, dining table with chairs and bench, wardrobes and beds for both bedrooms, and a modular kitchen with chimney, hob, countertop, sink and six internal accessories. Premium Interiors (3 BHK, ₹10.99 Lac*) adds a kids room, pooja unit, living-dining partition, designer false ceilings, premium kitchen and wardrobes, tall pantry, VR walkthrough, dedicated project manager and a 10-year warranty on modular woodwork. Luxe Interiors (3 BHK, ₹15.99 Lac*) adds complete furnishing and beautification — sofa set, mattresses, curtains, blinds, wall panelling, wallpapers, layered lighting and interior painting. Full room-by-room inclusions are listed on the Offers page.',
     category: 'products',
     sortOrder: 4,
   },
@@ -1597,12 +1285,12 @@ export const BLOG_POSTS = [
     slug: 'interior-design-cost-nagercoil-2026',
     category: 'cost-finance',
     excerpt:
-      'What full-home interiors cost in Nagercoil in 2026 — package rates per sq.ft, what is included, how to budget by room and where to save without compromising on quality.',
+      'What full-home interiors cost in Nagercoil in 2026 — our fixed-price package offers for 2 BHK and 3 BHK homes, what is included, how to budget by room and where to save without compromising on quality.',
     quickAnswer:
-      'In 2026, Jacob Design Studio’s turnkey interior packages start at ₹1,499 per sq.ft (Essential Interiors), ₹2,499 per sq.ft (Premium Interiors) and ₹4,999 per sq.ft (Luxe Interiors), measured on built-up area. For a typical 2 BHK of about 1,000 sq.ft, that works out to roughly ₹15 lakh for Essential and ₹25 lakh for Premium before GST; your final quote is itemised after a site visit and Design Lookbook approval.',
+      'In 2026, Jacob Design Studio offers fixed-price interior packages: Essential Interiors for a 2 BHK at ₹5.99 Lac* (regular ₹8.49 Lac), Premium Interiors for a 3 BHK at ₹10.99 Lac* (regular ₹15.49 Lac) and Luxe Interiors for a 3 BHK with furnishing and beautification at ₹15.99 Lac* (regular ₹22.99 Lac). Prices are for the listed package scope with GST extra; your final quote is itemised after a site visit and Design Lookbook approval.',
     keyTakeaways: [
-      'Essential Interiors starts at ₹1,499/sq.ft, Premium at ₹2,499/sq.ft and Luxe at ₹4,999/sq.ft',
-      'Your package rate depends on scope, finishes, hardware and home size',
+      'Essential Interiors (2 BHK) offer ₹5.99 Lac*, Premium Interiors (3 BHK) ₹10.99 Lac* and Luxe Interiors (3 BHK with furnishing) ₹15.99 Lac*',
+      'Each package is a fixed price for the listed room-by-room scope; GST extra',
       'Kitchen, wardrobes, TV unit, false ceiling and electrical work are usually the biggest cost drivers',
       'Ask for an itemised quote and a 3D lookbook before paying any advance',
       'Stage-linked payments and EMI options make budgeting easier',
@@ -1611,18 +1299,18 @@ export const BLOG_POSTS = [
     readTimeMinutes: 6,
     isFeatured: true,
     content: lexicalDoc([
-      { p: 'If you are planning to give your home a complete interior makeover in Nagercoil, the first question is usually the budget. This guide breaks down what a turnkey interior costs in 2026, what sits inside a package rate and how to plan smartly.' },
-      { h: 2, text: 'Turnkey interior packages at a glance' },
-      { p: 'Our three residential packages are priced per sq.ft of built-up area, so you can estimate your budget before the site visit:' },
+      { p: 'If you are planning to give your home a complete interior makeover in Nagercoil, the first question is usually the budget. This guide breaks down our fixed-price interior packages for 2026, what sits inside each offer and how to plan smartly.' },
+      { h: 2, text: 'Fixed-price interior packages at a glance' },
+      { p: 'Our three residential packages are fixed package offers for the listed room-by-room scope, so you know your budget before the site visit:' },
       {
         ul: [
-          'Essential Interiors — from ₹1,499/sq.ft: laminate modular kitchen, hinged wardrobes with loft, TV unit, basic false ceiling, electrical planning and a 3D Design Lookbook.',
-          'Premium Interiors — from ₹2,499/sq.ft: premium kitchen shutters, acrylic or membrane wardrobes, designer false ceiling with profile lighting, complete electrical work, premium hardware, VR walkthrough and a dedicated project manager.',
-          'Luxe Interiors — from ₹4,999/sq.ft: Italian modular kitchen, walk-in wardrobes, smart-home integration, imported finishes, dedicated project manager, VR walkthrough and post-handover support.',
+          'Essential Interiors — ₹5.99 Lac* (regular ₹8.49 Lac) for a 2 BHK: modular kitchen with chimney, hob, countertop and sink, wardrobes and beds in both bedrooms, dining table with chairs and bench, TV unit, foyer shoe rack, living-room false ceiling and a 3D Design Lookbook.',
+          'Premium Interiors — ₹10.99 Lac* (regular ₹15.49 Lac) for a 3 BHK: everything in Essential plus a kids room, pooja unit, living-dining partition, designer false ceilings, premium kitchen and wardrobes, tall pantry, VR walkthrough, dedicated project manager and 10-year warranty.',
+          'Luxe Interiors — ₹15.99 Lac* (regular ₹22.99 Lac) for a 3 BHK with furnishing and beautification: everything in Premium plus sofa set, mattresses, curtains, blinds, wall panelling, wallpapers, layered lighting and interior painting.',
         ],
       },
       { h: 2, text: 'Example budgets for a Nagercoil home' },
-      { p: 'A 2 BHK of around 1,000 sq.ft on Essential starts near ₹15 lakh; on Premium around ₹25 lakh. A 3 BHK of roughly 1,500 sq.ft on Premium works out to about ₹37.5 lakh, and on Luxe about ₹75 lakh. These are indicative starting figures before GST, civil work and loose furniture — your lookbook-based quote will list every item.' },
+      { p: 'A 2 BHK on Essential is ₹5.99 Lac*; a 3 BHK on Premium is ₹10.99 Lac*; and a 3 BHK with furnishing and beautification on Luxe is ₹15.99 Lac*. These offer prices are for the listed scope with GST extra; electrical points, civil work, loose appliances and extra rooms are quoted separately. Your lookbook-based written quote lists every inclusion, exclusion and add-on.' },
       { h: 2, text: 'What costs the most inside a home' },
       {
         ul: [
@@ -1634,9 +1322,9 @@ export const BLOG_POSTS = [
         ],
       },
       { h: 2, text: 'How to save without cutting corners' },
-      { p: 'Focus your budget on the rooms you use every day — the kitchen and wardrobes. Choose durable BWP plywood in wet areas, upgrade shutters only where you see them most, and keep the electrical and lighting plan simple but future-ready. Every removal in the package gives you a clear credit, and every add-on has a fixed price, so you stay in control.' },
-      { h: 2, text: 'Get an instant estimate and a written quote' },
-      { p: 'Use our online interior cost estimator for a room-by-room ballpark, or send your floor plan on WhatsApp at +91 93445 55508. We will visit your site in Nagercoil or nearby, prepare a Design Lookbook and share an itemised quote — with no obligation.' },
+      { p: 'Focus your budget on the rooms you use every day — the kitchen and wardrobes. Choose durable BWP plywood in wet areas, upgrade shutters only where you see them most, and keep the electrical and lighting plan simple but future-ready. Every package can be customised; removed or added items are adjusted in writing in your lookbook and final quote so you stay in control.' },
+      { h: 2, text: 'Compare offers and get a written quote' },
+      { p: 'Compare the three package offers on our Offers page or pick a package in our package selector, or send your floor plan on WhatsApp at +91 93445 55508. We will visit your site in Nagercoil or nearby, prepare a Design Lookbook and share an itemised quote — with no obligation.' },
     ]),
   },
   {
@@ -1692,7 +1380,7 @@ export const BLOG_POSTS = [
     content: lexicalDoc([
       { p: 'Wardrobes are the workhorses of your bedroom. Picking between hinged and sliding doors comes down to space, access and finish.' },
       { h: 2, text: 'Hinged wardrobes' },
-      { p: 'Hinged shutters give you full, at-a-glance access to the whole wardrobe, including loft storage and deep corners. They are simpler to build, cost less per sq.ft and work with almost any finish — laminate, acrylic, membrane or veneer. You need about 2.5–3 ft of clear space in front of each door, so they suit rooms where the bed or furniture does not block the wardrobe wall.' },
+      { p: 'Hinged shutters give you full, at-a-glance access to the whole wardrobe, including loft storage and deep corners. They are simpler to build, more economical and work with almost any finish — laminate, acrylic, membrane or veneer. You need about 2.5–3 ft of clear space in front of each door, so they suit rooms where the bed or furniture does not block the wardrobe wall.' },
       { h: 2, text: 'Sliding wardrobes' },
       { p: 'Sliding wardrobes open without taking any floor space — a big advantage in compact bedrooms, especially where the bed faces the wardrobe. Modern soft-close tracks make them smooth and quiet, and mirror or fluted-glass panels add a designer touch while making the room feel larger. They typically cost slightly more than hinged wardrobes because of the track system.' },
       { h: 2, text: 'Walk-in wardrobes' },
@@ -1738,9 +1426,9 @@ export const BLOG_POSTS = [
     slug: 'false-ceiling-designs-cost',
     category: 'design-ideas',
     excerpt:
-      'Cove, tray, profile and minimalist false ceilings — what they look like, where they work best and what they cost per sq.ft in 2026.',
+      'Cove, tray, profile and minimalist false ceilings — what they look like, where they work best and how to plan them with your interior package.',
     quickAnswer:
-      'Popular false ceiling designs include cove ceilings with hidden LED lighting, tray ceilings with a raised centre, profile-lit minimal ceilings and zoned ceilings over living and dining areas. Rates start around ₹75–₹60 per sq.ft depending on design, material and lighting, and are quoted separately from your interior package.',
+      'Popular false ceiling designs include cove ceilings with hidden LED lighting, tray ceilings with a raised centre, profile-lit minimal ceilings and zoned ceilings over living and dining areas. False ceilings for living and dining areas are built into our Premium and Luxe packages, and Essential includes a basic living-room false ceiling; additional rooms and profile lighting are quoted after site measurement.',
     keyTakeaways: [
       'False ceilings hide wiring, add layered lighting and make rooms feel taller',
       'Cove ceilings use indirect LED strips for a warm, soft glow',
@@ -1759,8 +1447,8 @@ export const BLOG_POSTS = [
       { p: 'A central panel sits slightly higher (or lower) than the perimeter, creating a tray effect. This works beautifully in living and dining areas and gives you space for one or two designer pendant lights.' },
       { h: 2, text: 'Minimal profile-lit ceilings' },
       { p: 'Clean, flat ceilings with linear profile lights along the edges suit contemporary homes and budget renovations. They look sharp in compact rooms and keep the height feeling open.' },
-      { h: 2, text: 'What it costs' },
-      { p: 'Our false ceiling workmanship starts around ₹75 per sq.ft for a cove-and-tray design, with profile lighting quoted by running foot. Gypsum and POP are the most common materials; your lookbook will specify the exact design, lighting points and finish before work begins.' },
+      { h: 2, text: 'How it is priced' },
+      { p: 'Living and dining false ceilings are included in our Premium and Luxe packages, and Essential includes a basic living-room false ceiling. Additional rooms and profile lighting are quoted after site measurement. Gypsum and POP are the most common materials; your lookbook will specify the exact design, lighting points and finish before work begins.' },
       { h: 2, text: 'Planning tips' },
       { p: 'Plan your ceiling with your electrical and AC points in one go. Avoid lowering the ceiling too much if your slab height is under 9 ft. And always see the lighting layout in your 3D lookbook before approval — it is much easier to change a light position there than on site.' },
     ]),
@@ -1916,7 +1604,7 @@ export const PAGES = [
         ],
       },
       { h: 2, text: 'Our values' },
-      { p: 'Quality, transparency, innovation and client satisfaction guide every decision we make. We give you one point of contact from design freeze to handover, share regular progress updates, and stand behind our woodwork with a 5-year warranty on Premium and 10-year warranty on Luxe interiors. Our pricing starts from ₹1,499 per sq.ft, with every inclusion and exclusion listed up front.' },
+      { p: 'Quality, transparency, innovation and client satisfaction guide every decision we make. We give you one point of contact from design freeze to handover, share regular progress updates, and stand behind our woodwork with a 5-year warranty on Essential and a 10-year warranty on Premium and Luxe interiors. Our fixed package offers start from ₹5.99 Lac*, with every inclusion and exclusion listed up front.' },
       { h: 2, text: 'Visit our studio' },
       { p: 'Meet our designers, browse finishes and walk through your 3D lookbook at 10/177K, Family Plaza, Colachel Main Road, Pambanvilai, Nagercoil, Kanyakumari, Tamil Nadu 629201. We are open Monday to Saturday, 9:30 AM to 7 PM, with Sunday visits by appointment. Call +91 93445 55508 to book a free design consultation.' },
     ]),

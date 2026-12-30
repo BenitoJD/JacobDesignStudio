@@ -10,7 +10,7 @@ Full-service interior design & build studio website for **Nagercoil, Kanyakumari
 
 - **Public website** (responsive 280 px → 4K, accessible, SEO-ready):
   - **Home** — hero slider, trust stats, packages, room mosaic, 5-step process, editorial rows, testimonials, video band, studio & craft band, latest blog posts.
-  - **Offers** (`/offers`) — three turnkey packages (Essential ₹1,499, Premium ₹2,499, Luxe ₹4,999 per sq.ft), room-by-room inclusions, office fit-out packages (Starter / Corporate / Flagship), FAQs and WhatsApp / estimate hand-offs.
+  - **Offers** (`/offers`) — three fixed-price package offers (Essential ₹5.99 Lac*, Premium ₹10.99 Lac*, Luxe ₹15.99 Lac*; regular prices struck through), room-by-room inclusions, office fit-out packages (Starter / Corporate / Flagship), FAQs and WhatsApp / package selector hand-offs. Homepage "Our Packages" shows the same D'LIFE-style package offer cards.
   - **Products** (`/products`) — 6 rooms (Kitchen, Bedroom, Living Room, Dining Room, Decorative Units, Kids Room) → 4 types each → 24 designs with materials, finishes, specs, price bands and enquiry forms.
   - **Services** (`/services`) — home interiors, modular kitchens, wardrobes & storage, office & commercial, architecture/exteriors/landscape, design & 3D lookbook.
   - **Design & Build** (`/design-and-build`) and **Studio & Craft** (`/factory`) — the 5-step process and the studio/workshop story.

@@ -151,8 +151,8 @@ describe('structured data builders', () => {
   })
 
   it('FAQ, HowTo and ItemList', () => {
-    const faq = faqSchema([{ question: 'Cost?', answer: 'From ₹1,499 per sq.ft.' }]) as Record<string, any>
-    expect(faq.mainEntity[0].acceptedAnswer.text).toBe('From ₹1,499 per sq.ft.')
+    const faq = faqSchema([{ question: 'Cost?', answer: 'Fixed package offer from ₹5.99 Lac*.' }]) as Record<string, any>
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe('Fixed package offer from ₹5.99 Lac*.')
     const how = howToSchema({ name: 'Process', steps: [{ title: 'A', description: 'a' }, { title: 'B', description: 'b' }] }) as Record<string, any>
     expect(how.step).toHaveLength(2)
     expect(how.step[1].position).toBe(2)
@@ -166,8 +166,8 @@ describe('structured data builders', () => {
       title: 'Essential Interiors',
       slug: 'essential-interiors',
       tagline: 'Complete essential interiors: modular kitchen, wardrobes, false ceiling, electricals and standard finishes.',
-      offerPrice: 1499,
-      originalPrice: 1799,
+      offerPrice: 599000,
+      originalPrice: 849000,
     }) as Record<string, any>
     expect(offer['@type']).toBe('Product')
     expect(offer.name).toBe('Essential Interiors')
@@ -175,17 +175,16 @@ describe('structured data builders', () => {
     expect(offer.category).toBe('Interior design & build package')
     expect(offer.brand).toEqual({ '@type': 'Brand', name: 'Jacob Design Studio' })
     expect(offer.url).toBe(`${SITE_URL}/offers/essential-interiors`)
-    expect(offer.offers.price).toBe(1499)
+    expect(offer.offers.price).toBe(599000)
     expect(offer.offers.priceCurrency).toBe('INR')
     expect(offer.offers.availability).toBe('https://schema.org/InStock')
     expect(offer.offers.url).toBe(`${SITE_URL}/offers/essential-interiors`)
     expect(offer.offers.seller).toEqual({ '@id': `${SITE_URL}/#organization` })
     expect(offer.offers.priceSpecification).toEqual({
       '@type': 'PriceSpecification',
-      price: 1499,
+      price: 599000,
       priceCurrency: 'INR',
       valueAddedTaxIncluded: false,
-      unitText: 'per sq.ft',
     })
 
     const priced = productSchema({ name: 'Wall-Mounted TV Unit', startingPrice: 52000 } as never, `${SITE_URL}/products/x`) as Record<string, any>

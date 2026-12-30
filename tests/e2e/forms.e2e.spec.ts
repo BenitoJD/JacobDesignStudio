@@ -146,7 +146,7 @@ test.describe('Lead forms & job applications', () => {
     const found = await payload.find({ collection: 'leads', where: { phone: { equals: `+91${phone}` } }, limit: 1, depth: 0 })
     const lead = found.docs[0]
     expect(lead.source).toBe('free_estimate')
-    expect(lead.interestLabel).toContain('Price list quote')
+    expect(lead.interestLabel).toContain('Package: Premium Interiors')
   })
 
   test('careers page: application requires consent, accepts a PDF CV and stores it privately', async ({ page }) => {

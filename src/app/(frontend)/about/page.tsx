@@ -46,7 +46,7 @@ const COMPANY_STEPS: CompanyStep[] = [
   },
   {
     label: 'Material Selection & Transparent Quote',
-    text: 'Visit our Nagercoil studio material library to compare laminates, acrylics, PU, veneers, hardware, counters and lighting. Every line is priced in writing, with packages from ₹1,499, ₹2,499 and ₹4,999 per sq.ft; GST extra and final quote after the site visit.',
+    text: 'Visit our Nagercoil studio material library to compare laminates, acrylics, PU, veneers, hardware, counters and lighting. Every line is priced in writing, with fixed package offers — Essential Interiors ₹5.99 Lac* for a 2 BHK, Premium Interiors ₹10.99 Lac* and Luxe Interiors ₹15.99 Lac* for a 3 BHK; GST extra and final quote after the site visit.',
   },
   {
     label: 'Build, Supervision & Quality Checks',
@@ -412,8 +412,8 @@ export default async function AboutPage() {
                   </span>
                 </div>
                 <p className="ml-10 mt-2 text-[11px] leading-[16px] text-[#5F7479]">
-                  Illustrative comparison only, not a quotation. Package rates are indicative starting prices per sq.ft of
-                  built-up area, GST extra, and depend on scope, site measurement and lookbook approval.
+                  Illustrative comparison only, not a quotation. Package offer prices are fixed for the listed scope and BHK,
+                  GST extra, and depend on site measurement, customisation and Design Lookbook approval.
                 </p>
               </div>
             </Reveal>

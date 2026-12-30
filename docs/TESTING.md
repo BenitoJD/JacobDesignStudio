@@ -77,7 +77,7 @@ Additional specs:
 - `video.test.ts` — YouTube ID extraction and embed/thumbnail URLs.
 - `lexical-text.test.ts` — Lexical → plain text, reading time.
 - `quiz.test.ts` — 6 questions × options, all 6 interior styles reachable (Contemporary, Warm Minimal, Classic Indian, Coastal, Industrial, Luxe), deterministic scoring.
-- `seo.test.ts` — metadata/canonical/OG/hreflang, Organization/Website/LocalBusiness/Service/Product/Article/FAQ/HowTo/ItemList/Gallery schemas, package offers priced per sq.ft, 6-city service area, Jacob NAP.
+- `seo.test.ts` — metadata/canonical/OG/hreflang, Organization/Website/LocalBusiness/Service/Product/Article/FAQ/HowTo/ItemList/Gallery schemas, fixed-price package offers (no per-sq.ft rates), 6-city service area, Jacob NAP.
 - `blocks.test.ts` — Lexical block renderers.
 - `agent*.test.ts`, `tinyfish.test.ts` — daily content agent utilities, local photo library (`public/jds/photos`), scheduler self-healing, slot locks, encrypted settings, provider headers.
 - `visitor-tracking.test.ts` — estimate/quiz draft sanitising and computation against the new interior rate card, UTM attribution, bot detection.
@@ -87,7 +87,7 @@ Additional specs:
 Leads API validation/consent/rate limiting/duplicates/attribution, applications + PDF/CV private storage, role access-control matrix, seeded data layer (packages, rooms → types → models, blog, FAQs, pages, redirects, search, sitemap ≥70 URLs with new slugs, robots, llms.txt, RSS), content blocks, daily agent API auth/settings/persistence.
 
 ### End-to-end tests (`tests/e2e/`)
-- **frontend**: all public routes 200, homepage sections & package pricing, offers packages + office fit-outs, product model details, 404 + redirects.
+- **frontend**: all public routes 200, homepage package offer cards, offers packages + office fit-outs, product model details, 404 + redirects.
 - **forms**: contact 3-step lead form with UTM attribution + persistence, callback form, product enquiry, careers apply with PDF upload.
 - **navigation**: desktop mega-menus, primary nav active states, footer links, skip link, mobile drawer scroll-lock and navigation.
 - **tools**: interior estimator recalculation + share link + WhatsApp + lead snapshot; style quiz → lead; gallery filters + lightbox; projects filters; header search; blog category/post; FAQ accordion.

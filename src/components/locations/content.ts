@@ -62,7 +62,7 @@ export function awardHeading(l: Location): string {
 
 export function awardCopy(l: Location): string {
   const city = l.city
-  return `Jacob Design Studio is a full-service interior design and build studio in Nagercoil, serving homeowners, offices and commercial clients across ${city} and Kanyakumari district. From turnkey home interiors, modular kitchens and wardrobes to office fit-outs, architecture and exteriors, every project starts with a personalised Design Lookbook: 3D renders of your actual rooms, material and finish boards, a room-by-room layout and an itemised transparent quote. Once you approve it, our in-house team builds, supervises and styles your space through to handover, with regular photo updates and a clear warranty. Packages start from ₹1,499 per sq.ft (GST extra; final quote after site visit and lookbook approval). These are service coverage areas, not branch offices — everything is designed and delivered from our single Nagercoil studio.`
+  return `Jacob Design Studio is a full-service interior design and build studio in Nagercoil, serving homeowners, offices and commercial clients across ${city} and Kanyakumari district. From turnkey home interiors, modular kitchens and wardrobes to office fit-outs, architecture and exteriors, every project starts with a personalised Design Lookbook: 3D renders of your actual rooms, material and finish boards, a room-by-room layout and an itemised transparent quote. Once you approve it, our in-house team builds, supervises and styles your space through to handover, with regular photo updates and a clear warranty. Fixed-price packages start from ₹5.99 Lac* (Essential Interiors for a 2 BHK), with Premium at ₹10.99 Lac* and Luxe at ₹15.99 Lac* (GST extra; final quote after site visit and Design Lookbook approval). These are service coverage areas, not branch offices — everything is designed and delivered from our single Nagercoil studio.`
 }
 
 export function editorialRowsFor(l: Location): {
@@ -121,7 +121,7 @@ export function cityFaqs({
     {
       id: 'gen-city-cost',
       question: `How much do interior design and build services cost in ${city}?`,
-      answer: `Our residential packages start at ₹1,499 per sq.ft (Essential Interiors), ₹2,499 per sq.ft (Premium Interiors) and ₹4,999 per sq.ft (Luxe Interiors) of built-up area; office fit-outs start at ₹1,999 per sq.ft. All prices are indicative, GST extra, and confirmed in a written itemised quote after site measurement and lookbook approval.`,
+      answer: `Our fixed-price package offers are Essential Interiors ₹5.99 Lac* for a 2 BHK, Premium Interiors ₹10.99 Lac* and Luxe Interiors ₹15.99 Lac* for a 3 BHK; office fit-outs start from ₹2.49 Lac* (Starter Office, up to 10 workstations). All prices are for the listed scope, GST extra, and confirmed in a written itemised quote after site measurement and Design Lookbook approval.`,
     },
     {
       id: 'gen-city-timeline',
@@ -226,7 +226,7 @@ export function serviceFaqs({
     {
       id: 'gen-service-cost',
       question: `How much does ${service.name} cost in ${city}?`,
-      answer: `Every ${service.name} project is quoted in writing after a site visit and lookbook approval. Package rates are indicative starting points (₹1,499 / ₹2,499 / ₹4,999 per sq.ft for home interiors; office fit-outs from ₹1,999 per sq.ft), GST extra, with the final scope and price itemised for your rooms. Call or WhatsApp ${phone} for a free consultation.`,
+      answer: `Every ${service.name} project is quoted in writing after a site visit and lookbook approval. Fixed package offers are Essential Interiors ₹5.99 Lac* (2 BHK), Premium Interiors ₹10.99 Lac* and Luxe Interiors ₹15.99 Lac* (3 BHK); office fit-outs from ₹2.49 Lac*. GST extra, with the final scope and price itemised for your rooms. Call or WhatsApp ${phone} for a free consultation.`,
     },
     {
       id: 'gen-service-time',

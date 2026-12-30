@@ -21,7 +21,7 @@ export const EstimatorSettings: GlobalConfig = {
       label: 'Home size options',
       fields: [
         { name: 'label', type: 'text', required: true },
-        { name: 'factor', type: 'number', required: true, admin: { description: 'Area factor applied to the per-sq.ft package rate (e.g. 0.6 for 1 BHK, 1 for 2 BHK)' } },
+        { name: 'factor', type: 'number', required: true, admin: { description: 'Legacy multiplier kept for older saved drafts; the public /estimate page now uses fixed package offers.' } },
       ],
       defaultValue: [
         { label: '1 BHK (approx. 600 sq.ft)', factor: 0.6 },
@@ -58,7 +58,7 @@ export const EstimatorSettings: GlobalConfig = {
       name: 'disclaimer',
       type: 'textarea',
       defaultValue:
-        'Indicative turnkey interior estimate in ₹ per sq.ft of built-up area. Civil work, loose furniture, appliances, painting, GST and site-specific customisation are quoted separately. Final quote confirmed after site measurement and lookbook approval.',
+        'Fixed package offers are for the listed room-by-room scope; GST extra. Electrical points, civil work, loose appliances and extra rooms are quoted separately. Final scope and price confirmed after site measurement and Design Lookbook approval.',
     },
     {
       name: 'whatsappTemplate',

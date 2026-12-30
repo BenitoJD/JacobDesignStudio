@@ -12,11 +12,18 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { RateGrid } from '@/components/rates/RateGrid'
+import { PackageCard } from '@/components/offers/PackageCard'
+import {
+  FALLBACK_PACKAGES,
+  formatPackagePrice,
+  toPackageView,
+  type PackageView,
+} from '@/components/offers/packages'
 import {
   getBlogPosts,
   getGalleryAlbums,
   getHomePage,
+  getPackages,
   getProjects,
   getRooms,
   getSiteSettings,
@@ -26,7 +33,6 @@ import {
 } from '@/lib/data'
 import { cn, initials, normalizeMediaUrl } from '@/lib/format'
 import { DEFAULT_HOME_BLOCKS, normalizeHomeBlocks, type HomeBlock } from '@/lib/home'
-import { RATE_CATEGORIES, formatRate } from '@/lib/rates'
 import { itemListSchema } from '@/lib/seo'
 import { buildLocalizedMetadata } from '@/i18n/server'
 
@@ -98,7 +104,7 @@ function CenterHead({
 }
 
 export default async function HomePage() {
-  const [site, rooms, projects, testimonials, blog, albums, videos, homeDoc] = await Promise.all([
+  const [site, rooms, projects, testimonials, blog, albums, videos, homeDoc, rawPackages] = await Promise.all([
     getSiteSettings(),
     getRooms(),
     getProjects(),
@@ -107,7 +113,9 @@ export default async function HomePage() {
     getGalleryAlbums(),
     getVideos(),
     getHomePage(),
+    getPackages(),
   ])
+  const packages: PackageView[] = rawPackages.length ? rawPackages.map(toPackageView) : FALLBACK_PACKAGES
 
   // Homepage layout comes from Admin → Content → Home Page (block builder); fall back to the built-in layout.
   const savedBlocks = normalizeHomeBlocks(homeDoc)
@@ -170,9 +178,9 @@ export default async function HomePage() {
     },
     {
       image: heroFallbackImages[2],
-      title: 'Turnkey interiors, from ₹1,499 per sq.ft.',
+      title: 'Turnkey interiors, from ₹5.99 Lac*.',
       badge: 'View Packages',
-      note: 'Essential, Premium and Luxe packages with a Design Lookbook for every project.',
+      note: 'Fixed-price Essentials, Premium and Luxe package offers with a Design Lookbook for every project.',
       href: '/offers',
     },
     {
@@ -315,14 +323,12 @@ export default async function HomePage() {
 
   const homeGraph: Record<string, unknown>[] = [
     itemListSchema(
-      RATE_CATEGORIES.flatMap((category) =>
-        category.items.map((item) => ({
-          name: `${item.label}: ${formatRate(item)}`,
-          url: '/offers',
-          description: `${category.name} — ${item.note}`,
-        })),
-      ),
-      'Jacob Design Studio packages & offers',
+      packages.map((pkg) => ({
+        name: `${pkg.title} — ${formatPackagePrice(pkg.offerPrice)} package (${pkg.bhk})`,
+        url: `/offers#package-${pkg.slug}`,
+        description: pkg.tagline || pkg.description || undefined,
+      })),
+      'Jacob Design Studio fixed-price interior package offers',
     ),
   ]
 
@@ -351,19 +357,43 @@ export default async function HomePage() {
         )
 
       case 'packages': {
-        const rateHeading = block.heading || 'Our Packages'
+        const packageHeading = block.heading || 'Our Packages'
+        const visiblePackages = packages.slice(0, Math.max(1, block.limit || 3))
+        const ctaLabel = block.ctaLabel || 'Compare packages'
+        const ctaHref = block.ctaHref || '/offers'
         return (
           <section
             key={`packages-${index}`}
             id="offers"
             aria-labelledby="offers-heading"
-            className="bg-white pb-[25px] pt-[24px] min-[576px]:pb-[45px] min-[576px]:pt-[45px] min-[992px]:pb-[75px]"
+            className="bg-white pb-[40px] pt-[24px] min-[576px]:pb-[55px] min-[576px]:pt-[45px] min-[992px]:pb-[85px]"
           >
-            <CenterHead id="offers-heading" className="mb-5 min-[768px]:mb-[45px]">
-              {rateHeading}
+            <CenterHead id="offers-heading" className={block.intro ? 'mb-4 min-[768px]:mb-5' : 'mb-5 min-[768px]:mb-[45px]'}>
+              {packageHeading}
             </CenterHead>
             <div className="container-page">
-              <RateGrid />
+              {block.intro ? (
+                <p className="mx-auto mb-8 max-w-[820px] text-center text-[15px] leading-[24px] text-[#33474D] min-[992px]:mb-10 min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+                  {block.intro}
+                </p>
+              ) : null}
+              <div className="flex flex-wrap justify-center gap-5 min-[992px]:gap-6 min-[1200px]:gap-7">
+                {visiblePackages.map((pkg) => (
+                  <div
+                    key={pkg.slug}
+                    className="w-full min-[768px]:w-[calc(50%-10px)] min-[992px]:w-[calc(33.333%-16px)] min-[1200px]:w-[calc(33.333%-19px)]"
+                  >
+                    <PackageCard pkg={pkg} whatsappNumber={site.whatsappNumber} variant="home" />
+                  </div>
+                ))}
+              </div>
+              {ctaLabel ? (
+                <div className="mt-7 flex justify-center min-[576px]:mt-9">
+                  <ButtonLink href={ctaHref} variant="primary" className={HOME_CTA_CLASS}>
+                    {ctaLabel}
+                  </ButtonLink>
+                </div>
+              ) : null}
             </div>
           </section>
         )

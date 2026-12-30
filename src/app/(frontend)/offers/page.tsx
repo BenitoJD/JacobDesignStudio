@@ -10,8 +10,9 @@ import {
   FALLBACK_PACKAGES,
   OFFICE_PACKAGES,
   PACKAGE_FOOTNOTE,
-  formatSqftRate,
+  formatPackagePrice,
   officePackageAnchor,
+  packageSavings,
   toPackageView,
   type PackageView,
 } from '@/components/offers/packages'
@@ -26,9 +27,9 @@ import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildLocalizedMetadata({
-    title: 'Interior Design Packages & Offers | Jacob Design Studio',
+    title: 'Interior Design Packages & Offers in Nagercoil | Jacob Design Studio',
     description:
-      'Turnkey interior packages in Nagercoil: Essential Interiors from ₹1,499/sq.ft, Premium Interiors ₹2,499/sq.ft and Luxe Interiors ₹4,999/sq.ft, plus office fit-out packages from ₹1,999/sq.ft. GST extra; final quote after site visit and lookbook approval.',
+      'Fixed-price turnkey interior packages in Nagercoil: Essential Interiors for a 2 BHK at ₹5.99 Lac*, Premium Interiors for a 3 BHK at ₹10.99 Lac* and Luxe Interiors for a 3 BHK at ₹15.99 Lac*, plus office fit-out packages from ₹2.49 Lac*. GST extra; final quote after site visit and Design Lookbook approval.',
     path: '/offers',
   })
 }
@@ -56,10 +57,9 @@ function packageOfferSchema(pkg: PackageView) {
       url,
       seller: { '@type': 'Organization', name: 'Jacob Design Studio' },
       priceSpecification: {
-        '@type': 'UnitPriceSpecification',
+        '@type': 'PriceSpecification',
         price: pkg.offerPrice,
         priceCurrency: 'INR',
-        unitText: 'sq.ft',
         valueAddedTaxIncluded: false,
       },
     },
@@ -80,12 +80,12 @@ export default async function OffersPage() {
     itemListSchema(
       [
         ...packages.map((pkg) => ({
-          name: `${pkg.title} — ${formatSqftRate(pkg.offerPrice)}/sq.ft`,
+          name: `${pkg.title} — ${formatPackagePrice(pkg.offerPrice)} package (${pkg.bhk})`,
           url: `/offers#package-${pkg.slug}`,
           description: pkg.tagline || pkg.description || undefined,
         })),
         ...OFFICE_PACKAGES.map((pkg) => ({
-          name: `${pkg.title} — ${formatSqftRate(pkg.price)}/sq.ft`,
+          name: `${pkg.title} — from ${formatPackagePrice(pkg.offerPrice)} package`,
           url: `/offers#${officePackageAnchor(pkg.slug)}`,
           description: pkg.summary,
         })),
@@ -114,13 +114,14 @@ export default async function OffersPage() {
             Interior Packages &amp; Offers
           </LineHeading>
           <p className="mx-auto mt-4 max-w-[820px] text-center text-[15px] leading-[24px] text-[#33474D] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
-            Turnkey interiors for homes across Nagercoil and Kanyakumari, priced clearly per sq.ft of built-up area. Every
-            project begins with your personalised Design Lookbook and is handed over ready to live in. Rates are indicative,
-            GST extra, and confirmed in a written quote after site measurement.
+            Fixed-price interior packages for homes across Nagercoil and Kanyakumari — choose Essential for a 2 BHK,
+            Premium for a 3 BHK or Luxe for a 3 BHK with furnishing and beautification. Every package includes a personalised
+            Design Lookbook and is handed over ready to live in. Offer prices are for the listed scope, GST extra, and confirmed
+            in a written quote after site measurement.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <ButtonLink href="/estimate" variant="primary" size="lg">
-              Build my estimate <ArrowRight className="size-4" aria-hidden="true" />
+              Find my package <ArrowRight className="size-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href="#inclusions" variant="outline" size="lg">
               Compare package inclusions
@@ -138,7 +139,7 @@ export default async function OffersPage() {
             ))}
           </div>
           <p className="mt-5 text-center text-[12px] leading-[18px] text-[#5F7479]">
-            *{PACKAGE_FOOTNOTE}
+            *{' '}{PACKAGE_FOOTNOTE}
           </p>
         </div>
       </section>
@@ -187,11 +188,26 @@ export default async function OffersPage() {
                       </p>
                     </div>
                     <div className="text-left min-[468px]:text-right">
-                      <p className="font-display text-[26px] font-semibold leading-none text-[#123B44] min-[576px]:text-[30px]">
-                        {formatSqftRate(pkg.offerPrice)}{' '}
-                        <span className="font-sans text-[13px] font-normal text-[#33474D]">/ sq.ft</span>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#123B44]">Offer price</p>
+                      <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 min-[468px]:justify-end">
+                        {pkg.originalPrice && pkg.originalPrice > pkg.offerPrice ? (
+                          <span className="text-[13px] font-medium text-[#5F7479] line-through decoration-[#5F7479]/70">
+                            {formatPackagePrice(pkg.originalPrice)}
+                          </span>
+                        ) : null}
+                        <span className="font-display text-[26px] font-semibold leading-none text-[#123B44] min-[576px]:text-[30px]">
+                          {formatPackagePrice(pkg.offerPrice)}
+                          <span className="align-super text-[14px]">*</span>
+                        </span>
+                        {packageSavings(pkg.originalPrice, pkg.offerPrice) ? (
+                          <span className="inline-flex rounded-full bg-[#E3F0F4] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#123B44]">
+                            Save {formatPackagePrice(packageSavings(pkg.originalPrice, pkg.offerPrice))}
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="mt-1 text-[11px] uppercase tracking-[0.1em] text-[#5F7479]">
+                        Fixed package price · GST extra
                       </p>
-                      <p className="mt-1 text-[11px] uppercase tracking-[0.1em] text-[#5F7479]">Starting rate</p>
                     </div>
                   </div>
                   <div className="mt-5 grid gap-6 min-[992px]:grid-cols-[0.8fr_1.2fr] min-[992px]:gap-10">
@@ -230,8 +246,7 @@ export default async function OffersPage() {
                         <ul className="mt-4 space-y-1 text-[11px] leading-[17px] text-[#5F7479]">
                           {pkg.footnotes.map((footnote, index) => (
                             <li key={`${footnote.mark}-${index}`}>
-                              {footnote.mark}
-                              {footnote.text}
+                              <span className="font-semibold text-[#123B44]">{footnote.mark}</span> {footnote.text}
                             </li>
                           ))}
                         </ul>
@@ -250,22 +265,22 @@ export default async function OffersPage() {
           <SectionHeading
             align="center"
             title="Office & Commercial Fit-out Packages"
-            description="Workspaces, cabins, showrooms and cafés designed and built around how your team works. Indicative starting rates per sq.ft of built-up area; GST extra, final quote after site measurement and lookbook approval."
+            description="Workspaces, cabins, showrooms and cafés designed and built around how your team works. Fixed starting package prices for the listed capacity; GST extra, final scope after site visit and Design Lookbook approval."
             className="mb-8 min-[992px]:mb-11"
           />
           <OfficePackages whatsappNumber={site.whatsappNumber} />
           <p className="mt-5 text-center text-[12px] leading-[18px] text-[#5F7479]">
-            *{PACKAGE_FOOTNOTE}
+            *{' '}Starting package price for the listed capacity; GST extra. Final scope confirmed after site visit, measurement and Design Lookbook approval.
           </p>
         </Container>
       </Section>
 
       <OfferCtaBand
         id="build-package"
-        title="Build your own package"
-        description="Not sure which package fits? Mix rooms, finishes and add-ons to suit your home and budget. Start with an instant estimate, then meet a designer for your Design Lookbook and an itemised written quote."
-        points={['Swap rooms, finishes and add-ons', 'Indicative estimate in minutes', 'Site visit and lookbook before you commit']}
-        primary={{ label: 'Build my estimate', href: '/estimate' }}
+        title="Not sure which package fits?"
+        description="Compare the three offers or talk to a designer — we tailor your package, rooms and finishes to your home and budget. Every project starts with a Design Lookbook and an itemised written quote before work begins."
+        points={['Compare Essential, Premium and Luxe offers', 'Swap rooms, finishes and furnishing', 'Site visit and lookbook before you commit']}
+        primary={{ label: 'Find my package', href: '/estimate' }}
         secondary={{ label: 'Talk to a designer', href: '/contact' }}
         whatsappHref={waLink(
           site.whatsappNumber,

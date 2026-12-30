@@ -9,6 +9,7 @@ import { NumberedFaq } from '@/components/locations/NumberedFaq'
 import { DlHeading, MapLink } from '@/components/locations/typography'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getFAQs, getGalleryAlbums, getLeadSettings, getShowrooms, getSiteSettings, one } from '@/lib/data'
+import { PACKAGE_OFFERS } from '@/lib/package-offers'
 import { waLink } from '@/lib/format'
 import type { Media } from '@/lib/types'
 import { breadcrumbSchema, faqSchema } from '@/lib/seo'
@@ -41,7 +42,7 @@ export default async function ContactPage({ searchParams }: Props) {
     : sp.service
       ? `Service: ${sp.service}`
       : sp.package
-        ? 'Price list quote'
+        ? `Package: ${PACKAGE_OFFERS.find((pkg) => pkg.slug === sp.package)?.title ?? sp.package}`
         : undefined
 
   const interiorAlbum = albums.find((a) => a.albumType !== 'factory') || albums[0]

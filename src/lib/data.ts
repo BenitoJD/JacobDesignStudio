@@ -23,7 +23,6 @@ import type {
   Testimonial,
   Video,
 } from '@/payload-types'
-import { RATE_ITEMS, type RateItem } from './rates'
 import { DEFAULT_WHATSAPP_MESSAGE, SITE_FALLBACK } from './site'
 
 /* ------------------------------------------------------------------ */
@@ -196,7 +195,7 @@ export const getEstimatorSettings = cache(async (): Promise<EstimatorSetting> =>
     ],
     emi: { downPaymentPercent: 20, annualInterestRate: 12, tenureMonths: 36 },
     disclaimer:
-      'Indicative turnkey interior estimate in ₹ per sq.ft of built-up area. Civil work, loose furniture, appliances, painting, GST and site-specific customisation are quoted separately. Final quote confirmed after site measurement and lookbook approval.',
+      'Fixed package offers are for the listed room-by-room scope; GST extra. Electrical points, civil work, loose appliances and extra rooms are quoted separately. Final scope and price confirmed after site measurement and Design Lookbook approval.',
     whatsappTemplate:
       'Hi Jacob Design Studio, I built an interior estimate: {tier} for {bhk} in {city}. Indicative total: {total}. Please confirm the quote.',
     updatedAt: '',
@@ -744,7 +743,7 @@ export const getVideos = cache(async (): Promise<Video[]> => {
 export type SearchResults = {
   query: string
   total: number
-  rates: RateItem[]
+  packages: PackageDoc[]
   products: Product[]
   projects: Project[]
   posts: BlogPost[]
@@ -756,16 +755,13 @@ export type SearchResults = {
 /** Lightweight site-wide search across the main content collections (title-level LIKE match). */
 export async function searchSite(query: string): Promise<SearchResults> {
   const q = query.trim().slice(0, 80)
-  const empty: SearchResults = { query: q, total: 0, rates: [], products: [], projects: [], posts: [], services: [], locations: [], pages: [] }
+  const empty: SearchResults = { query: q, total: 0, packages: [], products: [], projects: [], posts: [], services: [], locations: [], pages: [] }
   if (q.length < 2) return empty
   try {
     const payload = await db()
     const like = { like: q }
-    const lower = q.toLowerCase()
-    const rates = RATE_ITEMS.filter((item) =>
-      `${item.label} ${item.category.replace(/-/g, ' ')} ${item.note}`.toLowerCase().includes(lower),
-    )
-    const [products, projects, posts, services, locations, pages] = await Promise.all([
+    const [packages, products, projects, posts, services, locations, pages] = await Promise.all([
+      payload.find({ collection: 'packages', where: { isActive: { equals: true }, or: [{ title: like }, { tagline: like }, { description: like }, { bhk: like }] }, limit: 6, depth: 0 }),
       payload.find({ collection: 'products', where: { isActive: { equals: true }, or: [{ name: like }, { shortDescription: like }] }, limit: 8, depth: 2 }),
       // Note: `style` is a Postgres enum column: ILIKE is not supported on enums, so only text columns are matched.
       payload.find({ collection: 'projects', where: { isActive: { equals: true }, or: [{ title: like }, { city: like }, { challenge: like }, { outcome: like }] }, limit: 6, depth: 1 }),
@@ -776,8 +772,8 @@ export async function searchSite(query: string): Promise<SearchResults> {
     ])
     const results: SearchResults = {
       query: q,
-      total: rates.length + products.totalDocs + projects.totalDocs + posts.totalDocs + services.totalDocs + locations.docs.filter((l) => l.isServiceArea !== true).length + pages.totalDocs,
-      rates,
+      total: packages.totalDocs + products.totalDocs + projects.totalDocs + posts.totalDocs + services.totalDocs + locations.docs.filter((l) => l.isServiceArea !== true).length + pages.totalDocs,
+      packages: packages.docs,
       products: products.docs,
       projects: projects.docs,
       posts: posts.docs,

@@ -6,7 +6,7 @@ import { CtaBand } from '@/components/sections/CtaBand'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Section'
 import { getRooms, one, searchSite } from '@/lib/data'
-import { RATE_CATEGORIES, formatRate } from '@/lib/rates'
+import { formatPackagePrice } from '@/lib/package-offers'
 import { formatINR } from '@/lib/format'
 import { buildLocalizedMetadata } from '@/i18n/server'
 
@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
   return buildLocalizedMetadata({
     title: 'Search',
-    description: 'Search Jacob Design Studio: packages and pricing, interior products, projects, design guides, services, studio and service area details.',
+    description: 'Search Jacob Design Studio: fixed-price package offers, interior products, projects, design guides, services, studio and service area details.',
     path: '/search',
     noIndex: true,
   })
@@ -48,7 +48,7 @@ export default async function SearchPage({ searchParams }: Props) {
         <Container>
           <div className="mb-8 max-w-2xl">
             <p className="text-[15px] leading-[24px] text-body min-[576px]:text-[16px] min-[576px]:leading-[26px]">
-              Search our packages and pricing, interior products, projects, design guides, services, studio and service area details.
+              Search our fixed-price package offers, interior products, projects, design guides, services, studio and service area details.
             </p>
             <form action="/search" method="get" role="search" className="mt-4 flex max-w-xl flex-col gap-2.5 min-[576px]:flex-row">
               <label htmlFor="site-search" className="sr-only">
@@ -81,7 +81,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {!q || q.length < 2 ? (
             <div className="grid gap-4 min-[576px]:grid-cols-2 min-[992px]:grid-cols-4">
               {[
-                { t: 'Packages & offers', d: 'Turnkey interiors from ₹1,499/sq.ft, office fit-outs and add-ons', href: '/offers' },
+                { t: 'Packages & offers', d: 'Fixed-price Essential, Premium and Luxe package offers plus office fit-outs', href: '/offers' },
                 { t: 'Browse products', d: 'Modular kitchens, wardrobes, TV units, dining and kids rooms', href: '/products' },
                 { t: 'See projects', d: 'Real homes and offices: brief, design, scope and handover', href: '/projects' },
                 { t: 'Read design guides', d: 'Interior ideas, room guides, costs and Design Lookbook notes', href: '/blog' },
@@ -115,15 +115,15 @@ export default async function SearchPage({ searchParams }: Props) {
               <p className="text-sm text-muted">
                 {results.total} result{results.total === 1 ? '' : 's'} for “{results.query}”
               </p>
-              {results.rates.length ? (
-                <Group title="Price list">
-                  {results.rates.map((item) => (
+              {results.packages.length ? (
+                <Group title="Package offers">
+                  {results.packages.map((pkg) => (
                     <ResultRow
-                      key={item.id}
-                      href={`/offers#${item.id}`}
-                      title={item.label}
-                      meta={formatRate(item)}
-                      desc={`${RATE_CATEGORIES.find((c) => c.id === item.category)?.name || ''} · ${item.note}`}
+                      key={pkg.id}
+                      href={`/offers#package-${pkg.slug}`}
+                      title={pkg.title}
+                      meta={`${pkg.bhk} · ${formatPackagePrice(pkg.offerPrice)}*`}
+                      desc={pkg.tagline || pkg.description || undefined}
                     />
                   ))}
                 </Group>
@@ -176,7 +176,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {q && results && results.total === 0 ? (
             <div className="mt-10 flex flex-col items-center justify-center gap-3 min-[576px]:flex-row">
               <ButtonLink href="/estimate" variant="primary" size="lg">
-                Get an indicative estimate
+                Find my package
               </ButtonLink>
               <ButtonLink href="/contact" variant="outline" size="lg">
                 Book a design consultation

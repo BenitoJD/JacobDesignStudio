@@ -72,20 +72,13 @@ test.describe('Public site smoke tests', () => {
     ]) {
       await expect(page.getByRole('heading', { name: heading }).first(), `home heading ${heading}`).toBeVisible()
     }
-    for (const label of [
-      'L-Shape Kitchen',
-      'Parallel Kitchen',
-      'Hinged Wardrobe',
-      'False Ceiling',
-      'Vitrified Tiling',
-      'Electrical Point',
-      'Smart Switch Point',
-    ]) {
-      await expect(page.getByText(label, { exact: true }).first(), `home rate ${label}`).toBeVisible()
+    for (const label of ['Essential Interiors', 'Premium Interiors', 'Luxe Interiors']) {
+      await expect(page.getByText(label, { exact: true }).first(), `home package ${label}`).toBeVisible()
     }
-    for (const amount of ['₹2,100', '₹1,650', '₹95', '₹38,000', '₹2,400']) {
-      await expect(page.locator('main')).toContainText(amount)
+    for (const amount of ['₹8.49 Lac', '₹5.99 Lac', '₹15.49 Lac', '₹10.99 Lac', '₹22.99 Lac', '₹15.99 Lac']) {
+      await expect(page.locator('main'), `home amount ${amount}`).toContainText(amount)
     }
+    await expect(page.locator('main')).not.toContainText('/ sq.ft')
   })
 
   test('offers page lists every package and rate separately with inclusions and office fit-outs', async ({ page }) => {
@@ -94,19 +87,20 @@ test.describe('Public site smoke tests', () => {
     for (const label of ['Essential Interiors', 'Premium Interiors', 'Luxe Interiors', 'Most popular']) {
       await expect(page.getByText(label, { exact: true }).first(), `offers ${label}`).toBeVisible()
     }
-    for (const amount of ['₹1,499', '₹2,499', '₹4,999', '₹1,999', '₹3,499', '₹5,999']) {
+    for (const amount of ['₹5.99 Lac', '₹10.99 Lac', '₹15.99 Lac', '₹2.49 Lac', '₹5.49 Lac', '₹9.99 Lac']) {
       await expect(page.locator('main')).toContainText(amount)
     }
+    await expect(page.locator('main')).not.toContainText('/ sq.ft')
     await expect(page.getByRole('heading', { name: 'What’s included in each package' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Office & Commercial Fit-out Packages' })).toBeVisible()
     for (const label of ['Starter Office', 'Corporate', 'Flagship']) {
       await expect(page.getByRole('heading', { name: label }).first(), `office package ${label}`).toBeVisible()
     }
-    for (const label of ['Design & Lookbook', 'Modular Kitchen', 'Wardrobes & Storage', 'Site Execution & Handover']) {
+    for (const label of ['Design & Lookbook', 'Modular Kitchen', 'Master Bedroom', 'Site Execution & Handover']) {
       await expect(page.locator('main').getByText(label, { exact: true }).first(), `inclusion ${label}`).toBeVisible()
     }
-    await expect(page.getByRole('heading', { name: 'Build your own package' })).toBeVisible()
-    await expect(page.locator('main')).toContainText(/Indicative starting rate per sq\.ft of built-up area/i)
+    await expect(page.getByRole('heading', { name: 'Not sure which package fits?' })).toBeVisible()
+    await expect(page.locator('main')).toContainText(/Offer price is for the listed package scope; GST extra/i)
   })
 
   test('legacy package detail URLs redirect to the offers page', async ({ page, request }) => {
@@ -130,10 +124,11 @@ test.describe('Public site smoke tests', () => {
     await expect(dialog).toBeHidden()
   })
 
-  test('estimate page renders the interior cost estimator', async ({ page }) => {
+  test('estimate page renders the fixed package selector', async ({ page }) => {
     await page.goto('/estimate', { waitUntil: 'networkidle' })
-    await expect(page.locator('body')).toContainText('Indicative total for planning only')
-    await expect(page.locator('body')).toContainText('Enter quantities for any item above to see an indicative total.')
+    await expect(page.locator('body')).toContainText('Choose your package')
+    await expect(page.locator('body')).toContainText('Fixed package price · GST extra')
+    await expect(page.locator('body')).toContainText('Your package estimate')
   })
 
   test('GEO endpoints: llms.txt, llms-full.txt and robots.txt expose AI crawler policy', async ({ request }) => {
@@ -143,7 +138,7 @@ test.describe('Public site smoke tests', () => {
 
     const full = await request.get('/llms-full.txt')
     expect(full.ok()).toBeTruthy()
-    expect(await full.text()).toContain('## Offers & indicative rates')
+    expect(await full.text()).toContain('## Fixed-price package offers')
 
     const robots = await request.get('/robots.txt')
     const robotsTxt = await robots.text()

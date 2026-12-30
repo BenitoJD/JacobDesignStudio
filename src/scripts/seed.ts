@@ -95,7 +95,7 @@ async function main() {
         defaultTitle: 'Jacob Design Studio | Interior Designers & Builders in Nagercoil',
         titleTemplate: '%s | Jacob Design Studio',
         defaultDescription:
-          'Interior design and build studio in Nagercoil, Kanyakumari. Turnkey home interiors, modular kitchens, wardrobes, office and commercial interiors with a personalised 3D Design Lookbook. Packages from ₹1,499 per sq.ft.',
+          'Interior design and build studio in Nagercoil, Kanyakumari. Turnkey home interiors, modular kitchens, wardrobes, office and commercial interiors with a personalised 3D Design Lookbook. Fixed-price package offers from ₹5.99 Lac*.',
       },
     },
   })
@@ -117,7 +117,7 @@ async function main() {
       ],
       emi: { downPaymentPercent: 20, annualInterestRate: 12, tenureMonths: 36 },
       disclaimer:
-        'Indicative turnkey interior estimate in ₹ per sq.ft of built-up area. Civil work, loose furniture, appliances, painting, GST and site-specific customisation are quoted separately. Final quote confirmed after site measurement and lookbook approval.',
+        'Fixed package offers are for the listed room-by-room scope; GST extra. Electrical points, civil work, loose appliances and extra rooms are quoted separately. Final scope and price confirmed after site measurement and Design Lookbook approval.',
       whatsappTemplate:
         'Hi Jacob Design Studio, I built an interior estimate: {tier} for {bhk} in {city}. Indicative total: {total}. Please confirm the quote.',
     },

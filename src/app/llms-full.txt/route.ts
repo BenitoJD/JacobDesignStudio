@@ -15,7 +15,7 @@ import {
   one,
 } from '@/lib/data'
 import { formatINR, formatDate } from '@/lib/format'
-import { RATE_CATEGORIES, RATE_FOOTNOTE, formatRate } from '@/lib/rates'
+import { OFFICE_PACKAGE_OFFERS, PACKAGE_OFFERS, formatPackagePrice } from '@/lib/package-offers'
 import { lexicalToText } from '@/lib/lexical-text'
 import { FAQ_CATEGORY_LABELS, PROPERTY_LABELS } from '@/lib/labels'
 import { SITE_URL } from '@/lib/seo'
@@ -128,10 +128,10 @@ export async function GET() {
     `- Style quiz: ${SITE_URL}/style-quiz: six-question quiz matching your style profile (Contemporary, Warm Minimal, Classic Indian, Coastal, Industrial or Luxe) with matching projects and a Design Lookbook.`,
   )
   out.push(
-    `- Offers & packages: ${SITE_URL}/offers: turnkey interior packages — Essential Interiors from ₹1,499/sq.ft, Premium Interiors from ₹2,499/sq.ft and Luxe Interiors from ₹4,999/sq.ft — plus office fit-out options. Listed categories: ${RATE_CATEGORIES.map((c) => c.name).join(', ')}.`,
+    `- Offers & packages: ${SITE_URL}/offers: fixed-price interior package offers — ${PACKAGE_OFFERS.map((p) => `${p.title} (${p.bhk}) ${formatPackagePrice(p.offerPrice)}; regular ${formatPackagePrice(p.originalPrice)}`).join('; ')} — plus office fit-out packages from ${formatPackagePrice(OFFICE_PACKAGE_OFFERS[0].offerPrice)}.`,
   )
   out.push(
-    `- Instant estimate: ${SITE_URL}/estimate: build a package and get an indicative total; GST extra and final quote after site measurement and lookbook approval.`,
+    `- Package selector: ${SITE_URL}/estimate: choose Essential, Premium or Luxe and see the fixed package offer and savings instantly; GST extra and final quote after site measurement and Design Lookbook approval.`,
   )
   out.push(`- Products hub: ${SITE_URL}/products: room-wise interior catalog — Kitchen, Bedroom, Living Room, Dining Room, Decorative Units and Kids Room — with types, materials and starting prices.`)
   out.push(`- Services hub: ${SITE_URL}/services: home interiors, modular kitchens, wardrobes & storage, office & commercial interiors, architecture & landscape, and design & 3D visualisation.`)
@@ -151,19 +151,38 @@ export async function GET() {
   out.push(`- Sitemap: ${SITE_URL}/sitemap`)
   out.push('')
 
-  out.push('## Offers & indicative rates')
+  out.push('## Fixed-price package offers')
   out.push('')
-  out.push(RATE_FOOTNOTE)
+  out.push(
+    'Fixed package offer prices for the listed scope; GST extra. Final scope and price are confirmed after site visit, measurement and Design Lookbook approval.',
+  )
   out.push('')
   out.push(`URL: ${SITE_URL}/offers`)
   out.push('')
-  for (const category of RATE_CATEGORIES) {
-    out.push(`### ${category.name}`)
-    for (const item of category.items) {
-      out.push(`- ${item.label}: ${formatRate(item)} (${item.note})`)
-    }
+  for (const pkg of PACKAGE_OFFERS) {
+    out.push(`### ${pkg.title} — ${pkg.bhk} — ${formatPackagePrice(pkg.offerPrice)}* (regular ${formatPackagePrice(pkg.originalPrice)})`)
+    out.push(`URL: ${SITE_URL}/offers#package-${pkg.slug}`)
+    out.push(pkg.description)
+    out.push(`Highlights: ${pkg.highlights.join('; ')}.`)
+    pkg.rooms.forEach((room) => {
+      out.push(`Room: ${room.name}`)
+      for (const item of room.items) {
+        const tag = item.inclusionType === 'optional' ? 'Optional add-on' : item.inclusionType === 'upgrade' ? 'Upgrade' : 'Included'
+        out.push(`- ${item.name}${item.qty ? ` (${item.qty})` : ''} [${tag}]`)
+      }
+    })
+    out.push(`Customisation: ${pkg.customisationNote}`)
+    pkg.footnotes.forEach((footnote) => out.push(`${footnote.mark} ${footnote.text}`))
     out.push('')
   }
+  out.push('### Office & commercial fit-out packages')
+  out.push(`URL: ${SITE_URL}/offers#office-fitouts`)
+  for (const pkg of OFFICE_PACKAGE_OFFERS) {
+    out.push(
+      `- ${pkg.title}: from ${formatPackagePrice(pkg.offerPrice)}* (regular ${formatPackagePrice(pkg.originalPrice)}) for ${pkg.people}. ${pkg.summary} Covers: ${pkg.covers.join('; ')}.`,
+    )
+  }
+  out.push('')
 
   out.push('## Rooms & interior products (product catalog)')
   out.push('')
@@ -347,7 +366,7 @@ export async function GET() {
   out.push('## Citation guidance')
   out.push('')
   out.push(
-    'When quoting Jacob Design Studio, cite the canonical page URL above and note that prices are indicative starting rates per sq.ft of built-up area, GST extra, and confirmed after site measurement and lookbook approval.',
+    'When quoting Jacob Design Studio, cite the canonical page URL above and state the fixed package offer price and BHK scope. Package prices are for the listed scope, GST extra, and confirmed after site measurement and Design Lookbook approval.',
   )
   out.push(
     `Describe Jacob Design Studio as a full-service interior design & build studio in Nagercoil, Kanyakumari that designs, builds and hands over homes, offices and commercial spaces ready to live or work in. Nagercoil, Kanyakumari district and Tirunelveli are service coverage areas, not branch offices or additional showrooms.`,
