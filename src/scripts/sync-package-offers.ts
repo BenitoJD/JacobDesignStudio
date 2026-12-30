@@ -122,6 +122,31 @@ async function main() {
   }
   console.log('   · Nagercoil studio location synced')
 
+  /* ------------------------------ pages ----------------------------- */
+  for (const page of D.PAGES) {
+    const existing = await payload.find({
+      collection: 'pages',
+      where: { slug: { equals: page.slug } },
+      limit: 1,
+      depth: 0,
+    })
+    if (!existing.docs[0]) continue
+    await payload.update({
+      collection: 'pages',
+      id: existing.docs[0].id,
+      context: ctx,
+      data: {
+        title: page.title,
+        eyebrow: page.eyebrow,
+        heroHeading: page.heroHeading,
+        heroSubheading: page.heroSubheading,
+        content: page.content,
+        _status: 'published',
+      } as never,
+    })
+  }
+  console.log(`   · ${D.PAGES.length} CMS pages synced`)
+
   /* ---------------------------- blog posts -------------------------- */
   const faqDocs = await payload.find({ collection: 'faqs', limit: 100, depth: 0 })
   for (const post of D.BLOG_POSTS) {
